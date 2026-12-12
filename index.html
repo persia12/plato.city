@@ -298,7 +298,6 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
       پنل مدیریت
     </button>
-    <button class="btn boutique" id="boutiqueOpen">لباس فروشی</button>
     <button class="btn" id="newsOpen">اخبار روز</button>
     <button class="btn primary" id="accountBtn">خروج</button>
   </div>
@@ -330,6 +329,13 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
       <div style="display:flex;gap:8px;margin-top:16px">
         <button class="btn primary" id="authSubmit" style="flex:1">ورود</button>
         <button class="btn" id="authToggle">ساخت حساب</button>
+      </div>
+      <div id="approvalNotice" style="display:none;margin-top:14px;padding:12px;border-radius:12px;border:1px solid rgba(250,204,21,.45);background:rgba(250,204,21,.1);color:#fef08a;font-size:12px;line-height:1.75">
+        <div id="approvalNoticeText">حساب شما در انتظار تأیید ادمین است. تا پیش از تأیید مدیریت امکان ورود به بازی وجود ندارد.</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn sm primary" id="recheckApprovalBtn" type="button">بررسی مجدد تایید</button>
+          <button class="btn sm" id="pendingLogoutBtn" type="button">خروج از حساب</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2375,7 +2381,7 @@ function openBoutique(){
   modal('boutiqueModal');
 }
 
-$('#boutiqueOpen').onclick=openBoutique;
+if($('#boutiqueOpen'))$('#boutiqueOpen').onclick=openBoutique;
 $('#genderBoyBtn').onclick=()=>{boutiqueSelectedGender='boy';renderBoutiqueUI();};
 $('#genderGirlBtn').onclick=()=>{boutiqueSelectedGender='girl';renderBoutiqueUI();};
 
@@ -2434,25 +2440,72 @@ async function checkIsAdminUser(userId,uname){
   return false;
 }
 
+async function signOutCleanly(showMsg=false){
+  clearInterval(lastSeenTimer);
+  if(realtimeChannel){
+    try{await db.removeChannel(realtimeChannel);}catch(_){}
+    realtimeChannel=null;
+  }
+  for(const uid of [...remotePlayers.keys()])removeRemotePlayer(uid);
+  try{await db.auth.signOut();}catch(_){}
+  currentUser=null;profile=null;isAdmin=false;sharedApiKey='';
+  activeConversationId=null;userConversations=[];currentChatMessages=[];
+  $('#adminOpen').style.display='none';
+  if($('#approvalNotice'))$('#approvalNotice').style.display='none';
+  updateOnlineBadge();
+  applyAuthLockState();
+  if(showMsg)toast('از حساب خارج شدید');
+}
+
 async function loadProfile(){
   if(!currentUser)return;
   const fallbackName=currentUser.user_metadata?.username||currentUser.email?.split('@')[0]||'کاربر';
 
   try{
-    const {data,error}=await db.from('profiles').select('id,username,gemini_api_key').eq('id',currentUser.id).maybeSingle();
+    const {data,error}=await db.from('profiles').select('id,username,gemini_api_key,approval_status').eq('id',currentUser.id).maybeSingle();
     if(!error)profile=data;
     if(!profile){
       const created=await db.from('profiles').upsert(
-        {id:currentUser.id,username:fallbackName,last_seen_at:new Date().toISOString()},
+        {id:currentUser.id,username:fallbackName,approval_status:'pending',last_seen_at:new Date().toISOString()},
         {onConflict:'id'}
-      ).select('id,username,gemini_api_key').maybeSingle();
-      profile=created.data||{id:currentUser.id,username:fallbackName};
+      ).select('id,username,gemini_api_key,approval_status').maybeSingle();
+      profile=created.data||{id:currentUser.id,username:fallbackName,approval_status:'pending'};
     }else{
       db.from('profiles').update({last_seen_at:new Date().toISOString()}).eq('id',currentUser.id).then(()=>{});
     }
   }catch(_){
-    profile={id:currentUser.id,username:fallbackName};
+    profile={id:currentUser.id,username:fallbackName,approval_status:'pending'};
   }
+
+  let rpcAdmin=false;
+  try{
+    const rpcRes=await db.rpc('is_admin');
+    if(!rpcRes.error && rpcRes.data===true)rpcAdmin=true;
+  }catch(_){}
+
+  isAdmin=rpcAdmin || await checkIsAdminUser(currentUser.id,profile?.username||fallbackName);
+  if(isAdmin){
+    try{await db.from('admin_users').upsert({user_id:currentUser.id},{onConflict:'user_id'});}catch(_){}
+    try{await db.from('profiles').update({approval_status:'approved'}).eq('id',currentUser.id);}catch(_){}
+    if(profile)profile.approval_status='approved';
+  }
+
+  const isApproved=isAdmin || profile?.approval_status==='approved';
+  if(!isApproved){
+    document.body.classList.add('locked-guest');
+    $('#authCloseBtn').style.display='none';
+    $('#authModal').classList.add('show');
+    if($('#approvalNotice')){
+      $('#approvalNotice').style.display='block';
+      $('#approvalNoticeText').textContent=profile?.approval_status==='rejected'
+        ?'درخواست ورود شما توسط مدیریت رد شده است. برای پیگیری با مدیر تماس بگیرید.'
+        :'حساب شما در انتظار تأیید ادمین است. تا پیش از تأیید مدیریت امکان ورود به بازی وجود ندارد.';
+    }
+    $('#accountBtn').textContent=(profile?.username||fallbackName)+' · در انتظار تایید';
+    return;
+  }
+
+  if($('#approvalNotice'))$('#approvalNotice').style.display='none';
 
   const savedAv=localStorage.getItem('cyber_avatar_'+currentUser.id);
   if(savedAv){
@@ -2465,10 +2518,6 @@ async function loadProfile(){
     }catch(_){}
   }
 
-  isAdmin=await checkIsAdminUser(currentUser.id,profile?.username||fallbackName);
-  if(isAdmin){
-    try{await db.from('admin_users').upsert({user_id:currentUser.id},{onConflict:'user_id'});}catch(_){}
-  }
   $('#adminOpen').style.display=isAdmin?'inline-flex':'none';
 
   await fetchSharedApiKey();
@@ -2520,23 +2569,34 @@ $('#authSubmit').onclick=async()=>{
 
 $('#accountBtn').onclick=async()=>{
   if(currentUser){
-    clearInterval(lastSeenTimer);
-    if(realtimeChannel){
-      await db.removeChannel(realtimeChannel);
-      realtimeChannel=null;
-    }
-    for(const uid of [...remotePlayers.keys()])removeRemotePlayer(uid);
-    await db.auth.signOut();
-    currentUser=null;profile=null;isAdmin=false;sharedApiKey='';
-    activeConversationId=null;userConversations=[];currentChatMessages=[];
-    $('#adminOpen').style.display='none';
-    updateOnlineBadge();
-    applyAuthLockState();
-    toast('از حساب خارج شدید');
+    await signOutCleanly(true);
   }else{
     applyAuthLockState();
   }
 };
+
+if($('#recheckApprovalBtn')){
+  $('#recheckApprovalBtn').onclick=async()=>{
+    if(!currentUser)return;
+    $('#recheckApprovalBtn').disabled=true;
+    try{
+      await loadProfile();
+      if(isAdmin || profile?.approval_status==='approved'){
+        toast('حساب شما تایید شد! خوش آمدید');
+      }else{
+        toast('هنوز وضعیت شما تایید نشده است');
+      }
+    }finally{
+      $('#recheckApprovalBtn').disabled=false;
+    }
+  };
+}
+
+if($('#pendingLogoutBtn')){
+  $('#pendingLogoutBtn').onclick=async()=>{
+    await signOutCleanly(true);
+  };
+}
 
 /* ================= منوی کشویی ۴ گفت‌وگوی آخر کاربر + حذف کامل از سایت و دیتابیس ================= */
 $('#convDrawerToggle').onclick=()=>$('#convDrawer').classList.toggle('open');
@@ -2770,7 +2830,7 @@ async function loadAdminUsersList(){
 
   const {data,error}=await db
     .from('profiles')
-    .select('id,username,created_at,last_seen_at')
+    .select('id,username,created_at,last_seen_at,approval_status')
     .order('last_seen_at',{ascending:false});
 
   if(error){
@@ -2789,21 +2849,65 @@ async function loadAdminUsersList(){
 
   for(const u of users){
     const isOnline=(currentUser && u.id===currentUser.id) || remotePlayers.has(u.id);
+    const isSelf=!!(currentUser && u.id===currentUser.id);
+    const status=u.approval_status||'pending';
+    const statusBadge=status==='approved'
+      ?'<span class="badge-online">تایید شده</span>'
+      :status==='rejected'
+        ?'<span style="font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.4)">رد شده</span>'
+        :'<span style="font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(250,204,21,.2);color:#fde047;border:1px solid rgba(250,204,21,.4)">در انتظار تایید</span>';
+
     const seen=u.last_seen_at?new Date(u.last_seen_at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'}):'نامشخص';
     const item=document.createElement('div');
     item.className='admin-row';
     item.innerHTML=`
       <div class="admin-row-title">
         <span>${escapeHTML(u.username||'بدون نام')}</span>
-        ${isOnline?'<span class="badge-online">آنلاین</span>':''}
+        <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
+          ${isOnline?'<span class="badge-online">آنلاین</span>':''}
+          ${statusBadge}
+        </div>
       </div>
       <div class="admin-row-sub">آخرین بازدید: ${escapeHTML(seen)}</div>
+      ${!isSelf?`
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          ${status!=='approved'?`<button class="btn sm primary" data-act="approve" type="button">تایید ورود</button>`:''}
+          ${status!=='rejected'?`<button class="btn sm" data-act="reject" type="button">رد کردن</button>`:''}
+          <button class="btn sm" data-act="delete" type="button" style="border-color:rgba(239,68,68,.55);color:#fca5a5">حذف کاربر</button>
+        </div>
+      `:''}
     `;
     item.onclick=async()=>{
       usersRoot.querySelectorAll('.admin-row').forEach(r=>r.classList.remove('active'));
       item.classList.add('active');
       await loadAdminUserConversations(u.id);
     };
+    item.querySelectorAll('[data-act]').forEach(btn=>{
+      btn.onclick=async(e)=>{
+        e.stopPropagation();
+        const act=btn.dataset.act;
+        btn.disabled=true;
+        try{
+          if(act==='approve' || act==='reject'){
+            const nextStatus=act==='approve'?'approved':'rejected';
+            const {error:upErr}=await db.from('profiles').update({approval_status:nextStatus}).eq('id',u.id);
+            if(upErr)throw upErr;
+            toast(act==='approve'?`کاربر «${u.username||''}» تایید شد`:`درخواست «${u.username||''}» رد شد`);
+            await loadAdminUsersList();
+          }else if(act==='delete'){
+            if(!confirm(`آیا از حذف کامل کاربر «${u.username||''}» و تمام گفت‌وگوهایش مطمئن هستید؟`))return;
+            const {error:delErr}=await db.rpc('admin_delete_user',{target_user_id:u.id});
+            if(delErr)throw delErr;
+            toast(`کاربر «${u.username||''}» به‌طور کامل حذف شد`);
+            await loadAdminUsersList();
+          }
+        }catch(err){
+          toast('خطا: '+(err.message||'عملیات انجام نشد'));
+        }finally{
+          btn.disabled=false;
+        }
+      };
+    });
     usersRoot.appendChild(item);
   }
 }
