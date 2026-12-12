@@ -1,0 +1,3075 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>مرکز هوش مصنوعی | شهر سایبری</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b2545;
+  --cyan:#00e5ff;
+  --purple:#a855f7;
+  --pink:#ec4899;
+  --glass:rgba(8,24,46,.78);
+  --border:rgba(0,229,255,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Vazirmatn,sans-serif;color:#f0f9ff;touch-action:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 68%,rgba(4,15,32,.16) 100%);z-index:1}
+
+/* قفل ورود تا زمان لاگین */
+body.locked-guest .topbar,
+body.locked-guest #mobileControls,
+body.locked-guest #interactPrompt{
+  display:none !important;
+}
+
+/* نوار بالا */
+.topbar{position:fixed;z-index:6;top:14px;right:14px;left:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.brand,.top-actions>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--border);border-radius:16px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,229,255,.15)}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#00e5ff,#38bdf8,#a855f7);display:grid;place-items:center;color:#041322;font-size:18px;font-weight:900;box-shadow:0 0 16px rgba(0,229,255,.45)}
+.brand-info{display:flex;flex-direction:column;gap:2px}
+.brand strong{display:block;font-size:14px;letter-spacing:-.2px;background:linear-gradient(90deg,#ffffff,#bae6fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.online-pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#67e8f9}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+.top-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid var(--border);border-radius:12px;padding:9px 13px;background:rgba(10,30,56,.86);color:#f0f9ff;font:700 12px Vazirmatn;cursor:pointer;backdrop-filter:blur(12px);transition:.2s transform,.2s box-shadow,.2s border-color;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 15px rgba(0,229,255,.28)}
+.btn:active{transform:scale(.95)}
+.btn.primary{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:#7dd3fc;box-shadow:0 0 18px rgba(14,165,233,.35)}
+.btn.cyber{background:linear-gradient(135deg,#7e22ce,#4f46e5);border-color:#d8b4fe;box-shadow:0 0 18px rgba(168,85,247,.35)}
+.btn.boutique{background:linear-gradient(135deg,#db2777,#9333ea);border-color:#f9a8d4;box-shadow:0 0 18px rgba(236,72,153,.35)}
+.btn.sm{padding:6px 10px;font-size:11px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:wait}
+
+/* دکمه تعامل */
+.interact-prompt{position:fixed;z-index:6;bottom:145px;left:50%;transform:translateX(-50%);display:none;padding:10px 20px;border-radius:30px;background:linear-gradient(135deg,rgba(2,132,199,.9),rgba(126,34,206,.9));backdrop-filter:blur(12px);color:#fff;border:1px solid #7dd3fc;font:700 12px Vazirmatn;box-shadow:0 0 25px rgba(0,229,255,.45);cursor:pointer;animation:pulseGlow 1.8s infinite;white-space:nowrap}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 15px rgba(0,229,255,.35)}50%{box-shadow:0 0 28px rgba(0,229,255,.75)}}
+
+/* پیام شناور */
+.toast{position:fixed;z-index:45;top:74px;left:50%;transform:translateX(-50%);background:rgba(8,26,50,.96);border:1px solid var(--cyan);border-radius:14px;padding:10px 18px;font-size:12px;font-weight:600;display:none;max-width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 15px rgba(0,229,255,.25)}
+.toast.show{display:block}
+
+/* مودال‌های عمومی */
+.modal{position:fixed;z-index:20;inset:0;background:rgba(4,16,34,.82);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:14px}
+.modal.show{display:flex}
+.panel{width:min(520px,100%);max-height:min(88vh,820px);overflow:auto;border:1px solid rgba(0,229,255,.4);border-radius:22px;background:linear-gradient(155deg,rgba(12,32,58,.97),rgba(6,17,34,.99));box-shadow:0 25px 80px rgba(0,0,0,.75),0 0 30px rgba(0,229,255,.15)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid rgba(0,229,255,.2);gap:10px}
+.panel-head h2{font-size:15px;margin:0;color:#fff}
+.close{width:32px;height:32px;border-radius:10px;border:1px solid rgba(0,229,255,.3);background:rgba(18,45,78,.85);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.close:hover{background:#ef4444;border-color:#ef4444}
+.panel-body{padding:16px 18px}
+.field{display:block;margin-bottom:13px}
+.field span{display:block;color:#bae6fd;font-size:12px;margin-bottom:6px;font-weight:600}
+input,textarea{width:100%;border:1px solid rgba(0,229,255,.3);border-radius:12px;background:rgba(6,18,36,.92);color:#f0f9ff;padding:11px 13px;font:13px Vazirmatn;outline:none;user-select:text;-webkit-user-select:text}
+input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.25)}
+
+/* چت هوش مصنوعی: جمع‌و‌جور، شیک و مرتب */
+.chat-panel{
+  width:min(560px,96vw);
+  height:min(620px,84vh);
+  display:flex;flex-direction:column;
+  border-radius:20px;
+  border:1px solid rgba(0,229,255,.55);
+  background:
+    radial-gradient(circle at top right,rgba(168,85,247,.16),transparent 48%),
+    radial-gradient(circle at bottom left,rgba(0,229,255,.14),transparent 48%),
+    linear-gradient(165deg,#081930 0%,#0c2442 55%,#071426 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 28px rgba(0,229,255,.18);
+  position:relative;overflow:hidden;
+}
+.chat-head-cyber{
+  display:flex;align-items:center;justify-content:space-between;padding:11px 14px;gap:8px;
+  border-bottom:1px solid rgba(0,229,255,.26);
+  background:rgba(10,30,56,.75);
+  position:relative;z-index:4;
+}
+.ai-badge{display:flex;align-items:center;gap:9px;min-width:0}
+.ai-core{width:10px;height:10px;border-radius:50%;background:#00e5ff;box-shadow:0 0 12px #00e5ff;animation:coreBlink 1.6s infinite;flex-shrink:0}
+@keyframes coreBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.82)}}
+.chat-head-cyber h2{font-size:13px;margin:0;color:#e0f2fe;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+
+/* منوی کشویی تاریخچه ۴ گفت‌وگوی آخر کاربر */
+.conv-drawer{
+  position:relative;z-index:3;
+  background:rgba(5,16,32,.97);
+  border-bottom:1px solid rgba(0,229,255,.32);
+  max-height:0;overflow:hidden;
+  transition:max-height .28s cubic-bezier(.22,1,.36,1),padding .24s ease;
+  padding:0 14px;
+}
+.conv-drawer.open{
+  max-height:270px;
+  padding:11px 14px;
+}
+.conv-drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
+.conv-drawer-head span{font-size:11px;font-weight:800;color:#67e8f9}
+.conv-list{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto}
+.conv-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 11px;border-radius:11px;
+  border:1px solid rgba(0,229,255,.2);
+  background:rgba(12,34,62,.82);
+  cursor:pointer;transition:.16s;
+}
+.conv-item:hover{border-color:var(--cyan);background:rgba(16,46,82,.95)}
+.conv-item.active{border-color:#00e5ff;background:linear-gradient(90deg,rgba(2,132,199,.38),rgba(126,34,206,.32))}
+.conv-meta{min-width:0;flex:1}
+.conv-title{font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv-date{font-size:10px;color:#94a3b8;margin-top:2px}
+.conv-del{
+  border:1px solid rgba(248,113,113,.45);background:rgba(153,27,27,.45);color:#fecaca;
+  border-radius:8px;padding:4px 8px;font:700 10px Vazirmatn;cursor:pointer;flex-shrink:0;
+}
+.conv-del:hover{background:#dc2626;color:#fff;border-color:#fff}
+
+.chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:2}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:12.5px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.msg.user{
+  align-self:flex-start;
+  background:linear-gradient(135deg,rgba(2,132,199,.65),rgba(14,165,233,.4));
+  border:1px solid rgba(125,211,252,.5);
+  border-bottom-right-radius:4px;
+}
+.msg.ai{
+  align-self:flex-end;
+  background:linear-gradient(135deg,rgba(22,37,66,.95),rgba(58,29,92,.78));
+  border:1px solid rgba(192,132,252,.5);
+  border-bottom-left-radius:4px;
+}
+.msg.system{
+  align-self:center;background:rgba(0,229,255,.1);border:1px dashed rgba(0,229,255,.35);
+  color:#bae6fd;font-size:11px;text-align:center;border-radius:10px;padding:6px 12px;
+}
+.chat-compose{
+  padding:10px 12px;border-top:1px solid rgba(0,229,255,.24);
+  background:rgba(6,17,34,.94);display:flex;gap:8px;align-items:flex-end;position:relative;z-index:2;
+}
+.chat-compose textarea{resize:none;min-height:42px;max-height:92px;flex:1;padding:10px 12px;font-size:12.5px;border-color:rgba(0,229,255,.35)}
+.chat-compose .btn{height:42px;min-width:68px;background:linear-gradient(135deg,#0284c7,#7e22ce);border:none;color:#fff;font-weight:800}
+
+/* مودال بوتیک لباس‌فروشی (دختر / پسر + ۴ استایل برای هر کدام) */
+.boutique-panel{width:min(600px,96vw)}
+.gender-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.gender-btn{
+  padding:12px;border-radius:14px;border:1.5px solid rgba(0,229,255,.3);
+  background:rgba(10,29,54,.85);color:#e2e8f0;font:800 13px Vazirmatn;cursor:pointer;transition:.18s;
+}
+.gender-btn.active.boy{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:#7dd3fc;color:#fff;box-shadow:0 0 18px rgba(14,165,233,.35)}
+.gender-btn.active.girl{background:linear-gradient(135deg,#db2777,#9333ea);border-color:#f9a8d4;color:#fff;box-shadow:0 0 18px rgba(236,72,153,.35)}
+.styles-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.style-card{
+  padding:12px 13px;border-radius:14px;border:1.5px solid rgba(0,229,255,.25);
+  background:rgba(9,26,48,.88);cursor:pointer;transition:.18s;text-align:right;
+}
+.style-card:hover{border-color:#00e5ff;transform:translateY(-1px)}
+.style-card.active{border-color:#f472b6;background:linear-gradient(145deg,rgba(2,132,199,.34),rgba(147,51,234,.36));box-shadow:0 0 16px rgba(168,85,247,.28)}
+.style-swatch-row{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.swatch{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
+.style-title{font-size:12.5px;font-weight:800;color:#fff}
+.style-desc{font-size:10.5px;color:#cbd5e1;margin-top:3px}
+
+/* پنل مدیریت (ادمین) */
+.admin-panel{width:min(940px,100%);height:min(820px,90vh);display:flex;flex-direction:column;overflow:hidden}
+.admin-tabs{display:flex;gap:8px;padding:11px 18px;border-bottom:1px solid rgba(0,229,255,.2);background:rgba(6,18,36,.75);flex-wrap:wrap}
+.admin-tab{padding:8px 14px;border-radius:10px;border:1px solid rgba(0,229,255,.25);background:rgba(12,34,62,.7);color:#bae6fd;font:700 12px Vazirmatn;cursor:pointer}
+.admin-tab.active{background:linear-gradient(135deg,#0284c7,#7e22ce);border-color:#7dd3fc;color:#fff}
+.admin-body{flex:1;overflow-y:auto;padding:16px 18px}
+.admin-grid{display:grid;grid-template-columns:245px 255px 1fr;gap:12px;min-height:440px}
+.admin-col{border:1px solid rgba(0,229,255,.24);border-radius:16px;background:rgba(8,24,46,.85);display:flex;flex-direction:column;overflow:hidden}
+.admin-col-head{padding:11px 13px;border-bottom:1px solid rgba(0,229,255,.18);font-size:12px;font-weight:800;color:#67e8f9;background:rgba(0,229,255,.07);display:flex;align-items:center;justify-content:space-between}
+.admin-col-list{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:7px;max-height:500px}
+.admin-row{padding:10px 11px;border-radius:11px;border:1px solid rgba(0,229,255,.18);background:rgba(13,36,66,.75);cursor:pointer;transition:.16s}
+.admin-row:hover{border-color:var(--cyan)}
+.admin-row.active{border-color:#00e5ff;background:linear-gradient(135deg,rgba(2,132,199,.42),rgba(126,34,206,.35))}
+.admin-row-title{font-size:12px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.admin-row-sub{font-size:10px;color:#94a3b8;margin-top:3px}
+.badge-online{font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(34,197,94,.22);color:#4ade80;border:1px solid rgba(74,222,128,.4)}
+.admin-chat-view{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;max-height:500px}
+.admin-card{border:1px solid rgba(0,229,255,.28);border-radius:16px;background:rgba(10,29,54,.88);padding:16px;margin-bottom:14px}
+.admin-card h3{margin:0 0 8px;font-size:14px;color:#67e8f9}
+.admin-card p{margin:0 0 12px;font-size:12px;color:#cbd5e1;line-height:1.7}
+
+/* اخبار */
+.news-panel{width:min(760px,100%)}
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.news-card{padding:14px;border:1px solid rgba(0,229,255,.28);border-radius:16px;background:linear-gradient(145deg,rgba(15,38,66,.92),rgba(8,22,42,.96));transition:.2s}
+.news-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.news-card small{color:#67e8f9;font-size:10px;font-weight:700}
+.news-card h3{font-size:13px;line-height:1.75;margin:7px 0;color:#fff}
+.news-card p{font-size:11px;color:#cbd5e1;line-height:1.75;margin:0}
+
+/* کنترل‌های لمسی و جوی‌استیک */
+.mobile-controls{display:block}
+.joystick-zone{position:fixed;z-index:8;left:18px;bottom:22px;width:144px;height:144px;display:grid;place-items:center;touch-action:none}
+.joystick-base{
+  width:122px;height:122px;border-radius:50%;
+  border:2px solid rgba(0,229,255,.65);
+  background:radial-gradient(circle,rgba(0,229,255,.16) 0%,rgba(8,26,52,.72) 100%);
+  box-shadow:0 0 25px rgba(0,229,255,.25),inset 0 0 20px rgba(0,229,255,.2);
+  display:grid;place-items:center;backdrop-filter:blur(6px);
+}
+.joystick-knob{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#00e5ff,#38bdf8);
+  border:2px solid #fff;
+  box-shadow:0 0 18px rgba(0,229,255,.8);
+  will-change:transform;
+}
+.camera-zone{position:fixed;z-index:4;right:0;top:12%;width:58%;height:74%;touch-action:none}
+.mobile-action{
+  position:fixed;z-index:8;border-radius:50%;
+  border:1.5px solid rgba(0,229,255,.72);
+  background:rgba(9,30,58,.82);color:#f0f9ff;
+  font:800 12px Vazirmatn;backdrop-filter:blur(8px);
+  box-shadow:0 0 20px rgba(0,229,255,.25);touch-action:none;cursor:pointer;
+}
+.mobile-action:active,.mobile-action.active{transform:scale(.92);background:rgba(0,229,255,.38);border-color:#fff}
+.run-action{right:20px;bottom:34px;width:68px;height:68px}
+.use-action{right:100px;bottom:42px;width:56px;height:56px;font-size:13px;border-color:rgba(192,132,252,.8);box-shadow:0 0 20px rgba(168,85,247,.3)}
+
+@media(min-width:900px) and (pointer:fine){
+  .camera-zone{display:none}
+  .joystick-zone{opacity:.85}
+}
+@media(max-width:820px){
+  .admin-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .topbar{top:10px;right:10px;left:10px}
+  .brand{padding:6px 10px}
+  .brand-mark{width:30px;height:30px;font-size:15px}
+  .brand strong{font-size:12px}
+  .btn{padding:7px 10px;font-size:11px}
+  .news-grid,.styles-grid{grid-template-columns:1fr}
+  .interact-prompt{bottom:135px;font-size:11px;padding:8px 15px}
+}
+</style>
+</head>
+<body class="locked-guest">
+<div id="diagBox" style="display:none;position:fixed;z-index:50;inset:16px;margin:auto;max-width:540px;height:fit-content;max-height:75vh;overflow:auto;background:rgba(8,20,42,.96);border:1px solid #f87171;border-radius:18px;padding:18px;color:#fff;font-family:Vazirmatn,sans-serif;direction:rtl;box-shadow:0 20px 60px rgba(0,0,0,.8)">
+  <div style="font-weight:900;font-size:15px;color:#fca5a5;margin-bottom:8px">خطای اجرای صفحه شناسایی شد</div>
+  <div id="diagText" style="font-size:12px;line-height:1.8;color:#e2e8f0;background:rgba(0,0,0,.35);padding:10px 12px;border-radius:10px;white-space:pre-wrap;word-break:break-word;user-select:text"></div>
+  <div style="display:flex;gap:8px;margin-top:14px">
+    <button onclick="document.getElementById('diagBox').style.display='none'" style="flex:1;padding:9px;border-radius:10px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font:700 12px Vazirmatn;cursor:pointer">بستن و ادامه</button>
+    <button onclick="location.reload()" style="padding:9px 14px;border-radius:10px;border:1px solid #94a3b8;background:#1e293b;color:#fff;font:700 12px Vazirmatn;cursor:pointer">تلاش مجدد</button>
+  </div>
+</div>
+<script>
+(function(){
+  function showDiag(msg){
+    var box=document.getElementById('diagBox');
+    var txt=document.getElementById('diagText');
+    if(box && txt){
+      txt.textContent=(txt.textContent?txt.textContent+'\n---\n':'')+msg;
+      box.style.display='block';
+    }
+  }
+  window.addEventListener('error',function(e){
+    showDiag('Error: '+(e.message||'خطای ناشناخته')+(e.filename?' ('+e.filename+':'+e.lineno+')':''));
+  });
+  window.addEventListener('unhandledrejection',function(e){
+    var r=e.reason;
+    showDiag('Promise Error: '+(r && r.message ? r.message : String(r||'خطای شبکه/ماژول')));
+  });
+})();
+</script>
+<canvas id="scene"></canvas>
+<div class="vignette"></div>
+
+<!-- عنصر ویدیوی استریم HLS -->
+<video id="tvVideo" playsinline webkit-playsinline loop style="display:none"></video>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">AI</div>
+    <div class="brand-info">
+      <strong>شهر هوشمند سایبری</strong>
+      <span class="online-pill"><span class="online-dot"></span><span id="onlineCountText">۱ نفر آنلاین</span></span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn cyber" id="adminOpen" style="display:none">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
+      پنل مدیریت
+    </button>
+    <button class="btn boutique" id="boutiqueOpen">لباس فروشی</button>
+    <button class="btn" id="newsOpen">اخبار روز</button>
+    <button class="btn primary" id="accountBtn">خروج</button>
+  </div>
+</div>
+
+<div class="mobile-controls" id="mobileControls">
+  <div class="camera-zone" id="cameraZone"></div>
+  <div class="joystick-zone" id="joystickZone">
+    <div class="joystick-base"><div class="joystick-knob" id="joystickKnob"></div></div>
+  </div>
+  <button class="mobile-action run-action" id="jumpButton">پریدن</button>
+  <button class="mobile-action use-action" id="useButton">تعامل</button>
+</div>
+
+<button class="interact-prompt" id="interactPrompt">تعامل</button>
+<div class="toast" id="toast"></div>
+
+<!-- مودال ورود اجباری (بدون لاگین ورود به بازی ممکن نیست) -->
+<div class="modal show" id="authModal">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 id="authTitle">ورود به حساب کاربری</h2>
+      <button class="close" id="authCloseBtn" data-close="authModal" style="display:none">×</button>
+    </div>
+    <div class="panel-body">
+      <p style="margin:0 0 14px;font-size:12px;color:#bae6fd;line-height:1.75">برای ورود به دنیای سه‌بعدی شهر سایبری، چت با هوش مصنوعی و بازدید از مغازه‌ها، ابتدا وارد حساب خود شوید.</p>
+      <label class="field"><span>نام کاربری (انگلیسی)</span><input id="authUsername" autocomplete="username" placeholder="مثلاً ali_ai"></label>
+      <label class="field"><span>رمز عبور</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="حداقل ۶ کاراکتر"></label>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn primary" id="authSubmit" style="flex:1">ورود</button>
+        <button class="btn" id="authToggle">ساخت حساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال چت هوش مصنوعی (جمع‌و‌جور، زیبا و مرتب + منوی کشویی ۴ گفت‌وگوی آخر) -->
+<div class="modal" id="chatModal">
+  <div class="panel chat-panel">
+    <div class="chat-head-cyber">
+      <div class="ai-badge">
+        <span class="ai-core"></span>
+        <h2 id="chatTitle">هوش مصنوعی · ایستگاه ۱</h2>
+      </div>
+      <div class="chat-head-actions">
+        <button class="btn sm" id="convDrawerToggle" title="منوی کشویی گفت‌وگوهای من">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          گفت‌وگوهای من (۴)
+        </button>
+        <button class="close" data-close="chatModal">×</button>
+      </div>
+    </div>
+
+    <div class="conv-drawer" id="convDrawer">
+      <div class="conv-drawer-head">
+        <span>۴ گفت‌وگوی اخیر شما (اختصاصی شما)</span>
+        <button class="btn primary sm" id="newConvBtn">+ گفت‌وگوی جدید</button>
+      </div>
+      <div class="conv-list" id="convList"></div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-compose">
+      <textarea id="chatInput" rows="1" placeholder="پیام خود را بنویسید..."></textarea>
+      <button class="btn" id="sendBtn">ارسال</button>
+    </div>
+  </div>
+</div>
+
+<!-- مودال لباس فروشی: انتخاب جنسیت (پسر / دختر) + ۴ استایل متنوع برای هر کدام -->
+<div class="modal" id="boutiqueModal">
+  <div class="panel boutique-panel">
+    <div class="panel-head">
+      <h2>بوتیک لباس فروشی · تغییر جنسیت و استایل</h2>
+      <button class="close" data-close="boutiqueModal">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="gender-switch">
+        <button class="gender-btn boy active" id="genderBoyBtn" type="button">کاراکتر پسر (۴ استایل)</button>
+        <button class="gender-btn girl" id="genderGirlBtn" type="button">کاراکتر دختر (۴ استایل)</button>
+      </div>
+      <div class="styles-grid" id="stylesGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال پنل مدیریت (فقط برای ادمین plato_ad69 و کاربران ادمین) -->
+<div class="modal" id="adminModal">
+  <div class="panel admin-panel">
+    <div class="panel-head">
+      <h2>پنل مدیریت شهر هوشمند سایبری</h2>
+      <button class="close" data-close="adminModal">×</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-admin-tab="users">کاربران و تاریخچه چت‌ها</button>
+      <button class="admin-tab" data-admin-tab="settings">تنظیم API هوش مصنوعی و اخبار روز</button>
+    </div>
+    <div class="admin-body">
+      <div id="adminTabUsers">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+          <span style="font-size:12px;color:#bae6fd">روی هر کاربر بزنید تا گفت‌وگوهایش باز شود، سپس روی هر گفت‌وگو بزنید تا پیام‌هایش را ببینید.</span>
+          <button class="btn sm primary" id="adminReloadUsers">↻ بروزرسانی لیست</button>
+        </div>
+        <div class="admin-grid">
+          <div class="admin-col">
+            <div class="admin-col-head"><span>کاربران بازی</span><span id="adminUsersCount">0</span></div>
+            <div class="admin-col-list" id="adminUsersList"></div>
+          </div>
+          <div class="admin-col">
+            <div class="admin-col-head"><span>گفت‌وگوهای کاربر</span><span id="adminConvsCount">0</span></div>
+            <div class="admin-col-list" id="adminConvsList">
+              <div class="msg system">یک کاربر را انتخاب کنید</div>
+            </div>
+          </div>
+          <div class="admin-col">
+            <div class="admin-col-head"><span>متن پیام‌های گفت‌وگو</span><span id="adminMsgsCount">0</span></div>
+            <div class="admin-chat-view" id="adminMsgsList">
+              <div class="msg system">یک گفت‌وگو را انتخاب کنید</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminTabSettings" style="display:none">
+        <div class="admin-card">
+          <h3>کلید مشترک هوش مصنوعی Gemini (برای همه کاربران)</h3>
+          <p>کلیدی که اینجا ثبت می‌کنید ذخیره می‌شود تا تمام کاربران بازی بدون نیاز به وارد کردن کلید شخصی بتوانند با هوش مصنوعی چت کنند.</p>
+          <label class="field">
+            <span>Gemini API Key</span>
+            <input id="adminApiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off">
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary" id="adminSaveSharedKey">ذخیره کلید برای همه</button>
+            <button class="btn" id="adminToggleKeyVis">نمایش / مخفی‌سازی</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>مدیریت و بروزرسانی اخبار روز بیلبورد</h3>
+          <p>با زدن دکمه زیر، آخرین اخبار فارسی دریافت می‌شود و به‌صورت زنده روی بیلبورد سه‌بعدی تمام کاربران آنلاین همگام‌سازی می‌گردد.</p>
+          <button class="btn cyber" id="adminBroadcastNews">↻ دریافت و همگام‌سازی اخبار برای همه</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال اخبار -->
+<div class="modal" id="newsModal">
+  <div class="panel news-panel">
+    <div class="panel-head">
+      <h2>تیتر اخبار روز جهان (فارسی)</h2>
+      <button class="close" data-close="newsModal">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const canvas=document.querySelector('#scene');
+const isTouch='ontouchstart' in window || navigator.maxTouchPoints>0 || matchMedia('(max-width:850px)').matches;
+
+const renderer=new THREE.WebGLRenderer({
+  canvas,
+  antialias:true,
+  alpha:false,
+  powerPreference:'high-performance',
+  stencil:false
+});
+renderer.setPixelRatio(Math.min(devicePixelRatio,isTouch?2.0:2.25));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.22;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+const scene=new THREE.Scene();
+
+/* ================= آسمان روشن روز با عمق لطیف ================= */
+function createDaySkyTexture(){
+  const c=document.createElement('canvas');c.width=64;c.height=512;
+  const ctx=c.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,512);
+  g.addColorStop(0,'#155ec2');
+  g.addColorStop(0.32,'#2c88e0');
+  g.addColorStop(0.68,'#78c5f5');
+  g.addColorStop(1,'#e2f4ff');
+  ctx.fillStyle=g;ctx.fillRect(0,0,64,512);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+scene.background=createDaySkyTexture();
+scene.fog=new THREE.FogExp2(0xa8dcf9,0.0042);
+
+const camera=new THREE.PerspectiveCamera(56,innerWidth/innerHeight,0.1,280);
+camera.position.set(0,8.6,23.5);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,2.1,9.0);
+controls.enabled=!isTouch;
+controls.enableDamping=true;
+controls.dampingFactor=0.07;
+controls.maxPolarAngle=Math.PI*0.47;
+controls.minDistance=5.0;
+controls.maxDistance=36;
+
+const hemiLight=new THREE.HemisphereLight(0xf0f9ff,0x3c7d50,2.25);
+scene.add(hemiLight);
+
+const sunLight=new THREE.DirectionalLight(0xfffbeb,3.25);
+sunLight.position.set(-22,36,22);
+sunLight.castShadow=true;
+sunLight.shadow.mapSize.set(2048,2048);
+sunLight.shadow.camera.left=-36;
+sunLight.shadow.camera.right=36;
+sunLight.shadow.camera.top=36;
+sunLight.shadow.camera.bottom=-36;
+sunLight.shadow.bias=-0.00025;
+scene.add(sunLight);
+
+const skyFill=new THREE.PointLight(0x7dd3fc,1.5,32);
+skyFill.position.set(0,6.5,8);
+scene.add(skyFill);
+
+/* ================= سیستم برخورد واقعی ================= */
+const colliders=[];
+const PLAYER_RADIUS=0.52;
+
+function addBoxCollider(cx,cz,w,d){
+  colliders.push({type:'box',cx,cz,hw:w/2,hd:d/2});
+}
+function addCylCollider(cx,cz,r){
+  colliders.push({type:'cyl',cx,cz,r});
+}
+
+function resolveCollisions(pos){
+  for(const col of colliders){
+    if(col.type==='cyl'){
+      const dx=pos.x-col.cx;
+      const dz=pos.z-col.cz;
+      const minDist=col.r+PLAYER_RADIUS;
+      const distSq=dx*dx+dz*dz;
+      if(distSq<minDist*minDist){
+        const dist=Math.sqrt(distSq)||0.0001;
+        const push=minDist-dist;
+        pos.x+=(dx/dist)*push;
+        pos.z+=(dz/dist)*push;
+      }
+    }else if(col.type==='box'){
+      const closestX=Math.max(col.cx-col.hw,Math.min(pos.x,col.cx+col.hw));
+      const closestZ=Math.max(col.cz-col.hd,Math.min(pos.z,col.cz+col.hd));
+      const dx=pos.x-closestX;
+      const dz=pos.z-closestZ;
+      const distSq=dx*dx+dz*dz;
+      if(distSq<PLAYER_RADIUS*PLAYER_RADIUS){
+        const dist=Math.sqrt(distSq);
+        if(dist>0.0001){
+          const push=PLAYER_RADIUS-dist;
+          pos.x+=(dx/dist)*push;
+          pos.z+=(dz/dist)*push;
+        }else{
+          const penX=col.hw+PLAYER_RADIUS-Math.abs(pos.x-col.cx);
+          const penZ=col.hd+PLAYER_RADIUS-Math.abs(pos.z-col.cz);
+          if(penX<penZ){
+            pos.x=col.cx+(pos.x>=col.cx ? col.hw+PLAYER_RADIUS : -(col.hw+PLAYER_RADIUS));
+          }else{
+            pos.z=col.cz+(pos.z>=col.cz ? col.hd+PLAYER_RADIUS : -(col.hd+PLAYER_RADIUS));
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ================= تکسچرهای باکیفیت و جزئیات‌دار ================= */
+function makeTexture(size,drawFn,repeatX=1,repeatY=1){
+  const c=document.createElement('canvas');c.width=size;c.height=size;
+  const ctx=c.getContext('2d');
+  drawFn(ctx,size);
+  const tex=new THREE.CanvasTexture(c);
+  tex.colorSpace=THREE.SRGBColorSpace;
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  tex.repeat.set(repeatX,repeatY);
+  tex.anisotropy=8;
+  return tex;
+}
+
+const grassTex=makeTexture(512,(ctx,s)=>{
+  ctx.fillStyle='#2c7d4d';ctx.fillRect(0,0,s,s);
+  for(let i=0;i<4200;i++){
+    const x=Math.random()*s, y=Math.random()*s;
+    ctx.fillStyle=i%4===0?'#48b573':(i%3===0?'#37965d':(i%2===0?'#22613b':'#55c481'));
+    ctx.fillRect(x,y,2,6);
+  }
+},28,28);
+
+const paverTex=makeTexture(512,(ctx,s)=>{
+  ctx.fillStyle='#3c4f63';ctx.fillRect(0,0,s,s);
+  const cols=4, rows=4, pw=s/cols, ph=s/rows;
+  for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+      const x=c*pw, y=r*ph;
+      const g=ctx.createLinearGradient(x,y,x+pw,y+ph);
+      if((r+c)%2===0){g.addColorStop(0,'#6f87a0');g.addColorStop(1,'#5c728a');}
+      else{g.addColorStop(0,'#637991');g.addColorStop(1,'#50657c');}
+      ctx.fillStyle=g;
+      ctx.fillRect(x+4,y+4,pw-8,ph-8);
+      ctx.strokeStyle='#2c3b4a';ctx.lineWidth=4;
+      ctx.strokeRect(x+2,y+2,pw-4,ph-4);
+    }
+  }
+},3,12);
+
+const roadTex=makeTexture(512,(ctx,s)=>{
+  ctx.fillStyle='#232e3c';ctx.fillRect(0,0,s,s);
+  for(let i=0;i<2600;i++){
+    ctx.fillStyle=i%2?'rgba(255,255,255,0.035)':'rgba(0,0,0,0.11)';
+    ctx.fillRect(Math.random()*s,Math.random()*s,2,2);
+  }
+  ctx.fillStyle='#f8fafc';
+  ctx.fillRect(0,s/2-7,s*0.36,14);
+  ctx.fillRect(s*0.56,s/2-7,s*0.36,14);
+},18,1);
+
+const floorInsideTex=makeTexture(512,(ctx,s)=>{
+  ctx.fillStyle='#19314c';ctx.fillRect(0,0,s,s);
+  ctx.strokeStyle='rgba(125,211,252,0.18)';ctx.lineWidth=2;
+  for(let i=0;i<=s;i+=64){
+    ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,s);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(s,i);ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(0,229,255,0.12)';ctx.lineWidth=1;
+  for(let i=32;i<s;i+=64){
+    ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,s);ctx.stroke();
+  }
+},8,6);
+
+const woodTex=makeTexture(256,(ctx,s)=>{
+  ctx.fillStyle='#6e4529';ctx.fillRect(0,0,s,s);
+  for(let y=0;y<s;y+=6){
+    ctx.fillStyle=y%12===0?'#56341d':'#7d5031';
+    ctx.fillRect(0,y,s,3);
+  }
+},2,2);
+
+const metalTex=makeTexture(256,(ctx,s)=>{
+  ctx.fillStyle='#64748b';ctx.fillRect(0,0,s,s);
+  ctx.fillStyle='rgba(255,255,255,0.14)';
+  for(let i=0;i<280;i++)ctx.fillRect(Math.random()*s,Math.random()*s,18,2);
+  ctx.fillStyle='rgba(15,23,42,0.16)';
+  for(let i=0;i<180;i++)ctx.fillRect(Math.random()*s,Math.random()*s,12,2);
+},3,3);
+
+const barkTex=makeTexture(256,(ctx,s)=>{
+  ctx.fillStyle='#593720';ctx.fillRect(0,0,s,s);
+  for(let x=0;x<s;x+=8){
+    ctx.fillStyle=x%16===0?'#422715':'#6e462b';
+    ctx.fillRect(x,0,4,s);
+  }
+  for(let i=0;i<300;i++){
+    ctx.fillStyle='rgba(25,14,6,0.25)';
+    ctx.fillRect(Math.random()*s,Math.random()*s,3,18);
+  }
+},1,2);
+
+const mat=(opts)=>new THREE.MeshStandardMaterial(opts);
+const grassMat=mat({map:grassTex,roughness:0.84});
+const outerGroundMat=mat({color:0x296b42,roughness:0.92});
+const paverMat=mat({map:paverTex,roughness:0.38,metalness:0.18});
+const curbMat=mat({color:0xdbe4ee,roughness:0.42,metalness:0.12});
+const roadMat=mat({map:roadTex,roughness:0.52,metalness:0.14});
+const buildingFloorMat=mat({map:floorInsideTex,roughness:0.22,metalness:0.42});
+const concreteMat=mat({color:0xe2edf5,roughness:0.48,metalness:0.12});
+
+const silverChassisMat=mat({map:metalTex,color:0x94a3b8,roughness:0.26,metalness:0.78});
+const slateBodyMat=mat({map:metalTex,color:0x334155,roughness:0.32,metalness:0.62});
+const accentBlueMat=mat({color:0x0284c7,roughness:0.28,metalness:0.55});
+const chromeMat=mat({color:0xe2e8f0,roughness:0.16,metalness:0.9});
+const glassMat=new THREE.MeshPhysicalMaterial({
+  color:0x7dd3fc,metalness:0.05,roughness:0.1,transparent:true,opacity:0.22,reflectivity:0.92
+});
+const doorGlassMat=new THREE.MeshPhysicalMaterial({
+  color:0x38bdf8,metalness:0.1,roughness:0.08,transparent:true,opacity:0.35,reflectivity:0.95
+});
+const woodMat=mat({map:woodTex,roughness:0.42,metalness:0.12});
+const neonCyan=mat({color:0x00e5ff,emissive:0x00c8ff,emissiveIntensity:1.85});
+const neonPurple=mat({color:0xc084fc,emissive:0x9333ea,emissiveIntensity:1.65});
+const neonPink=mat({color:0xf472b6,emissive:0xdb2777,emissiveIntensity:1.75});
+const neonWarm=mat({color:0xfef08a,emissive:0xfacc15,emissiveIntensity:2.0});
+const screenMat=mat({color:0x0c2d48,emissive:0x0e4d75,emissiveIntensity:0.85,roughness:0.18});
+const leafMats=[
+  mat({color:0x15803d,roughness:0.68}),
+  mat({color:0x16a34a,roughness:0.65}),
+  mat({color:0x22c55e,roughness:0.62}),
+  mat({color:0x10b981,roughness:0.66})
+];
+
+const potMat=mat({color:0xd97706,roughness:0.5});
+const potRimMat=mat({color:0xf59e0b,roughness:0.42});
+const soilMat=mat({color:0x3b2314,roughness:0.95});
+const barkMat=mat({map:barkTex,color:0x6e472b,roughness:0.86});
+const puffGeo=new THREE.DodecahedronGeometry(1,2);
+
+const geoCache=new Map();
+function getBoxGeo(w,h,d){
+  const k=`b_${w}_${h}_${d}`;
+  if(!geoCache.has(k))geoCache.set(k,new THREE.BoxGeometry(w,h,d));
+  return geoCache.get(k);
+}
+function getCylGeo(r1,r2,h,s=16){
+  const k=`c_${r1}_${r2}_${h}_${s}`;
+  if(!geoCache.has(k))geoCache.set(k,new THREE.CylinderGeometry(r1,r2,h,s));
+  return geoCache.get(k);
+}
+function box(parent,w,h,d,material,x,y,z,cast=true){
+  const m=new THREE.Mesh(getBoxGeo(w,h,d),material);
+  m.position.set(x,y,z);
+  m.castShadow=cast;
+  m.receiveShadow=cast;
+  parent.add(m);return m;
+}
+function cyl(parent,r1,r2,h,material,x,y,z,s=16,cast=true){
+  const m=new THREE.Mesh(getCylGeo(r1,r2,h,s),material);
+  m.position.set(x,y,z);
+  m.castShadow=cast;
+  m.receiveShadow=cast;
+  parent.add(m);return m;
+}
+
+function addPottedPlant(parent,x,baseY,z,scale=1,withCollider=false){
+  const pg=new THREE.Group();
+  pg.position.set(x,baseY,z);
+  pg.scale.setScalar(scale);
+  parent.add(pg);
+  cyl(pg,0.34,0.25,0.52,potMat,0,0.26,0,18);
+  cyl(pg,0.37,0.37,0.08,potRimMat,0,0.52,0,18,false);
+  cyl(pg,0.3,0.3,0.05,soilMat,0,0.53,0,16,false);
+  cyl(pg,0.05,0.08,0.65,barkMat,0,0.85,0,10);
+  const leaves=[
+    [0,1.25,0,0.42,0.55,0.42,0],
+    [-0.26,1.05,0.14,0.34,0.32,0.34,1],
+    [0.26,1.1,-0.12,0.35,0.34,0.35,2],
+    [0.08,1.52,0.12,0.28,0.36,0.28,3],
+    [-0.14,1.15,-0.22,0.3,0.3,0.3,2]
+  ];
+  leaves.forEach(([lx,ly,lz,sx,sy,sz,mi])=>{
+    const m=new THREE.Mesh(puffGeo,leafMats[mi%leafMats.length]);
+    m.position.set(lx,ly,lz);
+    m.scale.set(sx,sy,sz);
+    m.castShadow=true;
+    pg.add(m);
+  });
+  if(withCollider){
+    addCylCollider(x,z,0.42*scale);
+  }
+  return pg;
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function textSprite(text,opts={}){
+  const c=document.createElement('canvas');c.width=1024;c.height=256;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle=opts.bg||'rgba(8,28,54,.92)';
+  roundRect(ctx,10,10,1004,236,36);ctx.fill();
+  ctx.strokeStyle=opts.stroke||'#00e5ff';
+  ctx.lineWidth=6;ctx.stroke();
+  ctx.fillStyle=opts.color||'#ffffff';
+  ctx.font='900 84px Vazirmatn, sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(text,512,130,930);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));
+  s.scale.set(opts.w||6,opts.h||1.5,1);return s;
+}
+
+/* ================= خورشید، ابرها و پرنده‌ها ================= */
+const sunGroup=new THREE.Group();
+sunGroup.position.set(-28,36,-42);
+scene.add(sunGroup);
+const sunCore=new THREE.Mesh(
+  new THREE.SphereGeometry(4.4,24,20),
+  new THREE.MeshBasicMaterial({color:0xfffbeb})
+);
+const sunHalo=new THREE.Mesh(
+  new THREE.SphereGeometry(6.8,24,20),
+  new THREE.MeshBasicMaterial({color:0xfde047,transparent:true,opacity:0.32,depthWrite:false})
+);
+sunGroup.add(sunCore,sunHalo);
+
+const cloudGeo=new THREE.SphereGeometry(1,14,12);
+const cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.86,metalness:0.0,emissive:0xe0f2fe,emissiveIntensity:0.25});
+const clouds=[];
+function createCloud(x,y,z,scale=1){
+  const g=new THREE.Group();
+  g.position.set(x,y,z);
+  g.scale.setScalar(scale);
+  const puffs=[[0,0,0,2.4,1.3,1.6],[-2.0,-0.25,0.2,1.7,1.0,1.3],[2.1,-0.2,-0.1,1.8,1.05,1.35],[0.7,0.55,0.1,1.6,1.1,1.2],[-0.8,0.45,-0.2,1.5,1.0,1.2]];
+  puffs.forEach(([px,py,pz,sx,sy,sz])=>{
+    const m=new THREE.Mesh(cloudGeo,cloudMat);
+    m.position.set(px,py,pz);
+    m.scale.set(sx,sy,sz);
+    g.add(m);
+  });
+  scene.add(g);
+  clouds.push({group:g,speed:0.35+Math.random()*0.3});
+}
+[[-26,22,-30,1.4],[-6,25,-36,1.7],[18,21,-28,1.3],[34,24,-34,1.5],[-36,19,-14,1.15],[28,20,-12,1.2]].forEach(c=>createCloud(...c));
+
+const wingGeo=new THREE.BoxGeometry(0.45,0.03,0.14);
+const birdMat=new THREE.MeshBasicMaterial({color:0x1e293b});
+const birds=[];
+for(let i=0;i<7;i++){
+  const b=new THREE.Group();
+  const leftW=new THREE.Mesh(wingGeo,birdMat);leftW.position.x=-0.22;
+  const rightW=new THREE.Mesh(wingGeo,birdMat);rightW.position.x=0.22;
+  b.add(leftW,rightW);
+  const angle=(i/7)*Math.PI*2;
+  const radius=14+i*2.5;
+  const height=13+(i%3)*2.2;
+  b.position.set(Math.cos(angle)*radius,height,Math.sin(angle)*radius-6);
+  scene.add(b);
+  birds.push({group:b,leftW,rightW,angle,radius,height,speed:0.22+i*0.025,phase:i*1.1});
+}
+
+/* ================= زمین، جاده، پیاده‌رو و گذر عابر پیاده ================= */
+const OUTSIDE_GROUND_Y=0.04;
+const INSIDE_FLOOR_TOP_Y=0.60;
+
+box(scene,240,0.4,240,outerGroundMat,0,-0.32,0,false);
+box(scene,64,0.16,38,grassMat,0,-0.04,2,false);
+
+/* سنگ‌فرش جلوی مرکز هوش مصنوعی تا خیابان */
+box(scene,5.2,0.12,11.6,paverMat,0,0.05,11.2,false);
+box(scene,0.28,0.16,11.6,curbMat,-2.74,0.07,11.2,false);
+box(scene,0.28,0.16,11.6,curbMat,2.74,0.07,11.2,false);
+
+/* سنگ‌فرش روبروی مرکز هوش مصنوعی (سمت لباس فروشی و تلویزیون) */
+box(scene,26,0.12,10.5,paverMat,0,0.05,29.8,false);
+box(scene,26,0.16,0.28,curbMat,0,0.07,24.45,false);
+
+/* جاده اصلی */
+box(scene,240,0.12,7.2,roadMat,0,0.04,20.9,false);
+box(scene,240,0.18,0.34,curbMat,0,0.07,17.15,false);
+box(scene,240,0.18,0.34,curbMat,0,0.07,24.65,false);
+
+/* خط‌کشی عابر پیاده بین مرکز هوش مصنوعی و روبرو */
+for(let cx=-2.2;cx<=2.2;cx+=1.1){
+  box(scene,0.52,0.03,5.6,mat({color:0xf8fafc,roughness:0.5}),cx,0.11,20.9,false);
+}
+
+/* تیرهای چراغ خیابانی */
+for(let rx=-36;rx<=36;rx+=18){
+  if(Math.abs(rx - (-18))<4 || Math.abs(rx)<5)continue;
+  cyl(scene,0.1,0.16,5.0,silverChassisMat,rx,2.5,16.4,10,false);
+  box(scene,0.12,0.12,1.2,chromeMat,rx,4.95,16.9,false);
+  box(scene,0.24,0.06,0.6,neonCyan,rx,4.88,17.2,false);
+  addCylCollider(rx,16.4,0.22);
+}
+
+/* ================= ساختمان مرکز هوش مصنوعی ================= */
+const building=new THREE.Group();scene.add(building);
+
+const B_W=15.6, B_D=11.4, B_HALF_W=7.8, B_HALF_D=5.7;
+const B_FRONT_Z=B_HALF_D, B_BACK_Z=-B_HALF_D;
+
+box(building,B_W,0.45,B_D,concreteMat,0,0.22,0);
+box(building,B_W-0.6,0.16,B_D-0.6,buildingFloorMat,0,0.52,0);
+
+box(building,B_W+0.2,0.4,B_D+0.2,slateBodyMat,0,6.4,0);
+box(building,B_W+0.6,0.16,B_D+0.6,neonCyan,0,6.65,0,false);
+box(building,B_W-0.8,0.12,B_D-0.8,neonPurple,0,6.15,0,false);
+
+const insideLight=new THREE.PointLight(0x38bdf8,2.2,18);
+insideLight.position.set(0,4.6,0);
+building.add(insideLight);
+
+for(const wx of [-4.2,0,4.2]){
+  box(building,2.4,2.1,0.08,screenMat,wx,3.55,B_BACK_Z+0.38,false);
+  box(building,2.48,0.05,0.12,neonCyan,wx,4.62,B_BACK_Z+0.39,false);
+  box(building,2.48,0.05,0.12,neonPurple,wx,2.48,B_BACK_Z+0.39,false);
+}
+
+for(const sx of [-7.4,7.4]){
+  for(const sz of [-5.3,5.3]){
+    box(building,0.48,5.8,0.48,slateBodyMat,sx,3.35,sz);
+    box(building,0.1,5.6,0.1,neonCyan,sx+(sx>0?-0.23:0.23),3.35,sz+(sz>0?-0.23:0.23),false);
+  }
+}
+
+box(building,B_W-0.8,5.4,0.12,glassMat,0,3.3,B_BACK_Z+0.3,false);
+box(building,0.12,5.4,B_D-0.8,glassMat,-7.4,3.3,0,false);
+box(building,0.12,5.4,B_D-0.8,glassMat,7.4,3.3,0,false);
+for(let x=-5.4;x<=5.4;x+=2.7)box(building,0.1,5.4,0.16,slateBodyMat,x,3.3,B_BACK_Z+0.32,false);
+for(let z=-3.6;z<=3.6;z+=2.4){
+  box(building,0.16,5.4,0.1,slateBodyMat,-7.38,3.3,z,false);
+  box(building,0.16,5.4,0.1,slateBodyMat,7.38,3.3,z,false);
+}
+
+box(building,5.3,5.4,0.18,slateBodyMat,-4.75,3.3,B_FRONT_Z-0.3);
+box(building,5.3,5.4,0.18,slateBodyMat,4.75,3.3,B_FRONT_Z-0.3);
+box(building,4.4,0.35,0.24,silverChassisMat,0,5.82,B_FRONT_Z-0.3);
+box(building,4.5,0.08,0.28,neonCyan,0,5.64,B_FRONT_Z-0.3,false);
+
+box(building,0.18,5.65,0.28,silverChassisMat,-2.05,3.32,B_FRONT_Z-0.28);
+box(building,0.18,5.65,0.28,silverChassisMat,2.05,3.32,B_FRONT_Z-0.28);
+box(building,0.06,5.4,0.3,neonCyan,-1.94,3.32,B_FRONT_Z-0.28,false);
+box(building,0.06,5.4,0.3,neonCyan,1.94,3.32,B_FRONT_Z-0.28,false);
+box(building,0.36,0.14,0.34,neonCyan,0,5.46,B_FRONT_Z-0.18,false);
+
+const leftDoorGroup=new THREE.Group();
+leftDoorGroup.position.set(-2.0,0.60,B_FRONT_Z-0.28);
+building.add(leftDoorGroup);
+box(leftDoorGroup,1.94,5.3,0.1,doorGlassMat,0.97,2.68,0,false);
+box(leftDoorGroup,0.1,5.3,0.14,silverChassisMat,0.06,2.68,0);
+box(leftDoorGroup,0.1,5.3,0.14,silverChassisMat,1.88,2.68,0);
+box(leftDoorGroup,0.05,5.15,0.12,neonCyan,1.91,2.68,0.04,false);
+
+const rightDoorGroup=new THREE.Group();
+rightDoorGroup.position.set(2.0,0.60,B_FRONT_Z-0.28);
+building.add(rightDoorGroup);
+box(rightDoorGroup,1.94,5.3,0.1,doorGlassMat,-0.97,2.68,0,false);
+box(rightDoorGroup,0.1,5.3,0.14,silverChassisMat,-0.06,2.68,0);
+box(rightDoorGroup,0.1,5.3,0.14,silverChassisMat,-1.88,2.68,0);
+box(rightDoorGroup,0.05,5.15,0.12,neonCyan,-1.91,2.68,0.04,false);
+
+const doorCollider={type:'box',cx:0,cz:B_FRONT_Z-0.28,hw:2.0,hd:0.35};
+colliders.push(doorCollider);
+let doorOpenProgress=0;
+
+for(let i=0;i<3;i++){
+  const py=0.18+i*0.14,pz=B_FRONT_Z+0.45+i*0.82;
+  box(scene,5.8-i*0.3,0.2,0.92,concreteMat,0,py,pz);
+  box(scene,5.8-i*0.3,0.04,0.06,neonCyan,0,py+0.1,pz+0.44,false);
+}
+
+addBoxCollider(0,B_BACK_Z+0.3,B_W,0.45);
+addBoxCollider(-7.4,0,0.45,B_D);
+addBoxCollider(7.4,0,0.45,B_D);
+addBoxCollider(-4.75,B_FRONT_Z-0.3,5.3,0.45);
+addBoxCollider(4.75,B_FRONT_Z-0.3,5.3,0.45);
+
+addPottedPlant(scene,-2.95,0.04,B_FRONT_Z+0.85,1.12,true);
+addPottedPlant(scene,2.95,0.04,B_FRONT_Z+0.85,1.12,true);
+addPottedPlant(building,-6.3,INSIDE_FLOOR_TOP_Y,-4.2,1.15,true);
+addPottedPlant(building,6.3,INSIDE_FLOOR_TOP_Y,-4.2,1.15,true);
+addPottedPlant(building,-6.3,INSIDE_FLOOR_TOP_Y,3.6,1.08,true);
+addPottedPlant(building,6.3,INSIDE_FLOOR_TOP_Y,3.6,1.08,true);
+
+function createSignMesh(text,w=8.6,h=1.75,strokeColor='#00e5ff',bgColor='rgba(8,28,54,0.95)'){
+  const c=document.createElement('canvas');c.width=1280;c.height=280;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle=bgColor;
+  roundRect(ctx,14,14,1252,252,36);ctx.fill();
+  ctx.strokeStyle=strokeColor;ctx.lineWidth=8;ctx.stroke();
+  ctx.direction='rtl';
+  ctx.fillStyle='#ffffff';
+  ctx.font='900 94px Vazirmatn, sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(text,640,144,1160);
+  const tex=new THREE.CanvasTexture(c);
+  tex.colorSpace=THREE.SRGBColorSpace;
+  tex.anisotropy=8;
+  return new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,0.18),
+    new THREE.MeshStandardMaterial({map:tex,roughness:0.24,metalness:0.2})
+  );
+}
+
+const sign=createSignMesh('مرکز هوش مصنوعی',8.6,1.8,'#00e5ff');
+sign.position.set(0,7.55,B_FRONT_Z-0.08);
+building.add(sign);
+
+/* ================= ربات بالای ساختمان مرکز هوش مصنوعی ================= */
+const roofRobot=new THREE.Group();
+roofRobot.position.set(0,6.65,-1.2);
+building.add(roofRobot);
+
+cyl(roofRobot,1.75,2.05,0.35,silverChassisMat,0,0.18,0,24);
+cyl(roofRobot,1.82,1.82,0.08,neonCyan,0,0.36,0,24,false);
+
+for(const side of [-1,1]){
+  box(roofRobot,0.52,1.15,0.62,silverChassisMat,side*0.58,0.92,0);
+  box(roofRobot,0.62,0.28,0.78,accentBlueMat,side*0.58,0.46,0.06);
+  box(roofRobot,0.12,0.85,0.65,neonCyan,side*0.58+(side*0.24),0.95,0,false);
+}
+
+box(roofRobot,1.85,1.95,1.25,silverChassisMat,0,2.35,0);
+box(roofRobot,1.92,0.22,1.32,accentBlueMat,0,3.25,0);
+box(roofRobot,1.25,1.15,1.3,slateBodyMat,0,2.38,0.02);
+const chestCore=new THREE.Mesh(new THREE.OctahedronGeometry(0.36,1),neonCyan);
+chestCore.position.set(0,2.42,0.68);
+roofRobot.add(chestCore);
+const chestRing=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.05,10,24),neonPurple);
+chestRing.position.set(0,2.42,0.67);
+roofRobot.add(chestRing);
+
+const robotArms=[];
+for(const side of [-1,1]){
+  const armGrp=new THREE.Group();
+  armGrp.position.set(side*1.25,3.05,0);
+  roofRobot.add(armGrp);
+
+  const pauldron=new THREE.Mesh(new THREE.SphereGeometry(0.48,18,14),accentBlueMat);
+  pauldron.scale.set(1.1,0.9,1.0);
+  armGrp.add(pauldron);
+  box(armGrp,0.1,0.7,0.72,neonCyan,side*0.44,-0.05,0,false);
+
+  box(armGrp,0.38,1.35,0.42,silverChassisMat,side*0.12,-0.85,0);
+  box(armGrp,0.44,0.22,0.48,chromeMat,side*0.12,-1.52,0);
+  box(armGrp,0.34,0.34,0.38,neonPurple,side*0.12,-1.76,0,false);
+  robotArms.push({grp:armGrp,side});
+}
+
+const robotHead=new THREE.Group();
+robotHead.position.set(0,4.05,0.05);
+roofRobot.add(robotHead);
+
+cyl(robotHead,0.34,0.4,0.45,chromeMat,0,-0.55,-0.05,16);
+box(robotHead,1.55,1.18,1.25,silverChassisMat,0,0.1,0);
+box(robotHead,1.62,0.16,1.32,accentBlueMat,0,0.68,0);
+
+box(robotHead,1.28,0.48,1.28,slateBodyMat,0,0.12,0.03);
+box(robotHead,0.34,0.22,0.08,neonCyan,-0.34,0.14,0.67,false);
+box(robotHead,0.34,0.22,0.08,neonCyan,0.34,0.14,0.67,false);
+box(robotHead,0.66,0.07,0.08,neonPurple,0,-0.12,0.67,false);
+
+for(const side of [-1,1]){
+  cyl(robotHead,0.24,0.24,0.16,accentBlueMat,side*0.84,0.12,0,14).rotation.z=Math.PI/2;
+  cyl(robotHead,0.1,0.1,0.18,neonCyan,side*0.92,0.12,0,12,false).rotation.z=Math.PI/2;
+}
+cyl(robotHead,0.04,0.06,0.85,chromeMat,0,1.05,0,10);
+const antTip=new THREE.Mesh(new THREE.SphereGeometry(0.14,14,12),neonWarm);
+antTip.position.set(0,1.5,0);
+robotHead.add(antTip);
+
+/* ================= میزها، کامپیوترها و صندلی‌ها داخل مرکز هوش مصنوعی ================= */
+const monitorTargets=[];
+const chairSpots=[];
+const DESK_Z=-0.6;
+const CHAIR_Z=1.15;
+const SEAT_TOP_Y=INSIDE_FLOOR_TOP_Y+0.96;
+
+for(let i=0;i<3;i++){
+  const x=(i-1)*4.4, z=DESK_Z;
+
+  box(building,2.85,0.14,1.5,woodMat,x,INSIDE_FLOOR_TOP_Y+1.58,z);
+  box(building,2.89,0.06,1.54,neonCyan,x,INSIDE_FLOOR_TOP_Y+1.5,z,false);
+  for(const dx of [-1.22,1.22]){
+    box(building,0.14,1.52,1.2,slateBodyMat,x+dx,INSIDE_FLOOR_TOP_Y+0.76,z);
+    box(building,0.05,1.4,0.05,neonPurple,x+dx,INSIDE_FLOOR_TOP_Y+0.76,z+0.61,false);
+  }
+  addBoxCollider(x,z,2.85,1.5);
+
+  cyl(building,0.22,0.28,0.08,chromeMat,x,INSIDE_FLOOR_TOP_Y+1.68,z-0.32,16);
+  box(building,0.14,0.46,0.1,chromeMat,x,INSIDE_FLOOR_TOP_Y+1.92,z-0.35);
+  const screen=box(building,1.72,1.0,0.1,silverChassisMat,x,INSIDE_FLOOR_TOP_Y+2.52,z-0.3);
+  box(building,1.6,0.88,0.03,screenMat,x,INSIDE_FLOOR_TOP_Y+2.52,z-0.24,false);
+  box(building,1.76,0.04,0.12,neonCyan,x,INSIDE_FLOOR_TOP_Y+3.04,z-0.3,false);
+  box(building,1.76,0.04,0.12,neonCyan,x,INSIDE_FLOOR_TOP_Y+2.0,z-0.3,false);
+
+  const stLabel=textSprite(`AI • 0${i+1}`,{w:1.25,h:0.46,bg:'rgba(8,36,64,.75)',stroke:'#00e5ff',color:'#67e8f9'});
+  stLabel.position.set(x,INSIDE_FLOOR_TOP_Y+2.52,z-0.21);building.add(stLabel);
+
+  screen.userData.station=i+1;
+  monitorTargets.push(screen);
+
+  box(building,0.95,0.05,0.34,slateBodyMat,x-0.12,INSIDE_FLOOR_TOP_Y+1.67,z+0.28);
+  box(building,0.91,0.02,0.3,neonCyan,x-0.12,INSIDE_FLOOR_TOP_Y+1.7,z+0.28,false);
+  box(building,0.16,0.05,0.24,slateBodyMat,x+0.55,INSIDE_FLOOR_TOP_Y+1.67,z+0.28);
+
+  const chair=new THREE.Group();
+  chair.position.set(x,INSIDE_FLOOR_TOP_Y,CHAIR_Z);
+  building.add(chair);
+  addCylCollider(x,CHAIR_Z,0.44);
+
+  cyl(chair,0.08,0.08,0.35,chromeMat,0,0.18,0,10);
+  for(let a=0;a<5;a++){
+    const ang=(a/5)*Math.PI*2;
+    const leg=box(chair,0.1,0.07,0.48,chromeMat,Math.sin(ang)*0.22,0.06,Math.cos(ang)*0.22,false);
+    leg.rotation.y=ang;
+    cyl(chair,0.055,0.055,0.05,slateBodyMat,Math.sin(ang)*0.42,0.03,Math.cos(ang)*0.42,8,false);
+  }
+  cyl(chair,0.07,0.07,0.52,chromeMat,0,0.58,0,10);
+  box(chair,0.96,0.14,0.9,slateBodyMat,0,0.86,0);
+  box(chair,0.84,0.08,0.78,mat({color:0x0284c7,roughness:0.4}),0,0.94,0,false);
+  box(chair,1.0,0.05,0.94,neonCyan,0,0.82,0,false);
+
+  for(const dx of [-0.52,0.52]){
+    box(chair,0.08,0.36,0.08,chromeMat,dx,1.06,0,false);
+    box(chair,0.14,0.07,0.48,slateBodyMat,dx,1.26,0.04,false);
+  }
+  box(chair,0.88,1.15,0.15,slateBodyMat,0,1.48,0.4);
+  box(chair,0.68,0.95,0.08,mat({color:0x0284c7,roughness:0.4}),0,1.5,0.32,false);
+  box(chair,0.46,0.22,0.1,neonPurple,0,1.94,0.33,false);
+
+  chairSpots[i+1]={
+    x:x,
+    y:SEAT_TOP_Y,
+    z:CHAIR_Z+0.04,
+    standX:x,
+    standZ:CHAIR_Z+0.92,
+    rotY:0
+  };
+}
+
+/* ================= مغازه «لباس فروشی» روبروی مرکز هوش مصنوعی ================= */
+const boutique=new THREE.Group();
+boutique.position.set(7.6,0,29.0);
+boutique.rotation.y=Math.PI; // رو به مرکز هوش مصنوعی (-Z در دنیای اصلی)
+scene.add(boutique);
+
+const BT_W=8.6, BT_D=6.8;
+const btFloorMat=mat({color:0x241736,roughness:0.28,metalness:0.35});
+const btWallMat=mat({color:0x3b235a,roughness:0.4,metalness:0.25});
+const btTrimMat=mat({color:0xf472b6,roughness:0.25,metalness:0.6});
+
+box(boutique,BT_W,0.24,BT_D,concreteMat,0,0.12,0);
+box(boutique,BT_W-0.4,0.12,BT_D-0.4,btFloorMat,0,0.28,0);
+
+// دیوار پشتی و دیوارهای کناری (جلو باز و دعوت‌کننده است تا راحت وارد شوید)
+box(boutique,BT_W,4.3,0.28,btWallMat,0,2.2,-BT_D/2+0.14);
+box(boutique,0.28,4.3,BT_D,btWallMat,-BT_W/2+0.14,2.2,0);
+box(boutique,0.28,4.3,BT_D,btWallMat,BT_W/2-0.14,2.2,0);
+
+// سقف و نوار نئون صورتی/بنفش
+box(boutique,BT_W+0.3,0.32,BT_D+0.3,slateBodyMat,0,4.5,0);
+box(boutique,BT_W+0.5,0.1,BT_D+0.5,neonPink,0,4.68,0,false);
+
+// تابلوی بزرگ «لباس فروشی» بالای مغازه
+const boutiqueSign=createSignMesh('لباس فروشی',6.6,1.35,'#f472b6','rgba(35,15,58,0.96)');
+boutiqueSign.position.set(0,5.55,BT_D/2-0.12);
+boutiqueSign.userData.isBoutique=true;
+boutique.add(boutiqueSign);
+
+// رگال و مانکن‌های نمایش لباس داخل مغازه
+for(const mx of [-2.4,2.4]){
+  const rack=box(boutique,2.2,0.08,0.12,chromeMat,mx,2.2,-1.9);
+  box(boutique,0.08,2.1,0.08,chromeMat,mx-1.0,1.15,-1.9,false);
+  box(boutique,0.08,2.1,0.08,chromeMat,mx+1.0,1.15,-1.9,false);
+  for(let k=-0.7;k<=0.7;k+=0.35){
+    const coatColor=k<0?0x38bdf8:(k>0?0xf472b6:0xc084fc);
+    box(boutique,0.26,1.05,0.22,mat({color:coatColor,roughness:0.45}),mx+k,1.55,-1.9,false);
+  }
+}
+
+// میز پیشخوان و نقطه تعامل مغازه
+const counterMesh=box(boutique,2.8,1.05,0.85,woodMat,0,0.75,-0.5);
+box(boutique,2.86,0.06,0.9,neonPink,0,1.29,-0.5,false);
+counterMesh.userData.isBoutique=true;
+
+const boutiqueBadge=textSprite('تغییر جنسیت و استایل',{w:3.2,h:0.75,bg:'rgba(59,18,90,.92)',stroke:'#f472b6',color:'#fdf2f8'});
+boutiqueBadge.position.set(0,2.15,-0.5);
+boutiqueBadge.userData.isBoutique=true;
+boutique.add(boutiqueBadge);
+
+addPottedPlant(boutique,-3.5,0.34,2.5,0.95,false);
+addPottedPlant(boutique,3.5,0.34,2.5,0.95,false);
+
+// برخوردهای دیوارهای مغازه (با در نظر گرفتن چرخش Math.PI حول مرکز 7.6, 29.0)
+addBoxCollider(7.6,29.0+BT_D/2-0.14,BT_W,0.35);
+addBoxCollider(7.6-BT_W/2+0.14,29.0,0.35,BT_D);
+addBoxCollider(7.6+BT_W/2-0.14,29.0,0.35,BT_D);
+
+const boutiqueTargets=[boutiqueSign,counterMesh,boutiqueBadge];
+
+/* ================= تابلوی اخبار ================= */
+const board=new THREE.Group();
+scene.add(board);
+board.position.set(-10.2,0,9.2);
+board.rotation.y=0.45;
+
+for(const bx of [-3.4,3.4]){
+  cyl(board,0.24,0.32,4.4,silverChassisMat,bx,2.2,0,14);
+}
+
+const BOARD_W=9.8, BOARD_H=6.6, BOARD_Y=6.2;
+box(board,BOARD_W,BOARD_H,0.36,slateBodyMat,0,BOARD_Y,-0.02);
+box(board,BOARD_W+0.2,0.14,0.42,neonCyan,0,BOARD_Y+BOARD_H/2+0.07,-0.02,false);
+box(board,BOARD_W+0.2,0.14,0.42,neonPurple,0,BOARD_Y-BOARD_H/2-0.07,-0.02,false);
+
+const boardCanvas=document.createElement('canvas');
+boardCanvas.width=1600;
+boardCanvas.height=1080;
+const boardCtx=boardCanvas.getContext('2d');
+const boardTexture=new THREE.CanvasTexture(boardCanvas);
+boardTexture.colorSpace=THREE.SRGBColorSpace;
+boardTexture.anisotropy=8;
+
+const boardScreenMesh=new THREE.Mesh(
+  new THREE.PlaneGeometry(BOARD_W-0.36,BOARD_H-0.36),
+  new THREE.MeshBasicMaterial({map:boardTexture})
+);
+boardScreenMesh.position.set(0,BOARD_Y,0.18);
+boardScreenMesh.userData.isBillboard=true;
+board.add(boardScreenMesh);
+
+addBoxCollider(-10.2,9.2,7.2,0.9);
+
+function wrapPersianText(ctx,text,maxWidth,maxLines=2){
+  const words=String(text||'').trim().split(/\s+/);
+  const lines=[];
+  let current='';
+  for(const w of words){
+    const test=current ? current+' '+w : w;
+    if(ctx.measureText(test).width<=maxWidth){
+      current=test;
+    }else{
+      if(current)lines.push(current);
+      current=w;
+      if(lines.length>=maxLines)break;
+    }
+  }
+  if(current && lines.length<maxLines)lines.push(current);
+  if(lines.length===maxLines && words.join(' ')!==lines.join(' ')){
+    let last=lines[maxLines-1];
+    while(ctx.measureText(last+'…').width>maxWidth && last.length>4)last=last.slice(0,-1);
+    lines[maxLines-1]=last+'…';
+  }
+  return lines;
+}
+
+function drawBillboard(items){
+  const W=boardCanvas.width,H=boardCanvas.height;
+  const ctx=boardCtx;
+
+  ctx.fillStyle='#082340';
+  ctx.fillRect(0,0,W,H);
+
+  roundRect(ctx,32,26,W-64,104,22);
+  ctx.fillStyle='#0e3a66';ctx.fill();
+  ctx.strokeStyle='#00e5ff';ctx.lineWidth=4;ctx.stroke();
+
+  ctx.direction='rtl';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillStyle='#ffffff';
+  ctx.font='900 50px Vazirmatn, sans-serif';
+  ctx.fillText('آخرین اخبار روز جهان (فارسی)',W/2,78);
+
+  const startY=150,cardH=214,gap=16;
+  for(let i=0;i<4;i++){
+    const item=items[i];
+    const y=startY+i*(cardH+gap);
+
+    roundRect(ctx,32,y,W-64,cardH,20);
+    ctx.fillStyle='#0d2f54';ctx.fill();
+    ctx.strokeStyle=i%2===0?'#38bdf8':'#c084fc';
+    ctx.lineWidth=3.5;ctx.stroke();
+
+    roundRect(ctx,W-126,y+28,68,68,16);
+    ctx.fillStyle=i%2===0?'#00e5ff':'#c084fc';ctx.fill();
+    ctx.fillStyle='#06182b';
+    ctx.font='900 38px Vazirmatn, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText(String(i+1),W-92,y+63);
+
+    ctx.textAlign='right';
+    const textRight=W-148;
+    const textMaxW=W-195;
+
+    if(item){
+      ctx.fillStyle='#ffffff';
+      ctx.font='900 38px Vazirmatn, sans-serif';
+      const titleLines=wrapPersianText(ctx,item.title,textMaxW,1);
+      ctx.fillText(titleLines[0]||'',textRight,y+52);
+
+      const cleanDesc=(item.description||'برای مشاهده جزئیات روی تابلو کلیک کنید.').replace(/<[^>]*>/g,'').trim();
+      ctx.fillStyle='#e0f2fe';
+      ctx.font='600 29px Vazirmatn, sans-serif';
+      const descLines=wrapPersianText(ctx,cleanDesc||item.title,textMaxW,2);
+      descLines.forEach((line,li)=>{
+        ctx.fillText(line,textRight,y+112+li*44);
+      });
+    }else{
+      ctx.fillStyle='#bae6fd';
+      ctx.font='800 34px Vazirmatn, sans-serif';
+      ctx.fillText('در حال دریافت خبرهای تازه...',textRight,y+106);
+    }
+  }
+  boardTexture.needsUpdate=true;
+}
+drawBillboard([]);
+
+/* ================= تلویزیون سه‌بعدی روبروی خیابان ================= */
+const tvGroup=new THREE.Group();
+scene.add(tvGroup);
+tvGroup.position.set(-5.8,0,30.2);
+tvGroup.rotation.y=Math.PI;
+
+for(const tx of [-3.2,3.2]){
+  box(tvGroup,0.85,0.18,1.0,silverChassisMat,tx,0.09,0);
+  cyl(tvGroup,0.2,0.26,4.35,silverChassisMat,tx,2.25,0,16);
+  box(tvGroup,0.12,4.1,0.1,neonCyan,tx,2.25,0.24,false);
+}
+
+const TV_W=8.4, TV_H=5.8, TV_Y=5.8;
+box(tvGroup,TV_W+0.4,TV_H+0.4,0.44,silverChassisMat,0,TV_Y,-0.04);
+box(tvGroup,TV_W+0.12,TV_H+0.12,0.48,accentBlueMat,0,TV_Y,0);
+box(tvGroup,TV_W+0.36,0.16,0.54,neonCyan,0,TV_Y+TV_H/2+0.12,0.02,false);
+box(tvGroup,TV_W+0.36,0.16,0.54,neonCyan,0,TV_Y-TV_H/2-0.12,0.02,false);
+
+const videoEl=document.querySelector('#tvVideo');
+videoEl.crossOrigin='anonymous';
+
+const tvCanvas=document.createElement('canvas');
+tvCanvas.width=1280;tvCanvas.height=720;
+const tvCtx=tvCanvas.getContext('2d');
+const tvCanvasTex=new THREE.CanvasTexture(tvCanvas);
+tvCanvasTex.colorSpace=THREE.SRGBColorSpace;
+tvCanvasTex.minFilter=THREE.LinearFilter;
+tvCanvasTex.magFilter=THREE.LinearFilter;
+tvCanvasTex.generateMipmaps=false;
+
+let tvStatusText='برای پخش زنده تصویر و صدا روی تلویزیون ضربه بزنید';
+let hlsInstance=null,tvActive=false,tvCanReadVideoFrame=true;
+
+const tvScreenMat=new THREE.MeshBasicMaterial({map:tvCanvasTex});
+const tvScreenMesh=new THREE.Mesh(
+  new THREE.PlaneGeometry(TV_W-0.4,TV_H-0.4),
+  tvScreenMat
+);
+tvScreenMesh.position.set(0,TV_Y,0.25);
+tvScreenMesh.userData.isTV=true;
+tvGroup.add(tvScreenMesh);
+
+function renderTvFrame(t=0){
+  const ctx=tvCtx;
+  const ready=videoEl.readyState>=2 && !videoEl.paused && !videoEl.ended;
+  const hasDimensions=videoEl.videoWidth>0 && videoEl.videoHeight>0;
+
+  if(ready && hasDimensions && tvCanReadVideoFrame){
+    try{
+      ctx.drawImage(videoEl,0,0,1280,720);
+      tvCanvasTex.needsUpdate=true;
+      return;
+    }catch(_){
+      tvCanReadVideoFrame=false;
+    }
+  }
+
+  const g=ctx.createLinearGradient(0,0,1280,720);
+  g.addColorStop(0,'#082442');
+  g.addColorStop(0.5,'#123966');
+  g.addColorStop(1,'#231f4b');
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,1280,720);
+
+  const barCount=36;
+  const barW=22, gap=10;
+  const totalW=barCount*(barW+gap);
+  const startX=(1280-totalW)/2;
+  for(let i=0;i<barCount;i++){
+    const amp=tvActive ? (0.25+0.75*Math.abs(Math.sin(t*4.5+i*0.35))) : (0.12+0.08*Math.sin(i*0.5));
+    const bh=Math.round(amp*240);
+    const bx=startX+i*(barW+gap);
+    const by=430-bh;
+    ctx.fillStyle=i%3===0?'#00e5ff':(i%3===1?'#38bdf8':'#c084fc');
+    roundRect(ctx,bx,by,barW,bh,6);
+    ctx.fill();
+  }
+
+  roundRect(ctx,36,30,1208,74,16);
+  ctx.fillStyle='rgba(8,36,68,0.85)';ctx.fill();
+  ctx.strokeStyle='#00e5ff';ctx.lineWidth=3;ctx.stroke();
+
+  ctx.direction='rtl';ctx.textBaseline='middle';
+  ctx.fillStyle='#ffffff';ctx.font='900 34px Vazirmatn, sans-serif';
+  ctx.textAlign='right';
+  ctx.fillText('پخش زنده کانال PMC Music',1205,68);
+
+  ctx.textAlign='left';
+  ctx.fillStyle=tvActive?'#4ade80':'#fde047';
+  ctx.font='800 28px Vazirmatn, sans-serif';
+  ctx.fillText(tvActive?'ON AIR':'STANDBY',75,68);
+
+  ctx.textAlign='center';
+  ctx.fillStyle='#ffffff';ctx.font='800 34px Vazirmatn, sans-serif';
+  ctx.fillText(tvStatusText,640,515);
+
+  roundRect(ctx,36,612,1208,72,16);
+  ctx.fillStyle='rgba(8,28,54,0.85)';ctx.fill();
+  ctx.fillStyle='#bae6fd';ctx.font='700 26px Vazirmatn, sans-serif';
+  ctx.fillText('کلیک یا دکمه تعامل: شروع پخش زنده / قطع و وصل صدا',640,649);
+
+  tvCanvasTex.needsUpdate=true;
+}
+renderTvFrame(0);
+
+addBoxCollider(-5.8,30.2,6.8,1.0);
+
+const STREAM_URL='https://spf-onetv-9i4j.cfberry.workers.dev/?url=https://ca-rt.onetv.app/PMCMusic/index-0.m3u8';
+
+videoEl.addEventListener('loadedmetadata',()=>{
+  tvCanReadVideoFrame=true;
+  if(videoEl.videoWidth>0 && videoEl.videoHeight>0){
+    tvStatusText=videoEl.muted?'تصویر آماده است (برای وصل صدا بزنید)':'در حال پخش زنده تصویر و صدا';
+  }else{
+    tvStatusText='استریم فعلاً فقط صدا پخش می‌کند (سرور تصویر نفرستاد)';
+  }
+});
+
+videoEl.addEventListener('playing',()=>{
+  tvCanReadVideoFrame=true;
+  tvActive=true;
+  if(videoEl.videoWidth>0 && videoEl.videoHeight>0){
+    tvStatusText=videoEl.muted?'در حال پخش تصویر (صدا قطع است)':'در حال پخش زنده تصویر و صدا';
+  }else{
+    tvStatusText='در حال پخش زنده صدا (سرور تصویر نفرستاد)';
+  }
+});
+
+function startTvStream(unmute=false){
+  if(unmute)videoEl.muted=false;
+  tvActive=true;
+  tvCanReadVideoFrame=true;
+  tvStatusText='در حال اتصال به پخش زنده...';
+  renderTvFrame(gameClock);
+
+  const tryPlay=()=>{
+    videoEl.play().then(()=>{
+      if(videoEl.videoWidth>0 && videoEl.videoHeight>0){
+        tvStatusText=videoEl.muted?'در حال پخش تصویر (برای وصل صدا بزنید)':'در حال پخش زنده تصویر و صدا';
+      }else{
+        tvStatusText='در حال پخش صدا (سرور تصویر ارسال نکرد)';
+      }
+      renderTvFrame(gameClock);
+    }).catch(()=>{
+      tvStatusText='برای شروع پخش روی تلویزیون ضربه بزنید';
+      renderTvFrame(gameClock);
+    });
+  };
+
+  if(videoEl.canPlayType('application/vnd.apple.mpegurl')){
+    videoEl.src=STREAM_URL;
+    tryPlay();
+  }else if(window.Hls && window.Hls.isSupported()){
+    if(!hlsInstance){
+      hlsInstance=new window.Hls({
+        enableWorker:false,
+        lowLatencyMode:true,
+        xhrSetup:(xhr)=>{ xhr.withCredentials=false; }
+      });
+      hlsInstance.on(window.Hls.Events.MANIFEST_PARSED,()=>tryPlay());
+      hlsInstance.on(window.Hls.Events.ERROR,(_,data)=>{
+        if(data && data.fatal){
+          if(data.type===window.Hls.ErrorTypes.MEDIA_ERROR){
+            hlsInstance.recoverMediaError();
+          }else{
+            tvStatusText='خطا در اتصال به استریم زنده';
+            renderTvFrame(gameClock);
+          }
+        }
+      });
+    }
+    hlsInstance.loadSource(STREAM_URL);
+    hlsInstance.attachMedia(videoEl);
+  }else{
+    tvStatusText='مرورگر از پخش HLS پشتیبانی نمی‌کند';
+    renderTvFrame(gameClock);
+  }
+}
+
+function toggleTvSoundOrPlay(){
+  if(!tvActive){
+    startTvStream(true);
+    toast('در حال شروع پخش زنده تلویزیون...');
+  }else{
+    videoEl.muted=!videoEl.muted;
+    videoEl.play().catch(()=>{});
+    tvStatusText=videoEl.muted?'صدای تلویزیون قطع شد':'صدای تلویزیون وصل شد';
+    renderTvFrame(gameClock);
+    toast(tvStatusText);
+  }
+}
+
+/* ================= نرده‌ها و درختان باکیفیت و پرشاخ‌وبرگ ================= */
+function fenceLine(x1,z1,x2,z2,count){
+  const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),ang=Math.atan2(dx,dz);
+  for(let i=0;i<=count;i++){
+    const t=i/count,x=x1+dx*t,z=z1+dz*t;
+    cyl(scene,0.09,0.12,1.35,silverChassisMat,x,0.68,z,10);
+    cyl(scene,0.11,0.11,0.08,neonCyan,x,1.36,z,10,false);
+  }
+  const mx=(x1+x2)/2,mz=(z1+z2)/2;
+  const topRail=box(scene,0.09,0.09,len,chromeMat,mx,1.22,mz,false);
+  topRail.rotation.y=ang;
+  const neonRail=box(scene,0.06,0.06,len,neonCyan,mx,0.75,mz,false);
+  neonRail.rotation.y=ang;
+  const botRail=box(scene,0.1,0.1,len,silverChassisMat,mx,0.3,mz,false);
+  botRail.rotation.y=ang;
+  addBoxCollider(mx,mz,Math.abs(dx)+0.35,Math.abs(dz)+0.35);
+}
+fenceLine(-17.5,-11.5,17.5,-11.5,26);
+fenceLine(-17.5,-11.5,-17.5,13,18);
+fenceLine(17.5,-11.5,17.5,13,18);
+fenceLine(-17.5,13,-3.2,13,11);
+fenceLine(3.2,13,17.5,13,11);
+
+function tree(x,z,s=1){
+  const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);scene.add(g);
+  const seed=Math.abs(Math.round(x*17+z*11));
+
+  // ریشه، تنه و شاخه‌های پرجزئیات
+  cyl(g,0.22,0.46,0.55,barkMat,0,0.27,0,14);
+  cyl(g,0.16,0.26,2.2,barkMat,0,1.45,0,14);
+
+  const branchSpecs=[
+    [-0.32,2.35,0.14,0.48,-0.22,1.25],
+    [0.34,2.42,-0.12,-0.46,0.18,1.2],
+    [0.08,2.55,0.32,0.15,0.52,1.05],
+    [-0.14,2.5,-0.3,-0.18,-0.48,1.0]
+  ];
+  branchSpecs.forEach(([bx,by,bz,rz,rx,blen])=>{
+    const br=cyl(g,0.06,0.12,blen,barkMat,bx,by,bz,10);
+    br.rotation.z=rz;br.rotation.x=rx;
+  });
+
+  // تاج چندلایه و متراکم با سایه‌روشن طبیعی
+  const clusters=[
+    [0,3.25,0,1.35,0.98,1.28,0],
+    [-0.82,2.85,0.32,1.02,0.78,0.98,1],
+    [0.86,2.92,-0.25,1.05,0.82,1.0,2],
+    [0.14,3.92,0.22,0.96,0.78,0.92,3],
+    [-0.38,3.42,-0.62,0.92,0.74,0.9,2],
+    [0.48,3.22,0.62,0.88,0.72,0.86,1],
+    [0,3.55,-0.15,0.85,0.75,0.85,3]
+  ];
+  clusters.forEach(([px,py,pz,rx,ry,rz,mIdx],idx)=>{
+    const m=new THREE.Mesh(puffGeo,leafMats[(seed+mIdx)%leafMats.length]);
+    m.position.set(px,py,pz);
+    m.scale.set(rx,ry,rz);
+    m.rotation.set((idx%3)*0.45,(seed+idx)*0.8,0.2*(idx%2?1:-1));
+    m.castShadow=true;
+    m.receiveShadow=true;
+    g.add(m);
+  });
+
+  addCylCollider(x,z,0.46*s);
+}
+[
+  [-14.5,-8.5,1.12],[14.5,-8.5,1.12],[14,7.5,1.05],
+  [-9.5,-9.8,0.95],[9.5,-9.8,0.95],[10.5,11,0.95],
+  [-14.5,29.5,1.1],[14.5,29.5,1.1],[-1.5,33.5,1.05]
+].forEach(a=>tree(...a));
+
+for(const [lx,lz] of [[-8.5,-6.5],[8.5,-6.5],[8.5,8.5],[-15,0],[15,0]]){
+  cyl(scene,0.08,0.13,3.4,silverChassisMat,lx,1.7,lz,10);
+  cyl(scene,0.34,0.26,0.16,neonCyan,lx,3.45,lz,12,false);
+  addCylCollider(lx,lz,0.22);
+}
+
+/* ================= کاراکتر زیبا با پشتیبانی از پسر/دختر و ۴ استایل برای هر کدام ================= */
+const OUTFIT_CONFIG={
+  boy:[
+    {id:1,name:'سایبر نئون آبی',desc:'کاپشن سایبری فیروزه‌ای با شلوار تیره و کفش سفید',top:0x0284c7,trim:0x00e5ff,pants:0x1e293b,shoe:0xf8fafc,hair:0x18181b,swatches:['#0284c7','#00e5ff','#1e293b']},
+    {id:2,name:'اربان بنفش خیابانی',desc:'هودی بنفش مدرن با جزئیات نئون و شلوار ذغالی',top:0x6d28d9,trim:0xc084fc,pants:0x27272a,shoe:0xe2e8f0,hair:0x291d18,swatches:['#6d28d9','#c084fc','#27272a']},
+    {id:3,name:'اسپرت طلایی و سرمه‌ای',desc:'ژاکت سرمه‌ای با نوار طلایی گرم و شلوار جین تیره',top:0x0f172a,trim:0xfacc15,pants:0x1e3a5f,shoe:0xfef08a,hair:0x1c1917,swatches:['#0f172a','#facc15','#1e3a5f']},
+    {id:4,name:'کلاسیک زمردی شهری',desc:'پالتوی کوتاه زمردی با حاشیه فیروزه‌ای و شلوار مشکی',top:0x047857,trim:0x34d399,pants:0x111827,shoe:0xf1f5f9,hair:0x1f2937,swatches:['#047857','#34d399','#111827']}
+  ],
+  girl:[
+    {id:1,name:'سایبر صورتی و بنفش',desc:'بلوز و دامن مدرن صورتی نئونی با موی بلند براق',top:0xdb2777,trim:0xf9a8d4,pants:0x581c87,shoe:0xfdf2f8,hair:0x3b1838,swatches:['#db2777','#f9a8d4','#581c87']},
+    {id:2,name:'اقیانوسی فیروزه‌ای',desc:'لباس شیک فیروزه‌ای و سفید با استایل جوانانه',top:0x0891b2,trim:0x67e8f9,pants:0x0f172a,shoe:0xffffff,hair:0x271712,swatches:['#0891b2','#67e8f9','#0f172a']},
+    {id:3,name:'یاسی رویایی',desc:'استایل یاسی ملایم با جزئیات نقره‌ای و کفش روشن',top:0x9333ea,trim:0xe9d5ff,pants:0x3b0764,shoe:0xf3e8ff,hair:0x4a1d33,swatches:['#9333ea','#e9d5ff','#3b0764']},
+    {id:4,name:'مرجانی تابستانی',desc:'لباس مرجانی گرم با نوار طلایی و کفش کرم',top:0xe11d48,trim:0xfdba74,pants:0x312e81,shoe:0xfff7ed,hair:0x2b1610,swatches:['#e11d48','#fdba74','#312e81']}
+  ]
+};
+
+let currentAvatar={gender:'boy',styleId:1};
+
+function getStyleSpec(gender,styleId){
+  const g=gender==='girl'?'girl':'boy';
+  const list=OUTFIT_CONFIG[g];
+  return list.find(s=>s.id===Number(styleId))||list[0];
+}
+
+function sphere(parent,r,material,x,y,z,scale=[1,1,1]){
+  const g=sphere.g||(sphere.g=new THREE.SphereGeometry(1,20,16));
+  const m=new THREE.Mesh(g,material);
+  m.position.set(x,y,z);
+  m.scale.set(r*scale[0],r*scale[1],r*scale[2]);
+  m.castShadow=true;parent.add(m);return m;
+}
+
+function buildDetailedCharacter(opts={}){
+  const isRemote=!!opts.isRemote;
+  const labelText=opts.labelText||'';
+  const gender=opts.gender==='girl'?'girl':'boy';
+  const spec=getStyleSpec(gender,opts.styleId||1);
+
+  const skinM=mat({color:0xf4c7a3,roughness:0.48});
+  const topM=mat({color:spec.top,roughness:0.38,metalness:0.15});
+  const trimM=mat({color:spec.trim,emissive:spec.trim,emissiveIntensity:0.45,roughness:0.25});
+  const pantsM=mat({color:spec.pants,roughness:0.55});
+  const shoeM=mat({color:spec.shoe,roughness:0.32});
+  const hairM=mat({color:spec.hair,roughness:0.58});
+  const eyeMat=new THREE.MeshBasicMaterial({color:0x0f172a});
+
+  const grp=new THREE.Group();
+
+  // تنه خوش‌فرم و یقه
+  if(gender==='girl'){
+    box(grp,0.62,0.64,0.36,topM,0,1.62,0);
+    // دامن شیک
+    const skirt=cyl(grp,0.34,0.48,0.42,pantsM,0,1.14,0,16);
+    skirt.scale.set(1.15,1,0.85);
+    box(grp,0.66,0.06,0.38,trimM,0,1.32,0,false);
+  }else{
+    box(grp,0.76,0.96,0.42,topM,0,1.46,0);
+    box(grp,0.08,0.92,0.44,trimM,-0.22,1.46,0,false);
+    box(grp,0.08,0.92,0.44,trimM,0.22,1.46,0,false);
+  }
+  cyl(grp,0.2,0.24,0.16,skinM,0,1.98,0,14);
+  box(grp,0.52,0.06,0.36,trimM,0,1.92,0,false);
+
+  // سر با چشم، ابرو و مدل موی متناسب با پسر و دختر
+  const hGrp=new THREE.Group();
+  hGrp.position.set(0,2.25,0);
+  grp.add(hGrp);
+
+  sphere(hGrp,0.29,skinM,0,0,0,[0.92,1.03,0.95]);
+  // چشم‌ها در جهت نگاه (-Z)
+  sphere(hGrp,0.042,eyeMat,-0.1,0.02,-0.25,[1,1.2,0.6]);
+  sphere(hGrp,0.042,eyeMat,0.1,0.02,-0.25,[1,1.2,0.6]);
+
+  if(gender==='girl'){
+    sphere(hGrp,0.31,hairM,0,0.12,-0.02,[1.05,0.75,1.08]);
+    // موهای بلند کناری و پشت سر
+    box(hGrp,0.14,0.68,0.26,hairM,-0.28,-0.16,0.02);
+    box(hGrp,0.14,0.68,0.26,hairM,0.28,-0.16,0.02);
+    box(hGrp,0.48,0.62,0.16,hairM,0,-0.18,0.18);
+    // گیره / پاپیون ظریف
+    box(hGrp,0.16,0.08,0.08,trimM,0.18,0.28,-0.14,false);
+  }else{
+    sphere(hGrp,0.31,hairM,0,0.15,-0.02,[1.03,0.68,1.06]);
+    box(hGrp,0.44,0.16,0.22,hairM,0,0.24,-0.16,false);
+    // هدفون سایبری ظریف
+    for(const side of [-1,1]){
+      cyl(hGrp,0.1,0.1,0.08,silverChassisMat,side*0.28,0.02,0,12,false).rotation.z=Math.PI/2;
+      cyl(hGrp,0.065,0.065,0.09,trimM,side*0.29,0.02,0,12,false).rotation.z=Math.PI/2;
+    }
+    box(hGrp,0.58,0.045,0.06,silverChassisMat,0,0.31,0,false);
+  }
+
+  const arms=[],legs=[];
+  for(const side of [-1,1]){
+    const arm=new THREE.Group();
+    arm.position.set(side*(gender==='girl'?0.42:0.48),1.84,0);
+    grp.add(arm);
+    cyl(arm,0.095,0.115,0.58,topM,0,-0.28,0,12);
+    cyl(arm,0.1,0.1,0.05,trimM,0,-0.54,0,12,false);
+    sphere(arm,0.095,skinM,0,-0.64,0);
+    arms.push(arm);
+
+    const leg=new THREE.Group();
+    leg.position.set(side*0.18,0.96,0);
+    grp.add(leg);
+    cyl(leg,0.125,0.14,0.72,pantsM,0,-0.35,0,12);
+    box(leg,0.22,0.13,0.42,shoeM,0,-0.76,-0.07);
+    box(leg,0.23,0.04,0.43,trimM,0,-0.82,-0.07,false);
+    legs.push(leg);
+  }
+
+  const sh=new THREE.Mesh(
+    new THREE.CircleGeometry(0.55,20),
+    new THREE.MeshBasicMaterial({color:isRemote?0xa855f7:0x0284c7,transparent:true,opacity:0.22,depthWrite:false})
+  );
+  sh.rotation.x=-Math.PI/2;sh.position.y=0.02;grp.add(sh);
+
+  if(labelText){
+    const tag=textSprite(labelText,{w:2.4,h:0.62,bg:'rgba(8,24,48,.88)',stroke:'#f472b6',color:'#f0f9ff'});
+    tag.position.set(0,3.1,0);
+    grp.add(tag);
+  }
+
+  return {group:grp,armPivots:arms,legPivots:legs};
+}
+
+let player=null, armPivots=[], legPivots=[];
+
+function rebuildLocalCharacter(keepPos=true){
+  const prevPos=keepPos && player ? player.position.clone() : new THREE.Vector3(0,OUTSIDE_GROUND_Y,11.2);
+  const prevRot=keepPos && player ? player.rotation.y : 0;
+  if(player)scene.remove(player);
+  const built=buildDetailedCharacter({
+    isRemote:false,
+    gender:currentAvatar.gender,
+    styleId:currentAvatar.styleId
+  });
+  player=built.group;
+  armPivots=built.armPivots;
+  legPivots=built.legPivots;
+  player.position.copy(prevPos);
+  player.rotation.y=prevRot;
+  scene.add(player);
+}
+rebuildLocalCharacter(false);
+
+/* ================= وضعیت نشستن روی صندلی هنگام چت با هوش مصنوعی ================= */
+let isSeatedAtAI=false;
+let savedPlayerPos=null;
+let savedPlayerRotY=0;
+let activeSeatSpot=null;
+
+function sitPlayerOnChair(stationNum){
+  const spot=chairSpots[stationNum];
+  if(!spot)return;
+  if(!isSeatedAtAI){
+    savedPlayerPos={x:player.position.x,y:player.position.y,z:player.position.z};
+    savedPlayerRotY=player.rotation.y;
+  }
+  isSeatedAtAI=true;
+  activeSeatSpot=spot;
+  playerVy=0;
+  isGrounded=true;
+  player.position.set(spot.x,spot.y,spot.z);
+  player.rotation.y=spot.rotY;
+  broadcastPlayerState(true);
+}
+
+function standPlayerFromChair(){
+  if(!isSeatedAtAI)return;
+  const spot=activeSeatSpot;
+  isSeatedAtAI=false;
+  activeSeatSpot=null;
+  if(spot){
+    player.position.set(spot.standX,INSIDE_FLOOR_TOP_Y,spot.standZ);
+    resolveCollisions(player.position);
+    player.rotation.y=0;
+  }else if(savedPlayerPos){
+    player.position.set(savedPlayerPos.x,savedPlayerPos.y,savedPlayerPos.z);
+    player.rotation.y=savedPlayerRotY;
+  }
+  playerVy=0;
+  isGrounded=true;
+  armPivots[0].rotation.x=0;
+  armPivots[1].rotation.x=0;
+  legPivots[0].rotation.x=0;
+  legPivots[1].rotation.x=0;
+  broadcastPlayerState(true);
+}
+
+/* ================= همگام‌سازی زنده بازیکنان آنلاین (Supabase Realtime) ================= */
+const remotePlayers=new Map();
+
+function upsertRemotePlayer(uid,state){
+  if(!uid || (currentUser && uid===currentUser.id))return;
+  const g=state.gender==='girl'?'girl':'boy';
+  const s=Number(state.styleId||1);
+  let rp=remotePlayers.get(uid);
+
+  if(rp && (rp.gender!==g || rp.styleId!==s)){
+    scene.remove(rp.group);
+    remotePlayers.delete(uid);
+    rp=null;
+  }
+
+  if(!rp){
+    const built=buildDetailedCharacter({
+      isRemote:true,
+      labelText:state.username||'بازیکن',
+      gender:g,
+      styleId:s
+    });
+    scene.add(built.group);
+    built.group.position.set(state.x??0,state.y??OUTSIDE_GROUND_Y,state.z??11.2);
+    built.group.rotation.y=state.rotY??0;
+    rp={
+      ...built,
+      targetPos:new THREE.Vector3(state.x??0,state.y??OUTSIDE_GROUND_Y,state.z??11.2),
+      targetRotY:state.rotY??0,
+      moving:!!state.moving,
+      seated:!!state.seated,
+      gender:g,
+      styleId:s,
+      username:state.username||'بازیکن',
+      lastSeen:performance.now()
+    };
+    remotePlayers.set(uid,rp);
+  }else{
+    rp.targetPos.set(state.x??rp.targetPos.x,state.y??rp.targetPos.y,state.z??rp.targetPos.z);
+    rp.targetRotY=state.rotY??rp.targetRotY;
+    rp.moving=!!state.moving;
+    rp.seated=!!state.seated;
+    rp.lastSeen=performance.now();
+  }
+}
+
+function removeRemotePlayer(uid){
+  const rp=remotePlayers.get(uid);
+  if(rp){
+    scene.remove(rp.group);
+    remotePlayers.delete(uid);
+  }
+}
+
+function updateRemotePlayers(dt){
+  const now=performance.now();
+  for(const [uid,rp] of remotePlayers.entries()){
+    if(now-rp.lastSeen>25000){
+      removeRemotePlayer(uid);
+      continue;
+    }
+    rp.group.position.lerp(rp.targetPos,1-Math.exp(-dt*12));
+    let diff=rp.targetRotY-rp.group.rotation.y;
+    while(diff>Math.PI)diff-=Math.PI*2;
+    while(diff<-Math.PI)diff+=Math.PI*2;
+    rp.group.rotation.y+=diff*Math.min(1,dt*12);
+
+    if(rp.seated){
+      rp.legPivots[0].rotation.x=-Math.PI/2.15;
+      rp.legPivots[1].rotation.x=-Math.PI/2.15;
+      rp.armPivots[0].rotation.x=-0.55;
+      rp.armPivots[1].rotation.x=-0.55;
+    }else{
+      const swing=rp.moving?Math.sin(gameClock*9.5)*0.52:0;
+      rp.armPivots[0].rotation.x=rp.moving?-swing*0.8:0;
+      rp.armPivots[1].rotation.x=rp.moving?swing*0.8:0;
+      rp.legPivots[0].rotation.x=rp.moving?swing:0;
+      rp.legPivots[1].rotation.x=rp.moving?-swing:0;
+    }
+  }
+}
+
+/* ================= کنترل حرکت و جوی‌استیک ================= */
+const keys={};
+let moving=false,nearestStation=0,nearTV=false,nearBoard=false,nearBoutique=false,gameClock=0,lastFrame=0;
+const keyMap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
+
+let playerVy=0,isGrounded=true;
+
+function getCurrentGroundY(x,z){
+  const insideAICenter=Math.abs(x)<7.15 && Math.abs(z)<5.05;
+  if(insideAICenter)return INSIDE_FLOOR_TOP_Y;
+  const insideBoutique=Math.abs(x-7.6)<3.9 && Math.abs(z-29.0)<3.0;
+  if(insideBoutique)return 0.34;
+  return OUTSIDE_GROUND_Y;
+}
+
+function triggerJump(){
+  if(!currentUser || isSeatedAtAI)return;
+  if(isGrounded){
+    playerVy=5.4;
+    isGrounded=false;
+    broadcastPlayerState(true);
+  }
+}
+
+addEventListener('keydown',e=>{
+  if(!currentUser)return;
+  if(document.activeElement?.tagName==='INPUT'||document.activeElement?.tagName==='TEXTAREA')return;
+  if(keyMap[e.code]){keys[keyMap[e.code]]=true;e.preventDefault()}
+  if(e.code==='Space'){e.preventDefault();triggerJump()}
+  if(e.code==='KeyE')triggerContextualAction();
+});
+addEventListener('keyup',e=>{
+  if(keyMap[e.code])keys[keyMap[e.code]]=false;
+});
+
+let cameraYaw=0,cameraPitch=0.16,cameraDistance=9.6;
+const joystickZone=document.querySelector('#joystickZone');
+const joystickKnob=document.querySelector('#joystickKnob');
+const cameraZone=document.querySelector('#cameraZone');
+let joystickPointer=null,cameraPointer=null,cameraLastX=0,cameraLastY=0;
+let joyVecX=0,joyVecY=0;
+
+function resetJoystick(){
+  joystickPointer=null;
+  joyVecX=0;joyVecY=0;
+  joystickKnob.style.transform='translate(0px,0px)';
+}
+function moveJoystick(e){
+  const rect=joystickZone.getBoundingClientRect();
+  let dx=e.clientX-(rect.left+rect.width/2);
+  let dy=e.clientY-(rect.top+rect.height/2);
+  const max=42,len=Math.hypot(dx,dy);
+  if(len>max){dx=dx/len*max;dy=dy/len*max}
+  joystickKnob.style.transform=`translate(${dx}px,${dy}px)`;
+  joyVecX=Math.abs(dx/max)>0.14 ? dx/max : 0;
+  joyVecY=Math.abs(dy/max)>0.14 ? dy/max : 0;
+}
+
+joystickZone.addEventListener('pointerdown',e=>{
+  if(!currentUser)return;
+  e.preventDefault();joystickPointer=e.pointerId;
+  joystickZone.setPointerCapture(e.pointerId);moveJoystick(e);
+});
+joystickZone.addEventListener('pointermove',e=>{
+  if(e.pointerId===joystickPointer){e.preventDefault();moveJoystick(e)}
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>{
+  joystickZone.addEventListener(t,e=>{if(e.pointerId===joystickPointer)resetJoystick()});
+});
+
+cameraZone.addEventListener('pointerdown',e=>{
+  if(!currentUser)return;
+  e.preventDefault();cameraPointer=e.pointerId;
+  cameraLastX=e.clientX;cameraLastY=e.clientY;
+  cameraZone.setPointerCapture(e.pointerId);
+});
+cameraZone.addEventListener('pointermove',e=>{
+  if(e.pointerId!==cameraPointer)return;
+  e.preventDefault();
+  const dx=e.clientX-cameraLastX,dy=e.clientY-cameraLastY;
+  cameraLastX=e.clientX;cameraLastY=e.clientY;
+  cameraYaw-=dx*0.0085;
+  cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*0.0055,-0.22,0.62);
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>{
+  cameraZone.addEventListener(t,e=>{if(e.pointerId===cameraPointer)cameraPointer=null});
+});
+
+const jumpButton=document.querySelector('#jumpButton');
+jumpButton.addEventListener('pointerdown',e=>{
+  if(!currentUser)return;
+  e.preventDefault();jumpButton.classList.add('active');
+  triggerJump();
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>{
+  jumpButton.addEventListener(t,()=>jumpButton.classList.remove('active'));
+});
+
+const useButton=document.querySelector('#useButton');
+const interactPrompt=document.querySelector('#interactPrompt');
+
+function triggerContextualAction(){
+  if(!currentUser){modal('authModal');return;}
+  if(nearestStation)openChat(nearestStation);
+  else if(nearBoutique)openBoutique();
+  else if(nearTV)toggleTvSoundOrPlay();
+  else if(nearBoard)modal('newsModal');
+  else toast('به میزهای هوش مصنوعی، لباس فروشی، بیلبورد یا تلویزیون نزدیک شوید');
+}
+useButton.addEventListener('pointerdown',e=>{e.preventDefault();triggerContextualAction()});
+interactPrompt.addEventListener('click',triggerContextualAction);
+
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+let downX=0,downY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!currentUser)return;
+  if(Math.hypot(e.clientX-downX,e.clientY-downY)>8)return;
+  pointer.x=e.clientX/innerWidth*2-1;
+  pointer.y=-(e.clientY/innerHeight)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  const hits=raycaster.intersectObjects([...monitorTargets,boardScreenMesh,tvScreenMesh,...boutiqueTargets],false);
+  if(hits.length){
+    const obj=hits[0].object;
+    if(obj.userData.station)openChat(obj.userData.station);
+    else if(obj.userData.isBoutique)openBoutique();
+    else if(obj.userData.isTV)toggleTvSoundOrPlay();
+    else if(obj.userData.isBillboard)modal('newsModal');
+  }
+});
+
+const fwdVec=new THREE.Vector3(),rightVec=new THREE.Vector3(),moveVec=new THREE.Vector3(),camTarget=new THREE.Vector3(),camDesired=new THREE.Vector3();
+
+function updateWorld(dt){
+  gameClock+=dt;
+
+  for(const c of clouds){
+    c.group.position.x+=c.speed*dt;
+    if(c.group.position.x>55)c.group.position.x=-55;
+  }
+
+  for(const b of birds){
+    b.angle+=b.speed*dt;
+    const nx=Math.cos(b.angle)*b.radius;
+    const nz=Math.sin(b.angle)*b.radius-6;
+    b.group.position.set(nx,b.height+Math.sin(gameClock*2+b.phase)*0.4,nz);
+    b.group.rotation.y=-b.angle;
+    const flap=Math.sin(gameClock*11+b.phase)*0.55;
+    b.leftW.rotation.z=flap;
+    b.rightW.rotation.z=-flap;
+  }
+
+  let anyNearDoor=Math.hypot(player.position.x-0,player.position.z-(B_FRONT_Z-0.28))<3.6;
+  if(!anyNearDoor){
+    for(const rp of remotePlayers.values()){
+      if(Math.hypot(rp.group.position.x-0,rp.group.position.z-(B_FRONT_Z-0.28))<3.6){
+        anyNearDoor=true;break;
+      }
+    }
+  }
+  const targetDoor=anyNearDoor?1:0;
+  doorOpenProgress+=(targetDoor-doorOpenProgress)*Math.min(1,dt*8);
+  leftDoorGroup.rotation.y=-doorOpenProgress*(Math.PI*0.48);
+  rightDoorGroup.rotation.y=doorOpenProgress*(Math.PI*0.48);
+  doorCollider.hw=doorOpenProgress>0.65?0.12:2.0;
+
+  robotHead.rotation.y=Math.sin(gameClock*1.1)*0.32;
+  robotHead.rotation.x=Math.sin(gameClock*1.8)*0.05;
+  chestCore.rotation.y=gameClock*1.6;
+  chestRing.rotation.x=gameClock*1.1;
+  for(const a of robotArms){
+    a.grp.rotation.x=Math.sin(gameClock*1.5+(a.side>0?0:Math.PI))*0.16;
+  }
+
+  renderTvFrame(gameClock);
+  updateRemotePlayers(dt);
+
+  if(!currentUser){
+    moving=false;
+    interactPrompt.style.display='none';
+    return;
+  }
+
+  if(isSeatedAtAI && activeSeatSpot){
+    moving=false;
+    player.position.set(activeSeatSpot.x,activeSeatSpot.y,activeSeatSpot.z);
+    player.rotation.y=activeSeatSpot.rotY;
+    legPivots[0].rotation.x=-Math.PI/2.15;
+    legPivots[1].rotation.x=-Math.PI/2.15;
+    armPivots[0].rotation.x=-0.55+Math.sin(gameClock*3)*0.04;
+    armPivots[1].rotation.x=-0.55-Math.sin(gameClock*3)*0.04;
+    interactPrompt.style.display='none';
+
+    if(isTouch){
+      camTarget.set(player.position.x,player.position.y+1.45,player.position.z-0.8);
+      camDesired.set(player.position.x,player.position.y+2.5,player.position.z+4.2);
+      camera.position.lerp(camDesired,1-Math.exp(-dt*10));
+      camera.lookAt(camTarget);
+    }
+    return;
+  }
+
+  if(isTouch){
+    fwdVec.set(-Math.sin(cameraYaw),0,-Math.cos(cameraYaw));
+  }else{
+    camera.getWorldDirection(fwdVec);fwdVec.y=0;fwdVec.normalize();
+  }
+  rightVec.set(-fwdVec.z,0,fwdVec.x);
+
+  moveVec.set(0,0,0);
+  if(keys.forward)moveVec.add(fwdVec);
+  if(keys.back)moveVec.sub(fwdVec);
+  if(keys.right)moveVec.add(rightVec);
+  if(keys.left)moveVec.sub(rightVec);
+
+  if(joyVecX!==0 || joyVecY!==0){
+    moveVec.addScaledVector(rightVec,joyVecX);
+    moveVec.addScaledVector(fwdVec,-joyVecY);
+  }
+
+  const wasMoving=moving;
+  moving=moveVec.lengthSq()>0.002;
+  if(moving){
+    moveVec.normalize();
+    const speed=5.3;
+    moveVec.multiplyScalar(speed*dt);
+
+    const prevX=player.position.x,prevZ=player.position.z;
+    player.position.x=THREE.MathUtils.clamp(player.position.x+moveVec.x,-24,24);
+    player.position.z=THREE.MathUtils.clamp(player.position.z+moveVec.z,-11.0,36.5);
+    resolveCollisions(player.position);
+
+    const actualDx=player.position.x-prevX;
+    const actualDz=player.position.z-prevZ;
+
+    if(Math.hypot(actualDx,actualDz)>0.0005){
+      const targetRot=Math.atan2(-actualDx,-actualDz);
+      let diff=targetRot-player.rotation.y;
+      while(diff>Math.PI)diff-=Math.PI*2;
+      while(diff<-Math.PI)diff+=Math.PI*2;
+      player.rotation.y+=diff*Math.min(1,dt*14);
+
+      if(!isTouch){
+        camera.position.x+=actualDx;
+        camera.position.z+=actualDz;
+        controls.target.x+=actualDx;
+        controls.target.z+=actualDz;
+      }
+    }
+  }
+
+  const groundY=getCurrentGroundY(player.position.x,player.position.z);
+
+  if(!isGrounded || playerVy!==0){
+    playerVy-=26*dt;
+    player.position.y+=playerVy*dt;
+    if(player.position.y<=groundY){
+      player.position.y=groundY;
+      playerVy=0;
+      isGrounded=true;
+    }
+  }else{
+    const freq=9.5;
+    const bob=moving?Math.abs(Math.cos(gameClock*freq))*0.06:0;
+    player.position.y+=(groundY+bob-player.position.y)*Math.min(1,dt*18);
+  }
+
+  if(moving || wasMoving!==moving || !isGrounded){
+    broadcastPlayerState(false);
+  }
+
+  let best=999;nearestStation=0;nearTV=false;nearBoard=false;nearBoutique=false;
+  for(let i=0;i<3;i++){
+    const sx=(i-1)*4.4;
+    const dist=Math.hypot(player.position.x-sx,player.position.z-(CHAIR_Z+0.55));
+    if(dist<best){best=dist;nearestStation=i+1}
+  }
+  const distBoutique=Math.hypot(player.position.x-7.6,player.position.z-28.5);
+  const distTV=Math.hypot(player.position.x-(-5.8),player.position.z-28.8);
+  const distBoard=Math.hypot(player.position.x-(-9.5),player.position.z-10.0);
+
+  if(best<3.4){
+    interactPrompt.style.display='block';
+    interactPrompt.textContent=`نشستن و گفت‌وگو با هوش مصنوعی (ایستگاه ${nearestStation})`;
+  }else if(distBoutique<4.4){
+    nearestStation=0;nearBoutique=true;
+    interactPrompt.style.display='block';
+    interactPrompt.textContent='ورود به لباس فروشی · تغییر جنسیت و استایل';
+  }else if(distTV<4.6){
+    nearestStation=0;nearTV=true;
+    interactPrompt.style.display='block';
+    interactPrompt.textContent=tvActive?(videoEl.muted?'وصل صدای تلویزیون':'قطع صدای تلویزیون'):'پخش زنده تلویزیون';
+  }else if(distBoard<4.8){
+    nearestStation=0;nearBoard=true;
+    interactPrompt.style.display='block';
+    interactPrompt.textContent='مشاهده جزئیات اخبار';
+  }else{
+    interactPrompt.style.display='none';
+    nearestStation=0;
+  }
+
+  const freq=9.5;
+  const amp=0.52;
+  const swing=moving?Math.sin(gameClock*freq)*amp:0;
+
+  for(let i=0;i<2;i++){
+    const dir=i===0?1:-1;
+    armPivots[i].rotation.x=moving?-swing*dir*0.8:0;
+    legPivots[i].rotation.x=moving?swing*dir:0;
+  }
+
+  if(isTouch){
+    camTarget.set(player.position.x,groundY+1.55,player.position.z);
+    const cp=Math.cos(cameraPitch),sp=Math.sin(cameraPitch);
+    camDesired.set(
+      camTarget.x+Math.sin(cameraYaw)*cp*cameraDistance,
+      camTarget.y+2.1+sp*cameraDistance,
+      camTarget.z+Math.cos(cameraYaw)*cp*cameraDistance
+    );
+    camera.position.lerp(camDesired,1-Math.exp(-dt*12));
+    camera.lookAt(camTarget);
+  }
+}
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio,isTouch?2.0:2.25));
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+let renderErrShown=false;
+function animate(now=0){
+  requestAnimationFrame(animate);
+  try{
+    const dt=Math.min((now-lastFrame)/1000||0,0.033);
+    lastFrame=now;
+    updateWorld(dt);
+    if(!isTouch)controls.update();
+    renderer.render(scene,camera);
+  }catch(err){
+    if(!renderErrShown){
+      renderErrShown=true;
+      const box=document.getElementById('diagBox');
+      const txt=document.getElementById('diagText');
+      if(box&&txt){
+        txt.textContent=(txt.textContent?txt.textContent+'\n---\n':'')+'Render Error: '+(err&&err.message?err.message:String(err));
+        box.style.display='block';
+      }
+    }
+  }
+}
+animate();
+
+/* ================= Supabase, Auth Gate, Boutique, Realtime & Admin ================= */
+const SUPABASE_URL='https://avmjagvshhoxldosscnm.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_aZ5re_rjAfeY0Dk0qZtTag_K1Ny8L_h';
+const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+const $=s=>document.querySelector(s);
+const toast=m=>{
+  const t=$('#toast');t.textContent=m;t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>t.classList.remove('show'),3200);
+};
+const modal=id=>{
+  if(!currentUser && id!=='authModal'){
+    $('#authModal').classList.add('show');
+    return;
+  }
+  $('#'+id).classList.add('show');
+};
+const hide=id=>{
+  if(id==='authModal' && !currentUser)return;
+  $('#'+id).classList.remove('show');
+  if(id==='chatModal'){
+    $('#convDrawer').classList.remove('open');
+    standPlayerFromChair();
+  }
+};
+
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{
+  if(e.target===m){
+    if(m.id==='authModal' && !currentUser)return;
+    m.classList.remove('show');
+    if(m.id==='chatModal'){
+      $('#convDrawer').classList.remove('open');
+      standPlayerFromChair();
+    }
+  }
+}));
+
+let currentUser=null,profile=null,isAdmin=false,sharedApiKey='',activeStation=1,authMode='login';
+let activeConversationId=null;
+let userConversations=[];
+let currentChatMessages=[];
+let realtimeChannel=null;
+let lastBroadcastTime=0;
+let lastSeenTimer=null;
+
+function applyAuthLockState(){
+  if(currentUser){
+    document.body.classList.remove('locked-guest');
+    $('#authCloseBtn').style.display='grid';
+    $('#authModal').classList.remove('show');
+  }else{
+    document.body.classList.add('locked-guest');
+    $('#authCloseBtn').style.display='none';
+    $('#authModal').classList.add('show');
+  }
+}
+
+function buildPlayerPayload(){
+  return {
+    uid:currentUser?.id,
+    username:profile?.username||'بازیکن',
+    x:+player.position.x.toFixed(3),
+    y:+player.position.y.toFixed(3),
+    z:+player.position.z.toFixed(3),
+    rotY:+player.rotation.y.toFixed(3),
+    moving:!!moving,
+    seated:!!isSeatedAtAI,
+    gender:currentAvatar.gender,
+    styleId:currentAvatar.styleId
+  };
+}
+
+function broadcastPlayerState(force=false){
+  if(!realtimeChannel || !currentUser)return;
+  const now=performance.now();
+  if(!force && now-lastBroadcastTime<65)return;
+  lastBroadcastTime=now;
+  realtimeChannel.send({
+    type:'broadcast',
+    event:'player_move',
+    payload:buildPlayerPayload()
+  }).catch(()=>{});
+}
+
+function updateOnlineBadge(){
+  const count=1+remotePlayers.size;
+  $('#onlineCountText').textContent=`${count.toLocaleString('fa-IR')} نفر آنلاین`;
+}
+
+async function setupRealtimeRoom(){
+  if(realtimeChannel){
+    await db.removeChannel(realtimeChannel);
+    realtimeChannel=null;
+  }
+  for(const uid of [...remotePlayers.keys()])removeRemotePlayer(uid);
+  updateOnlineBadge();
+
+  if(!currentUser)return;
+
+  realtimeChannel=db.channel('cyber-city-sync',{
+    config:{presence:{key:currentUser.id}}
+  });
+
+  realtimeChannel
+    .on('presence',{event:'sync'},()=>{
+      const state=realtimeChannel.presenceState();
+      const activeIds=new Set(Object.keys(state));
+      for(const [uid,entries] of Object.entries(state)){
+        if(uid===currentUser.id)continue;
+        const latest=entries[entries.length-1];
+        if(latest)upsertRemotePlayer(uid,latest);
+      }
+      for(const uid of [...remotePlayers.keys()]){
+        if(!activeIds.has(uid))removeRemotePlayer(uid);
+      }
+      updateOnlineBadge();
+    })
+    .on('presence',{event:'leave'},({key})=>{
+      removeRemotePlayer(key);
+      updateOnlineBadge();
+    })
+    .on('broadcast',{event:'player_move'},({payload})=>{
+      if(!payload || payload.uid===currentUser.id)return;
+      upsertRemotePlayer(payload.uid,payload);
+      updateOnlineBadge();
+    })
+    .on('broadcast',{event:'news_sync'},({payload})=>{
+      if(payload?.items && Array.isArray(payload.items)){
+        drawBillboard(payload.items.slice(0,4));
+        renderNews(payload.items);
+        toast('اخبار بیلبورد توسط مدیریت بروزرسانی شد');
+      }
+    })
+    .subscribe(async(status)=>{
+      if(status==='SUBSCRIBED'){
+        await realtimeChannel.track(buildPlayerPayload());
+        broadcastPlayerState(true);
+      }
+    });
+}
+
+/* ================= بوتیک لباس فروشی (۴ استایل پسر + ۴ استایل دختر) ================= */
+let boutiqueSelectedGender='boy';
+
+function renderBoutiqueUI(){
+  const g=boutiqueSelectedGender==='girl'?'girl':'boy';
+  $('#genderBoyBtn').classList.toggle('active',g==='boy');
+  $('#genderGirlBtn').classList.toggle('active',g==='girl');
+
+  const grid=$('#stylesGrid');
+  grid.innerHTML='';
+  const list=OUTFIT_CONFIG[g];
+  for(const st of list){
+    const active=(currentAvatar.gender===g && Number(currentAvatar.styleId)===st.id);
+    const card=document.createElement('div');
+    card.className='style-card'+(active?' active':'');
+    card.innerHTML=`
+      <div class="style-swatch-row">
+        ${st.swatches.map(col=>`<span class="swatch" style="background:${col}"></span>`).join('')}
+      </div>
+      <div class="style-title">${escapeHTML(st.name)}</div>
+      <div class="style-desc">${escapeHTML(st.desc)}</div>
+    `;
+    card.onclick=async()=>{
+      currentAvatar={gender:g,styleId:st.id};
+      localStorage.setItem('cyber_avatar_'+currentUser.id,JSON.stringify(currentAvatar));
+      rebuildLocalCharacter(true);
+      renderBoutiqueUI();
+      broadcastPlayerState(true);
+      toast(`استایل «${st.name}» روی کاراکتر اعمال شد`);
+    };
+    grid.appendChild(card);
+  }
+}
+
+function openBoutique(){
+  if(!currentUser){modal('authModal');return;}
+  boutiqueSelectedGender=currentAvatar.gender||'boy';
+  renderBoutiqueUI();
+  modal('boutiqueModal');
+}
+
+$('#boutiqueOpen').onclick=openBoutique;
+$('#genderBoyBtn').onclick=()=>{boutiqueSelectedGender='boy';renderBoutiqueUI();};
+$('#genderGirlBtn').onclick=()=>{boutiqueSelectedGender='girl';renderBoutiqueUI();};
+
+/* ================= کلید API مشترک مدیریت ================= */
+async function fetchSharedApiKey(){
+  try{
+    const rpcRes=await db.rpc('get_shared_gemini_key');
+    if(!rpcRes.error && rpcRes.data){
+      sharedApiKey=String(rpcRes.data).trim();
+      return sharedApiKey;
+    }
+  }catch(_){}
+
+  try{
+    const {data}=await db.from('app_settings').select('value').eq('key','gemini_api_key').maybeSingle();
+    if(data?.value){
+      sharedApiKey=String(data.value).trim();
+      return sharedApiKey;
+    }
+  }catch(_){}
+
+  try{
+    const {data}=await db.from('profiles').select('gemini_api_key,username').not('gemini_api_key','is',null).neq('gemini_api_key','');
+    if(data && data.length){
+      const adm=data.find(r=>String(r.username||'').toLowerCase()==='plato_ad69')||data[0];
+      if(adm?.gemini_api_key){
+        sharedApiKey=String(adm.gemini_api_key).trim();
+        return sharedApiKey;
+      }
+    }
+  }catch(_){}
+
+  const localSaved=localStorage.getItem('cyber_shared_gemini_key');
+  if(localSaved){
+    sharedApiKey=localSaved.trim();
+  }
+  return sharedApiKey;
+}
+
+function usernameToEmail(u){return u.trim().toLowerCase().replace(/\s+/g,'')+'@login.local'}
+function setAuthMode(mode){
+  authMode=mode;
+  $('#authTitle').textContent=mode==='login'?'ورود به حساب کاربری':'ساخت حساب جدید';
+  $('#authSubmit').textContent=mode==='login'?'ورود':'ثبت‌نام';
+  $('#authToggle').textContent=mode==='login'?'ساخت حساب':'ورود';
+}
+$('#authToggle').onclick=()=>setAuthMode(authMode==='login'?'signup':'login');
+
+async function checkIsAdminUser(userId,uname){
+  if(String(uname||'').toLowerCase()==='plato_ad69')return true;
+  if(String(currentUser?.email||'').toLowerCase().startsWith('plato_ad69@'))return true;
+  try{
+    const {data}=await db.from('admin_users').select('user_id').eq('user_id',userId).maybeSingle();
+    if(data)return true;
+  }catch(_){}
+  return false;
+}
+
+async function loadProfile(){
+  if(!currentUser)return;
+  const fallbackName=currentUser.user_metadata?.username||currentUser.email?.split('@')[0]||'کاربر';
+
+  try{
+    const {data,error}=await db.from('profiles').select('id,username,gemini_api_key').eq('id',currentUser.id).maybeSingle();
+    if(!error)profile=data;
+    if(!profile){
+      const created=await db.from('profiles').upsert(
+        {id:currentUser.id,username:fallbackName,last_seen_at:new Date().toISOString()},
+        {onConflict:'id'}
+      ).select('id,username,gemini_api_key').maybeSingle();
+      profile=created.data||{id:currentUser.id,username:fallbackName};
+    }else{
+      db.from('profiles').update({last_seen_at:new Date().toISOString()}).eq('id',currentUser.id).then(()=>{});
+    }
+  }catch(_){
+    profile={id:currentUser.id,username:fallbackName};
+  }
+
+  const savedAv=localStorage.getItem('cyber_avatar_'+currentUser.id);
+  if(savedAv){
+    try{
+      const parsed=JSON.parse(savedAv);
+      if(parsed && (parsed.gender==='boy'||parsed.gender==='girl')){
+        currentAvatar={gender:parsed.gender,styleId:Number(parsed.styleId||1)};
+        rebuildLocalCharacter(true);
+      }
+    }catch(_){}
+  }
+
+  isAdmin=await checkIsAdminUser(currentUser.id,profile?.username||fallbackName);
+  if(isAdmin){
+    try{await db.from('admin_users').upsert({user_id:currentUser.id},{onConflict:'user_id'});}catch(_){}
+  }
+  $('#adminOpen').style.display=isAdmin?'inline-flex':'none';
+
+  await fetchSharedApiKey();
+  if(isAdmin && $('#adminApiKeyInput')){
+    $('#adminApiKeyInput').value=sharedApiKey;
+  }
+
+  $('#accountBtn').textContent=(profile.username||fallbackName)+' · خروج';
+  applyAuthLockState();
+
+  clearInterval(lastSeenTimer);
+  lastSeenTimer=setInterval(()=>{
+    if(currentUser){
+      db.from('profiles').update({last_seen_at:new Date().toISOString()}).eq('id',currentUser.id).then(()=>{});
+      if(realtimeChannel)realtimeChannel.track(buildPlayerPayload()).catch(()=>{});
+    }
+  },20000);
+
+  await setupRealtimeRoom();
+}
+
+async function onSignedIn(user){
+  currentUser=user;
+  applyAuthLockState();
+  try{
+    await loadProfile();
+    toast('خوش آمدید '+(profile?.username||''));
+  }catch(e){
+    toast('خطا در بارگذاری پروفایل');
+  }
+}
+
+$('#authSubmit').onclick=async()=>{
+  const username=$('#authUsername').value.trim(),password=$('#authPassword').value;
+  if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username))return toast('نام کاربری باید ۳ تا ۲۴ کاراکتر انگلیسی باشد');
+  if(password.length<6)return toast('رمز عبور حداقل ۶ کاراکتر باشد');
+  const btn=$('#authSubmit');btn.disabled=true;
+  try{
+    const email=usernameToEmail(username);
+    const res=authMode==='signup'
+      ? await db.auth.signUp({email,password,options:{data:{username}}})
+      : await db.auth.signInWithPassword({email,password});
+    if(res.error)throw res.error;
+    if(res.data.session)await onSignedIn(res.data.user);
+    else toast('ثبت‌نام انجام شد؛ اکنون وارد شوید');
+  }catch(e){toast('خطا: '+(e.message||'ناموفق'))}
+  finally{btn.disabled=false}
+};
+
+$('#accountBtn').onclick=async()=>{
+  if(currentUser){
+    clearInterval(lastSeenTimer);
+    if(realtimeChannel){
+      await db.removeChannel(realtimeChannel);
+      realtimeChannel=null;
+    }
+    for(const uid of [...remotePlayers.keys()])removeRemotePlayer(uid);
+    await db.auth.signOut();
+    currentUser=null;profile=null;isAdmin=false;sharedApiKey='';
+    activeConversationId=null;userConversations=[];currentChatMessages=[];
+    $('#adminOpen').style.display='none';
+    updateOnlineBadge();
+    applyAuthLockState();
+    toast('از حساب خارج شدید');
+  }else{
+    applyAuthLockState();
+  }
+};
+
+/* ================= منوی کشویی ۴ گفت‌وگوی آخر کاربر + حذف کامل از سایت و دیتابیس ================= */
+$('#convDrawerToggle').onclick=()=>$('#convDrawer').classList.toggle('open');
+
+$('#newConvBtn').onclick=()=>{
+  activeConversationId=null;
+  currentChatMessages=[];
+  renderConversationDrawer();
+  renderHistory();
+  $('#convDrawer').classList.remove('open');
+  $('#chatInput').focus();
+};
+
+async function loadUserLast4Conversations(){
+  if(!currentUser)return;
+  const {data,error}=await db
+    .from('conversations')
+    .select('id,title,created_at')
+    .eq('user_id',currentUser.id)
+    .order('created_at',{ascending:false})
+    .limit(4);
+
+  userConversations=(!error && data) ? data : [];
+  renderConversationDrawer();
+}
+
+function renderConversationDrawer(){
+  const listEl=$('#convList');
+  listEl.innerHTML='';
+  if(!userConversations.length){
+    listEl.innerHTML='<div class="msg system">هنوز گفت‌وگویی ذخیره نشده است. اولین پیام را ارسال کنید!</div>';
+    return;
+  }
+  for(const conv of userConversations){
+    const row=document.createElement('div');
+    row.className='conv-item'+(conv.id===activeConversationId?' active':'');
+    const dateStr=conv.created_at?new Date(conv.created_at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'}):'';
+    row.innerHTML=`
+      <div class="conv-meta">
+        <div class="conv-title">${escapeHTML(conv.title||'گفت‌وگوی جدید')}</div>
+        <div class="conv-date">${escapeHTML(dateStr)}</div>
+      </div>
+      <button class="conv-del" type="button">حذف</button>
+    `;
+    row.querySelector('.conv-meta').onclick=async()=>{
+      await selectConversation(conv.id);
+      $('#convDrawer').classList.remove('open');
+    };
+    row.querySelector('.conv-del').onclick=async(e)=>{
+      e.stopPropagation();
+      await deleteConversationCompletely(conv.id);
+    };
+    listEl.appendChild(row);
+  }
+}
+
+async function selectConversation(convId){
+  if(!currentUser || !convId)return;
+  activeConversationId=convId;
+  renderConversationDrawer();
+  const root=$('#chatMessages');
+  root.innerHTML='<div class="msg system">در حال بارگذاری پیام‌های گفت‌وگو...</div>';
+
+  const {data,error}=await db
+    .from('messages')
+    .select('id,role,content,created_at')
+    .eq('conversation_id',convId)
+    .order('created_at',{ascending:true});
+
+  if(error){
+    currentChatMessages=[];
+    root.innerHTML='<div class="msg system">خطا در بارگذاری پیام‌ها</div>';
+    return;
+  }
+  currentChatMessages=(data||[]).map(m=>({
+    role:m.role==='assistant'?'ai':'user',
+    text:m.content
+  }));
+  renderHistory();
+}
+
+async function deleteConversationCompletely(convId){
+  if(!currentUser || !convId)return;
+  try{
+    const delMsgs=await db.from('messages').delete().eq('conversation_id',convId);
+    if(delMsgs.error)throw delMsgs.error;
+
+    const delConv=await db.from('conversations').delete().eq('id',convId).eq('user_id',currentUser.id);
+    if(delConv.error)throw delConv.error;
+
+    userConversations=userConversations.filter(c=>c.id!==convId);
+    if(activeConversationId===convId){
+      activeConversationId=null;
+      currentChatMessages=[];
+      renderHistory();
+    }
+    await loadUserLast4Conversations();
+    toast('گفت‌وگو و تمام پیام‌های آن از دیتابیس حذف شد');
+  }catch(err){
+    toast('خطا در حذف گفت‌وگو: '+(err.message||'دسترسی غیرمجاز'));
+  }
+}
+
+async function openChat(n){
+  if(!currentUser){applyAuthLockState();return;}
+  activeStation=n;
+  sitPlayerOnChair(n);
+  $('#chatTitle').textContent=`هوش مصنوعی · ایستگاه ${n}`;
+  $('#convDrawer').classList.remove('open');
+  modal('chatModal');
+  await fetchSharedApiKey();
+  await loadUserLast4Conversations();
+  if(userConversations.length && !activeConversationId){
+    await selectConversation(userConversations[0].id);
+  }else{
+    renderHistory();
+  }
+  setTimeout(()=>$('#chatInput').focus(),120);
+}
+
+function renderHistory(){
+  const root=$('#chatMessages');root.innerHTML='';
+  if(!currentChatMessages.length){
+    root.innerHTML=`<div class="msg system">هوش مصنوعی ایستگاه ${activeStation} آماده پاسخگویی است.</div>`;
+    return;
+  }
+  for(const m of currentChatMessages){
+    const d=document.createElement('div');d.className='msg '+m.role;d.textContent=m.text;root.appendChild(d);
+  }
+  root.scrollTop=root.scrollHeight;
+}
+
+async function sendMessage(){
+  const input=$('#chatInput'),text=input.value.trim();
+  if(!text)return;
+  if(!currentUser){applyAuthLockState();return;}
+
+  if(!sharedApiKey)await fetchSharedApiKey();
+  if(!sharedApiKey){
+    return toast('کلید هوش مصنوعی هنوز توسط مدیریت ثبت نشده است');
+  }
+
+  input.value='';
+  const btn=$('#sendBtn');btn.disabled=true;
+
+  try{
+    if(!activeConversationId){
+      const title=text.slice(0,42)+(text.length>42?'…':'');
+      const created=await db
+        .from('conversations')
+        .insert({user_id:currentUser.id,title})
+        .select('id,title,created_at')
+        .single();
+      if(created.error)throw created.error;
+      activeConversationId=created.data.id;
+      await loadUserLast4Conversations();
+    }
+
+    const insUser=await db.from('messages').insert({
+      conversation_id:activeConversationId,
+      role:'user',
+      content:text
+    });
+    if(insUser.error)throw insUser.error;
+
+    currentChatMessages.push({role:'user',text});
+    currentChatMessages.push({role:'system',text:'در حال پردازش پاسخ...'});
+    renderHistory();
+
+    const contents=currentChatMessages.filter(m=>m.role==='user'||m.role==='ai').map(m=>({
+      role:m.role==='ai'?'model':'user',parts:[{text:m.text}]
+    }));
+    const url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(sharedApiKey);
+    const res=await fetch(url,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents,generationConfig:{temperature:0.7,maxOutputTokens:2048}})
+    });
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error?.message||'خطا در ارتباط با سرویس هوش مصنوعی');
+    const answer=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'پاسخی دریافت نشد.';
+
+    await db.from('messages').insert({
+      conversation_id:activeConversationId,
+      role:'assistant',
+      content:answer
+    });
+
+    currentChatMessages.pop();
+    currentChatMessages.push({role:'ai',text:answer});
+    await loadUserLast4Conversations();
+  }catch(err){
+    if(currentChatMessages.length && currentChatMessages[currentChatMessages.length-1].role==='system'){
+      currentChatMessages.pop();
+    }
+    currentChatMessages.push({role:'system',text:'خطا: '+err.message});
+  }finally{
+    btn.disabled=false;
+    renderHistory();
+  }
+}
+$('#sendBtn').onclick=sendMessage;
+$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
+
+/* ================= پنل مدیریت (فقط برای ادمین plato_ad69 و ادمین‌ها) ================= */
+$('#adminOpen').onclick=async()=>{
+  if(!isAdmin)return toast('دسترسی مجاز نیست');
+  await fetchSharedApiKey();
+  $('#adminApiKeyInput').value=sharedApiKey;
+  modal('adminModal');
+  await loadAdminUsersList();
+};
+
+document.querySelectorAll('[data-admin-tab]').forEach(tab=>{
+  tab.onclick=()=>{
+    document.querySelectorAll('[data-admin-tab]').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const target=tab.dataset.adminTab;
+    $('#adminTabUsers').style.display=target==='users'?'block':'none';
+    $('#adminTabSettings').style.display=target==='settings'?'block':'none';
+  };
+});
+
+async function loadAdminUsersList(){
+  if(!isAdmin)return;
+  const usersRoot=$('#adminUsersList');
+  usersRoot.innerHTML='<div class="msg system">در حال بارگذاری کاربران...</div>';
+  $('#adminConvsList').innerHTML='<div class="msg system">یک کاربر را انتخاب کنید</div>';
+  $('#adminMsgsList').innerHTML='<div class="msg system">یک گفت‌وگو را انتخاب کنید</div>';
+  $('#adminConvsCount').textContent='0';
+  $('#adminMsgsCount').textContent='0';
+
+  const {data,error}=await db
+    .from('profiles')
+    .select('id,username,created_at,last_seen_at')
+    .order('last_seen_at',{ascending:false});
+
+  if(error){
+    usersRoot.innerHTML='<div class="msg system">خطا در دریافت لیست کاربران (پالیسی RLS را بررسی کنید)</div>';
+    return;
+  }
+
+  const users=data||[];
+  $('#adminUsersCount').textContent=String(users.length);
+  usersRoot.innerHTML='';
+
+  if(!users.length){
+    usersRoot.innerHTML='<div class="msg system">کاربری یافت نشد</div>';
+    return;
+  }
+
+  for(const u of users){
+    const isOnline=(currentUser && u.id===currentUser.id) || remotePlayers.has(u.id);
+    const seen=u.last_seen_at?new Date(u.last_seen_at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'}):'نامشخص';
+    const item=document.createElement('div');
+    item.className='admin-row';
+    item.innerHTML=`
+      <div class="admin-row-title">
+        <span>${escapeHTML(u.username||'بدون نام')}</span>
+        ${isOnline?'<span class="badge-online">آنلاین</span>':''}
+      </div>
+      <div class="admin-row-sub">آخرین بازدید: ${escapeHTML(seen)}</div>
+    `;
+    item.onclick=async()=>{
+      usersRoot.querySelectorAll('.admin-row').forEach(r=>r.classList.remove('active'));
+      item.classList.add('active');
+      await loadAdminUserConversations(u.id);
+    };
+    usersRoot.appendChild(item);
+  }
+}
+
+async function loadAdminUserConversations(userId){
+  if(!isAdmin)return;
+  const convsRoot=$('#adminConvsList');
+  convsRoot.innerHTML='<div class="msg system">در حال بارگذاری گفت‌وگوها...</div>';
+  $('#adminMsgsList').innerHTML='<div class="msg system">یک گفت‌وگو را انتخاب کنید</div>';
+  $('#adminMsgsCount').textContent='0';
+
+  const {data,error}=await db
+    .from('conversations')
+    .select('id,title,created_at')
+    .eq('user_id',userId)
+    .order('created_at',{ascending:false});
+
+  if(error){
+    convsRoot.innerHTML='<div class="msg system">خطا در دریافت گفت‌وگوهای کاربر</div>';
+    return;
+  }
+
+  const convs=data||[];
+  $('#adminConvsCount').textContent=String(convs.length);
+  convsRoot.innerHTML='';
+
+  if(!convs.length){
+    convsRoot.innerHTML='<div class="msg system">این کاربر هنوز گفت‌وگویی ندارد</div>';
+    return;
+  }
+
+  for(const c of convs){
+    const dtStr=c.created_at?new Date(c.created_at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'}):'';
+    const row=document.createElement('div');
+    row.className='admin-row';
+    row.innerHTML=`
+      <div class="admin-row-title"><span>${escapeHTML(c.title||'گفت‌وگوی جدید')}</span></div>
+      <div class="admin-row-sub">${escapeHTML(dtStr)}</div>
+    `;
+    row.onclick=async()=>{
+      convsRoot.querySelectorAll('.admin-row').forEach(r=>r.classList.remove('active'));
+      row.classList.add('active');
+      await loadAdminConversationMessages(c.id);
+    };
+    convsRoot.appendChild(row);
+  }
+}
+
+async function loadAdminConversationMessages(convId){
+  if(!isAdmin)return;
+  const msgsRoot=$('#adminMsgsList');
+  msgsRoot.innerHTML='<div class="msg system">در حال بارگذاری چت...</div>';
+
+  const {data,error}=await db
+    .from('messages')
+    .select('id,role,content,created_at')
+    .eq('conversation_id',convId)
+    .order('created_at',{ascending:true});
+
+  if(error){
+    msgsRoot.innerHTML='<div class="msg system">خطا در دریافت پیام‌ها</div>';
+    return;
+  }
+
+  const msgs=data||[];
+  $('#adminMsgsCount').textContent=String(msgs.length);
+  msgsRoot.innerHTML='';
+
+  if(!msgs.length){
+    msgsRoot.innerHTML='<div class="msg system">پیامی در این گفت‌وگو ثبت نشده است</div>';
+    return;
+  }
+
+  for(const m of msgs){
+    const bubble=document.createElement('div');
+    bubble.className='msg '+(m.role==='assistant'?'ai':'user');
+    bubble.textContent=m.content;
+    msgsRoot.appendChild(bubble);
+  }
+}
+
+$('#adminReloadUsers').onclick=loadAdminUsersList;
+
+$('#adminToggleKeyVis').onclick=()=>{
+  const inp=$('#adminApiKeyInput');
+  inp.type=inp.type==='password'?'text':'password';
+};
+
+$('#adminSaveSharedKey').onclick=async()=>{
+  if(!isAdmin || !currentUser)return;
+  const val=$('#adminApiKeyInput').value.trim();
+  if(!val)return toast('کلید API را وارد کنید');
+  const btn=$('#adminSaveSharedKey');btn.disabled=true;
+  try{
+    localStorage.setItem('cyber_shared_gemini_key',val);
+    try{await db.from('app_settings').upsert({key:'gemini_api_key',value:val,updated_at:new Date().toISOString()},{onConflict:'key'});}catch(_){}
+    try{await db.from('profiles').update({gemini_api_key:val}).eq('id',currentUser.id);}catch(_){}
+    sharedApiKey=val;
+    toast('کلید مشترک هوش مصنوعی برای همه کاربران ذخیره شد');
+  }catch(err){
+    toast('خطا در ذخیره کلید: '+(err.message||'ناموفق'));
+  }finally{
+    btn.disabled=false;
+  }
+};
+
+$('#adminBroadcastNews').onclick=async()=>{
+  if(!isAdmin)return;
+  const btn=$('#adminBroadcastNews');btn.disabled=true;
+  try{
+    const items=await refreshNews(false,true);
+    if(realtimeChannel && items){
+      await realtimeChannel.send({
+        type:'broadcast',
+        event:'news_sync',
+        payload:{items:items.slice(0,4)}
+      });
+    }
+    toast('اخبار بروزرسانی شد و برای همه بازیکنان همگام‌سازی گردید');
+  }finally{
+    btn.disabled=false;
+  }
+};
+
+try{
+  const {data:{session}}=await db.auth.getSession();
+  if(session?.user)await onSignedIn(session.user);
+  else applyAuthLockState();
+}catch(_){
+  applyAuthLockState();
+}
+
+/* ================= اخبار روز به زبان فارسی ================= */
+$('#newsOpen').onclick=()=>modal('newsModal');
+
+function escapeHTML(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderNews(items){
+  const grid=$('#newsGrid');grid.innerHTML='';
+  items.slice(0,4).forEach((item,i)=>{
+    const card=document.createElement('article');card.className='news-card';
+    const date=item.pubDate?new Date(item.pubDate):new Date();
+    card.innerHTML=`<small>خبر ${i+1} • ${date.toLocaleDateString('fa-IR')}</small>
+    <h3>${escapeHTML(item.title)}</h3>
+    <p>${escapeHTML((item.description||'').replace(/<[^>]*>/g,'').slice(0,180))}</p>
+    ${item.link?`<p style="margin-top:8px"><a href="${escapeHTML(item.link)}" target="_blank" rel="noopener" style="color:#00e5ff;text-decoration:none;font-weight:700">مشاهده خبر ↗</a></p>`:''}`;
+    grid.appendChild(card);
+  });
+}
+
+function parseAtomOrRSS(xmlText){
+  const doc=new DOMParser().parseFromString(xmlText,'text/xml');
+  const nodes=[...doc.querySelectorAll('item, entry')];
+  return nodes.map(n=>{
+    const get=(...tags)=>{
+      for(const t of tags){
+        const el=n.getElementsByTagName(t)[0];
+        if(el && el.textContent && el.textContent.trim())return el.textContent.trim();
+      }
+      return '';
+    };
+    const linkEl=n.querySelector('link[href]');
+    const link=get('link')||(linkEl?linkEl.getAttribute('href'):'');
+    return {
+      title:get('title'),
+      description:get('description','summary','content'),
+      pubDate:get('pubDate','updated','published'),
+      link
+    };
+  }).filter(x=>x.title && /[؀-ۿ]/.test(x.title));
+}
+
+let lastNewsTitlesKey='';
+const fallbackNewsPools=[
+  [
+    {title:'پیشرفت سریع مدل‌های هوش مصنوعی مولد در کاربردهای شهری و صنعتی',description:'گزارش‌های فناوری نشان می‌دهد بهره‌گیری از دستیارهای هوشمند در مدیریت انرژی، حمل‌ونقل و تحلیل داده شتاب گرفته است.',pubDate:new Date().toISOString(),link:''},
+    {title:'تحولات بازار انرژی و مسیر جدید زنجیره تامین جهانی',description:'بررسی‌های اقتصادی نشان می‌دهد سرمایه‌گذاری روی زیرساخت‌های انرژی پاک و شبکه‌های انتقال برق در حال گسترش است.',pubDate:new Date().toISOString(),link:''},
+    {title:'تازه‌ترین دستاوردها در حوزه رباتیک و اتوماسیون هوشمند',description:'محققان از نسل جدید سیستم‌های کنترلی و حسگرهای دقیق برای همکاری ایمن ربات‌ها در محیط‌های پویا خبر دادند.',pubDate:new Date().toISOString(),link:''},
+    {title:'افزایش توجه به امنیت سایبری و حریم خصوصی در سرویس‌های ابری',description:'کارشناسان امنیت دیجیتال بر استانداردسازی احراز هویت و رمزنگاری داده‌ها در سامانه‌های تحت وب تاکید کردند.',pubDate:new Date().toISOString(),link:''}
+  ],
+  [
+    {title:'رقابت شرکت‌های فناوری بر سر بهینه‌سازی پردازش در لبه شبکه',description:'اجرای مدل‌های هوشمند روی دستگاه‌های محلی باعث کاهش تاخیر و افزایش سرعت پاسخگویی در برنامه‌های تعاملی شده است.',pubDate:new Date().toISOString(),link:''},
+    {title:'نگاهی به آینده شهرهای هوشمند و حمل‌ونقل متصل',description:'ترکیب سامانه‌های ترافیکی هوشمند و داده‌های لحظه‌ای به کاهش مصرف سوخت و روان‌تر شدن عبورومرور کمک می‌کند.',pubDate:new Date().toISOString(),link:''},
+    {title:'توسعه ابزارهای آموزشی تعاملی با واقعیت افزوده و گرافیک سه‌بعدی',description:'محیط‌های شبیه‌سازی سه‌بعدی در مرورگرها امکان یادگیری عملی و تعاملی را برای کاربران فراهم کرده‌اند.',pubDate:new Date().toISOString(),link:''},
+    {title:'روندهای نوین در معماری وب و برنامه‌های تک‌فایلی سریع',description:'استفاده از رندرینگ بهینه و کش هوشمند، تجربه کاربری روان‌تری را در گوشی‌های هوشمند رقم می‌زند.',pubDate:new Date().toISOString(),link:''}
+  ]
+];
+let fallbackIdx=0;
+
+async function getPersianNews(){
+  const feeds=[
+    'https://news.google.com/rss?hl=fa&gl=IR&ceid=IR:fa',
+    'https://www.bbc.com/persian/index.xml',
+    'https://feeds.bbci.co.uk/persian/rss.xml',
+    'https://www.euronews.com/rss?format=mrss&level=theme&name=news&lang=fa'
+  ];
+  const collected=[];
+  for(const feed of feeds){
+    const enc=encodeURIComponent(feed);
+    const endpoints=[
+      'https://api.allorigins.win/raw?url='+enc+'&nocache='+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+      'https://api.rss2json.com/v1/api.json?rss_url='+enc+'&_t='+Date.now(),
+      'https://corsproxy.io/?'+enc
+    ];
+    for(const ep of endpoints){
+      try{
+        const r=await fetch(ep,{cache:'no-store'});
+        if(!r.ok)continue;
+        let list=[];
+        if(ep.includes('rss2json')){
+          const j=await r.json();
+          list=(j.items||[]).filter(x=>x.title && /[؀-ۿ]/.test(x.title));
+        }else{
+          list=parseAtomOrRSS(await r.text());
+        }
+        if(list.length){
+          collected.push(...list);
+          if(collected.length>=8)break;
+        }
+      }catch(_){}
+    }
+    if(collected.length>=8)break;
+  }
+
+  if(collected.length){
+    const seen=new Set();
+    const unique=collected.filter(it=>{
+      const key=(it.title||'').trim();
+      if(!key || seen.has(key))return false;
+      seen.add(key);
+      return true;
+    });
+    const keyNow=unique.slice(0,4).map(x=>x.title).join('|');
+    if(keyNow && keyNow===lastNewsTitlesKey && unique.length>4){
+      const rotated=unique.slice(4).concat(unique.slice(0,4));
+      lastNewsTitlesKey=rotated.slice(0,4).map(x=>x.title).join('|');
+      return rotated;
+    }
+    lastNewsTitlesKey=keyNow;
+    return unique;
+  }
+
+  const pool=fallbackNewsPools[fallbackIdx % fallbackNewsPools.length];
+  fallbackIdx++;
+  return pool.map(x=>({...x,pubDate:new Date().toISOString()}));
+}
+
+async function refreshNews(showModal=false,returnItems=false){
+  try{
+    if(document.fonts && document.fonts.ready)await document.fonts.ready;
+    const items=await getPersianNews();
+    drawBillboard(items.slice(0,4));
+    renderNews(items);
+    if(showModal){
+      modal('newsModal');
+      toast('اخبار بروزرسانی شد');
+    }
+    if(returnItems)return items;
+  }catch(e){
+    if(showModal)toast('خطا در بروزرسانی اخبار');
+  }
+  return null;
+}
+setTimeout(()=>refreshNews(false),1000);
+</script>
+</body>
+</html>
