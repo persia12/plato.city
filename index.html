@@ -1041,7 +1041,7 @@ box(building,0.18,5.65,0.28,silverChassisMat,-2.05,3.32,B_FRONT_Z-0.28);
 box(building,0.18,5.65,0.28,silverChassisMat,2.05,3.32,B_FRONT_Z-0.28);
 box(building,0.06,5.4,0.3,neonCyan,-1.94,3.32,B_FRONT_Z-0.28,false);
 box(building,0.06,5.4,0.3,neonCyan,1.94,3.32,B_FRONT_Z-0.28,false);
-box(building,0.36,0.14,0.34,neonCyan,0,5.46,B_FRONT_Z-0.18,false);
+const portalSensor=new THREE.MeshStandardMaterial({color:0xb9faff,emissive:0x39eaff,emissiveIntensity:.65,roughness:.18});box(building,.42,.11,.34,portalSensor,0,5.46,B_FRONT_Z-.18,false);box(building,3.82,.035,.16,portalSensor,0,5.53,B_FRONT_Z-.06,false);
 
 const leftDoorGroup=new THREE.Group();
 leftDoorGroup.position.set(-2.0,0.60,B_FRONT_Z-0.28);
@@ -1059,7 +1059,7 @@ box(rightDoorGroup,0.1,5.3,0.14,silverChassisMat,-0.06,2.68,0);
 box(rightDoorGroup,0.1,5.3,0.14,silverChassisMat,-1.88,2.68,0);
 box(rightDoorGroup,0.05,5.15,0.12,neonCyan,-1.91,2.68,0.04,false);
 
-const doorCollider={type:'box',cx:0,cz:B_FRONT_Z-0.28,hw:2.0,hd:0.35};
+const portalChrome=new THREE.MeshStandardMaterial({color:0xe4edf7,metalness:.92,roughness:.16}),portalGlass=new THREE.MeshPhysicalMaterial({color:0x88cbdc,metalness:.12,roughness:.09,clearcoat:1,transparent:true,opacity:.36,depthWrite:false}),pullGeo=new RoundedBoxGeometry(.065,1.28,.075,3,.03);for(const [leaf,s] of [[leftDoorGroup,1],[rightDoorGroup,-1]]){leaf.traverse(a=>{if(a.isMesh){if(a.material===doorGlassMat)a.material=portalGlass;else if(a.material===silverChassisMat)a.material=portalChrome}});for(const y of [.09,5.27])box(leaf,1.94,.12,.16,portalChrome,s*.97,y,0);for(const side of [-1,1]){const pull=new THREE.Mesh(pullGeo,portalChrome);pull.position.set(s*1.68,2.42,side*.19);leaf.add(pull);for(const y of [1.91,2.93])box(leaf,.063,.065,.15,portalChrome,s*1.68,y,side*.12)}box(leaf,1.72,.025,.115,portalSensor,s*.97,.19,0,false)}const doorCollider={type:'box',cx:0,cz:B_FRONT_Z-0.28,hw:2.0,hd:0.35};
 colliders.push(doorCollider);
 let doorOpenProgress=0;
 
@@ -1147,14 +1147,14 @@ function buildCasinoBuilding(){
   Object.assign(gold,luxEnv);Object.assign(glass,luxEnv);Object.assign(casinoDoorMaterial,luxEnv);luxRoof(g,6.26,-5.78);const velvet=new THREE.MeshPhysicalMaterial({...luxEnv,color:0x702139,roughness:.52,sheen:.65,sheenColor:new THREE.Color(0xe49386),normalMap:sunsetGrassMaps.normalMap,normalScale:new THREE.Vector2(.12,.12)});velvet.userData.padded=true;const cloth=makeTexture(256,(c,n)=>{c.fillStyle='#075444';c.fillRect(0,0,n,n);for(let i=0;i<26000;i++){c.fillStyle=i%2?'#baffda22':'#00181133';c.fillRect(Math.random()*n,Math.random()*n,1,2)}},4,4);const felt=mat({map:cloth,roughness:.97,bumpMap:cloth,bumpScale:.012});
   for(const x of [-4,0,4]){const lamp=new THREE.PointLight(0x67e8f9,1.0,9);lamp.position.set(x,4.9,0);g.add(lamp);}
   // Two felt tables and four chairs around each table.
-  function chair(parent,x,z,rot){const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=rot;parent.add(c);box(c,.9,.22,.9,velvet,0,.64,0);box(c,.86,.055,.86,gold,0,.54,0);box(c,.9,.95,.18,velvet,0,1.12,-.38).rotation.x=-.11;for(const lx of [-.32,.32]){box(c,.045,.79,.055,gold,lx,1.08,-.46).rotation.x=-.11;for(const lz of [-.32,.32])cyl(c,.066,.039,.54,gold,lx,.27,lz,12)}}
+  const seatGeo=new RoundedBoxGeometry(.96,.24,.92,4,.108),backGeo=new RoundedBoxGeometry(.98,.91,.19,5,.09),legGeo=new THREE.CylinderGeometry(.052,.031,.39,12),brass=new THREE.MeshStandardMaterial({color:0xe8ba69,metalness:.88,roughness:.23});const bp=backGeo.attributes.position;for(let i=0;i<bp.count;i++){const u=bp.getX(i);bp.setZ(i,bp.getZ(i)+.68*u*u)}backGeo.computeVertexNormals();function chair(parent,x,z,rot){const c=new THREE.Group();c.position.set(x,.43,z);c.rotation.y=rot;parent.add(c);function part(geo,m,x,y,z){const a=new THREE.Mesh(geo,m);a.position.set(x,y,z);a.castShadow=a.receiveShadow=true;c.add(a);return a}part(seatGeo,velvet,0,.46,0);part(backGeo,velvet,0,.93,-.41).rotation.x=-.12;box(c,.86,.055,.82,brass,0,.345,0);for(const s of [-1,1]){box(c,.034,.69,.038,brass,s*.39,.76,-.395).rotation.x=-.12;for(const k of [-1,1]){const a=part(legGeo,brass,s*.35,.18,k*.32);a.rotation.z=s*.12;a.rotation.x=-k*.12}}}
   for(let t=0;t<2;t++){
     const x=t===0?-3.35:3.35,z=.55;const table=new THREE.Group();table.position.set(x,0,z);g.add(table);
     cyl(table,1.55,1.72,.24,gold,0,1.12,0,48);
     cyl(table,1.43,1.43,.12,felt,0,1.29,0,64);cyl(table,1.61,1.7,.16,woodMat,0,1.12,0,64);for(const [r,b,m,y] of [[1.49,.095,velvet,1.29],[1.39,.014,gold,1.352],[1.16,.008,gold,1.352]]){let rim=new THREE.Mesh(new THREE.TorusGeometry(r,b,8,64),m);rim.rotation.x=Math.PI/2;rim.position.y=y;table.add(rim)}cyl(table,.55,.68,.09,gold,0,.48,0,32);
     cyl(table,.38,.52,1.0,dark,0,.55,0,24);
     const label=textSprite(t===0?'میز پاسور ۱':'میز پاسور ۲',{w:3.1,h:.65,bg:'rgba(5,18,38,.96)',stroke:'#facc15',color:'#fff'});label.position.set(0,1.42,0);table.add(label);
-    chair(g,x, z-2.15,0);chair(g,x,z+2.15,Math.PI);chair(g,x-2.05,z,Math.PI/2);chair(g,x+2.05,z,-Math.PI/2);
+    const chairRadius=2.65;chair(g,x,z-chairRadius,0);chair(g,x,z+chairRadius,Math.PI);chair(g,x-chairRadius,z,Math.PI/2);chair(g,x+chairRadius,z,-Math.PI/2);
     casinoState.tables.push({x:casinoState.center.x+x,z:casinoState.center.z+z});
   }
   // A clear, walkable approach and a subtle entrance marker.
@@ -1738,6 +1738,7 @@ environmentLoader.load(pizzeriaUrl,gltf=>{
   model.position.y-=fitted.min.y;
   const holder=new THREE.Group();
   holder.position.set(38.5,0,34.2);
+  holder.rotation.y+=Math.PI;
   holder.add(model);
   scene.add(holder);
   pizzeriaBuilding=holder;
@@ -2381,9 +2382,11 @@ function updateWorld(dt){
     }
   }
   const targetDoor=anyNearDoor?1:0;
-  doorOpenProgress+=(targetDoor-doorOpenProgress)*Math.min(1,dt*8);
-  leftDoorGroup.rotation.y=-doorOpenProgress*(Math.PI*0.48);
-  rightDoorGroup.rotation.y=doorOpenProgress*(Math.PI*0.48);
+  doorOpenProgress+=(targetDoor-doorOpenProgress)*(1-Math.exp(-dt*(anyNearDoor?8:4.8)));
+  const portalEase=doorOpenProgress*doorOpenProgress*(3-2*doorOpenProgress);
+  leftDoorGroup.rotation.y=-portalEase*Math.PI*.48;
+  rightDoorGroup.rotation.y=portalEase*Math.PI*.48;
+  portalSensor.emissiveIntensity=.65+portalEase*(2.35+.17*Math.sin(gameClock*4));
   doorCollider.hw=doorOpenProgress>0.65?0.12:2.0;
   const casinoDoorDist=Math.hypot(player.position.x-casinoState.entrance.x,player.position.z-casinoState.entrance.z);
   const casinoDoorTarget=casinoDoorDist<4.1?1:0;
