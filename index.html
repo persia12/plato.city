@@ -42,13 +42,26 @@ body.locked-guest #interactPrompt{
 .btn:active{transform:scale(.95)}
 .btn.primary{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:#7dd3fc;box-shadow:0 0 18px rgba(14,165,233,.35)}
 .btn.cyber{background:linear-gradient(135deg,#7e22ce,#4f46e5);border-color:#d8b4fe;box-shadow:0 0 18px rgba(168,85,247,.35)}
-.btn.boutique{background:linear-gradient(135deg,#db2777,#9333ea);border-color:#f9a8d4;box-shadow:0 0 18px rgba(236,72,153,.35)}
 .btn.sm{padding:6px 10px;font-size:11px;border-radius:9px}
 .btn:disabled{opacity:.5;cursor:wait}
 
 /* دکمه تعامل */
 .interact-prompt{position:fixed;z-index:6;bottom:145px;left:50%;transform:translateX(-50%);display:none;padding:10px 20px;border-radius:30px;background:linear-gradient(135deg,rgba(2,132,199,.9),rgba(126,34,206,.9));backdrop-filter:blur(12px);color:#fff;border:1px solid #7dd3fc;font:700 12px Vazirmatn;box-shadow:0 0 25px rgba(0,229,255,.45);cursor:pointer;animation:pulseGlow 1.8s infinite;white-space:nowrap}
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 15px rgba(0,229,255,.35)}50%{box-shadow:0 0 28px rgba(0,229,255,.75)}}
+
+/* کنترل‌های رانندگی */
+.drive-controls{position:fixed;z-index:9;left:10px;right:10px;bottom:18px;justify-content:space-between;display:none;gap:8px;align-items:flex-end;direction:ltr;touch-action:none}
+.drive-controls.show{display:flex}
+.drive-stack{display:flex;flex-direction:column;gap:8px;align-items:center}
+.drive-btn{min-width:76px;width:76px;height:66px;border:1px solid rgba(125,211,252,.7);border-radius:14px;background:rgba(7,27,52,.88);color:#fff;font:800 12px Vazirmatn;box-shadow:0 5px 18px #00152c;touch-action:none}
+.drive-btn.gas{border-radius:18px 18px 10px 10px;background:linear-gradient(155deg,#22c55e,#166534);box-shadow:inset 0 4px 0 rgba(255,255,255,.2),0 7px 15px #00152c}.drive-btn.brake{border-radius:10px 10px 18px 18px;background:linear-gradient(155deg,#ef4444,#7f1d1d);box-shadow:inset 0 4px 0 rgba(255,255,255,.2),0 7px 15px #00152c}
+ .steering-pad{width:190px;height:190px;display:grid;place-items:center;touch-action:none;flex:none;user-select:none}.steering-pad-ring{width:178px;height:178px;border-radius:50%;border:12px solid #dbeafe;background:radial-gradient(circle at center,#0e7490 0 12%,transparent 13%),conic-gradient(from 0deg,transparent 0 8%,rgba(34,211,238,.18) 8% 9%,transparent 9% 42%,rgba(34,211,238,.18) 42% 43%,transparent 43% 75%,rgba(34,211,238,.18) 75% 76%,transparent 76%);display:grid;place-items:center;box-shadow:0 0 22px rgba(0,229,255,.48),inset 0 0 14px rgba(0,229,255,.25);position:relative}.steering-pad-ring:before{content:"";position:absolute;inset:10px;border:3px solid #67e8f9;border-radius:50%;pointer-events:none}.steering-pad-knob{width:30px;height:30px;border-radius:50%;border:3px solid #e0f2fe;background:radial-gradient(circle,#22d3ee,#075985);box-shadow:0 0 15px #22d3ee;position:relative}.steering-pad-knob:before,.steering-pad-knob:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:62px;border-radius:6px;background:linear-gradient(#e0f2fe,#0e7490);transform-origin:50% 0;box-shadow:0 0 6px #22d3ee}.steering-pad-knob:before{transform:translate(-50%,0) rotate(0deg)}.steering-pad-knob:after{transform:translate(-50%,0) rotate(120deg)}.gear-btn{height:44px;min-width:58px;border:1px solid #facc15;border-radius:12px;background:linear-gradient(145deg,#854d0e,#ca8a04);color:#fff;font:800 12px Vazirmatn;touch-action:manipulation}
+.drive-hint{position:fixed;z-index:9;right:16px;bottom:146px;display:none;padding:6px 10px;border-radius:10px;background:rgba(5,20,40,.82);font-size:10px;color:#dbeafe}
+.drive-hint.show{display:block}
+.vehicle-toggle{position:fixed;z-index:10;left:50%;bottom:24px;transform:translateX(-50%);display:none;padding:11px 22px;border:1px solid #bae6fd;border-radius:28px;background:linear-gradient(135deg,#0369a1,#7e22ce);color:#fff;font:800 13px Vazirmatn;box-shadow:0 8px 28px rgba(14,165,233,.38);cursor:pointer;white-space:nowrap}
+.vehicle-toggle.show{display:block}
+@media(max-width:850px){.vehicle-toggle{bottom:94px}}
+@media(max-width:850px){.drive-controls{left:8px;right:8px;bottom:12px;gap:6px}.drive-btn{min-width:62px;width:62px;height:58px;font-size:12px}.steering-pad{width:158px;height:158px}.steering-pad-ring{width:148px;height:148px;border-width:11px}.steering-pad-knob{width:27px;height:27px}.steering-pad-knob:before,.steering-pad-knob:after{height:48px}}
 
 /* پیام شناور */
 .toast{position:fixed;z-index:45;top:74px;left:50%;transform:translateX(-50%);background:rgba(8,26,50,.96);border:1px solid var(--cyan);border-radius:14px;padding:10px 18px;font-size:12px;font-weight:600;display:none;max-width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 15px rgba(0,229,255,.25)}
@@ -153,27 +166,6 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
 .chat-compose textarea{resize:none;min-height:42px;max-height:92px;flex:1;padding:10px 12px;font-size:12.5px;border-color:rgba(0,229,255,.35)}
 .chat-compose .btn{height:42px;min-width:68px;background:linear-gradient(135deg,#0284c7,#7e22ce);border:none;color:#fff;font-weight:800}
 
-/* مودال بوتیک لباس‌فروشی (دختر / پسر + ۴ استایل برای هر کدام) */
-.boutique-panel{width:min(600px,96vw)}
-.gender-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.gender-btn{
-  padding:12px;border-radius:14px;border:1.5px solid rgba(0,229,255,.3);
-  background:rgba(10,29,54,.85);color:#e2e8f0;font:800 13px Vazirmatn;cursor:pointer;transition:.18s;
-}
-.gender-btn.active.boy{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:#7dd3fc;color:#fff;box-shadow:0 0 18px rgba(14,165,233,.35)}
-.gender-btn.active.girl{background:linear-gradient(135deg,#db2777,#9333ea);border-color:#f9a8d4;color:#fff;box-shadow:0 0 18px rgba(236,72,153,.35)}
-.styles-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.style-card{
-  padding:12px 13px;border-radius:14px;border:1.5px solid rgba(0,229,255,.25);
-  background:rgba(9,26,48,.88);cursor:pointer;transition:.18s;text-align:right;
-}
-.style-card:hover{border-color:#00e5ff;transform:translateY(-1px)}
-.style-card.active{border-color:#f472b6;background:linear-gradient(145deg,rgba(2,132,199,.34),rgba(147,51,234,.36));box-shadow:0 0 16px rgba(168,85,247,.28)}
-.style-swatch-row{display:flex;align-items:center;gap:6px;margin-bottom:7px}
-.swatch{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
-.style-title{font-size:12.5px;font-weight:800;color:#fff}
-.style-desc{font-size:10.5px;color:#cbd5e1;margin-top:3px}
-
 /* پنل مدیریت (ادمین) */
 .admin-panel{width:min(940px,100%);height:min(820px,90vh);display:flex;flex-direction:column;overflow:hidden}
 .admin-tabs{display:flex;gap:8px;padding:11px 18px;border-bottom:1px solid rgba(0,229,255,.2);background:rgba(6,18,36,.75);flex-wrap:wrap}
@@ -249,6 +241,18 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
   .news-grid,.styles-grid{grid-template-columns:1fr}
   .interact-prompt{bottom:135px;font-size:11px;padding:8px 15px}
 }
+
+.speedometer{--speed-angle:0deg;position:fixed;z-index:10;left:50%;bottom:18px;transform:translateX(-50%);display:none;width:116px;height:116px;border-radius:50%;padding:8px;background:conic-gradient(from 225deg,#22c55e 0deg,#facc15 calc(var(--speed-angle)*.72),#ef4444 var(--speed-angle),rgba(148,163,184,.2) var(--speed-angle) 270deg,transparent 270deg);box-shadow:0 0 24px rgba(34,211,238,.35),0 7px 22px rgba(0,0,0,.55);pointer-events:none}
+.speedometer.show{display:block}.speedometer-face{height:100%;width:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 25%,#1e3a5f,#061426 72%);border:2px solid #bae6fd;box-shadow:inset 0 0 18px rgba(0,229,255,.18);position:relative}.speedometer-label{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#67e8f9}.speedometer-value{font-size:31px;font-weight:900;line-height:1.05;color:#fff;text-shadow:0 0 12px #22d3ee;font-variant-numeric:tabular-nums}.speedometer-bottom{display:flex;gap:8px;align-items:center;font-size:9px;color:#bae6fd}.speedometer-bottom span:first-child{border:1px solid #22d3ee;border-radius:5px;padding:0 5px;color:#fff;background:#0e7490}
+.drive-controls{left:10px;right:10px;bottom:16px}.drive-btn{position:relative;overflow:hidden;min-width:76px;width:76px;height:74px;border-radius:20px 20px 12px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:13px;text-shadow:0 1px 3px #000}.drive-btn:before{content:"";position:absolute;inset:5px 7px auto;height:7px;border-radius:10px;background:rgba(255,255,255,.24);box-shadow:0 1px 4px rgba(0,0,0,.25)}.drive-btn.gas{background:linear-gradient(160deg,#4ade80 0%,#15803d 55%,#064e3b 100%);border:2px solid #86efac}.drive-btn.brake{background:linear-gradient(160deg,#fb7185 0%,#dc2626 55%,#7f1d1d 100%);border:2px solid #fda4af}.drive-btn:active{transform:translateY(3px);filter:brightness(1.18)}
+.steering-pad{width:194px;height:194px}.steering-pad-ring{width:182px;height:182px;border:13px solid #cbd5e1;background:radial-gradient(circle,#0f172a 0 17%,transparent 18%),conic-gradient(from 0deg,#64748b,#e2e8f0,#64748b,#e2e8f0,#64748b);box-shadow:0 0 0 4px #334155,0 0 25px rgba(0,229,255,.42),inset 0 0 16px rgba(0,0,0,.65)}.steering-pad-ring:before{inset:9px;border:2px solid rgba(255,255,255,.75)}.steering-pad-knob{width:35px;height:35px;background:radial-gradient(circle at 35% 30%,#f8fafc,#64748b 45%,#0f172a 100%);border:2px solid #f8fafc;box-shadow:0 3px 8px #020617}
+@media(max-width:850px){.speedometer{width:88px;height:88px;bottom:12px;left:50%;padding:6px}.speedometer-value{font-size:24px}.drive-controls{bottom:10px}.drive-btn{width:60px;min-width:60px;height:60px}.steering-pad{width:142px;height:142px}.steering-pad-ring{width:134px;height:134px;border-width:10px}.steering-pad-knob:before,.steering-pad-knob:after{height:45px}}
+
+
+.casino-panel{width:min(650px,96vw)}.casino-note{margin:0 0 14px;color:#bae6fd;font-size:12px}.casino-table-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.casino-table-card{border:1px solid rgba(250,204,21,.45);border-radius:17px;padding:18px 12px;background:linear-gradient(145deg,#152c43,#0b172b);color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 14px Vazirmatn;box-shadow:inset 0 0 20px rgba(250,204,21,.06)}.casino-table-card:active{transform:scale(.98)}.casino-table-icon{font-size:38px;color:#facc15;text-shadow:0 0 15px #facc15}.casino-table-card small{font-size:10px;color:#93c5fd}.casino-lobby{margin-top:16px;border:1px solid rgba(34,211,238,.3);border-radius:16px;padding:14px;background:rgba(3,15,32,.7)}.casino-lobby-head{display:flex;justify-content:space-between;gap:8px;color:#fff}.casino-lobby-head span{color:#67e8f9;font-size:11px}.casino-mode-label{display:block;margin:14px 0 6px;color:#bae6fd;font-size:11px}.casino-mode{display:flex;gap:8px}.casino-mode button{flex:1;border:1px solid #31506d;border-radius:10px;padding:8px;background:#0d2038;color:#fff;font:700 12px Vazirmatn}.casino-mode button.active{background:#075985;border-color:#22d3ee}.casino-players-list{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.casino-player-pill{border:1px solid rgba(34,211,238,.3);border-radius:20px;padding:5px 10px;background:#102a43;color:#e0f2fe;font-size:10px}.casino-lobby>.btn{margin:4px 4px 0 0}
+.card-game-modal{z-index:35;background:rgba(1,7,18,.94);padding:8px}.card-game-shell{width:min(980px,100%);height:min(850px,96vh);overflow:auto;border:1px solid rgba(34,211,238,.55);border-radius:20px;background:radial-gradient(ellipse at 50% 45%,#0d5948,#073b35 55%,#041c27 100%);box-shadow:0 0 45px rgba(34,211,238,.2);padding:14px;display:flex;flex-direction:column;gap:10px}.card-game-head{display:flex;justify-content:space-between;align-items:center;color:#fff}.card-game-head strong{display:block;font-size:17px}.card-game-head small{display:block;color:#a7f3d0;font-size:11px;margin-top:2px}.card-game-players{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.card-seat{min-width:120px;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;background:rgba(2,20,29,.55);text-align:center;color:#e0f2fe;font-size:11px}.card-seat.active{border-color:#facc15;box-shadow:0 0 14px rgba(250,204,21,.24)}.card-seat small{display:block;color:#a7f3d0;font-size:9px}.card-table-surface{flex:1;min-height:190px;border:2px solid rgba(250,204,21,.38);border-radius:28px;background:radial-gradient(ellipse,#087052,#064735 70%,#043327);box-shadow:inset 0 0 40px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.card-table-caption,.card-hand-title{font-size:11px;color:#d1fae5;font-weight:800}.playing-cards{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;min-height:74px}.playing-card{width:54px;height:78px;border:1px solid #dbeafe;border-radius:8px;background:linear-gradient(145deg,#fff,#e2e8f0);color:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.3);font:800 17px Vazirmatn;position:relative}.playing-card.red{color:#dc2626}.playing-card small{font-size:10px}.playing-card.selected{outline:3px solid #facc15;transform:translateY(-8px);box-shadow:0 0 16px rgba(250,204,21,.6)}.playing-card.back{background:repeating-linear-gradient(45deg,#0e7490,#0e7490 5px,#164e63 5px,#164e63 10px);border:2px solid #bae6fd;color:#fff}.playing-card:disabled{opacity:.9}.card-capture-hint{font-size:10px;color:#bbf7d0;text-align:center}.player-hand{min-height:90px}.card-game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.card-game-foot{font-size:10px;color:#a7f3d0;text-align:center}.card-hand-title{text-align:center}
+@media(max-width:600px){.casino-table-choices{grid-template-columns:1fr 1fr}.card-game-shell{height:97vh;padding:9px}.playing-card{width:43px;height:65px;font-size:14px}.card-table-surface{min-height:160px;padding:8px}.card-seat{min-width:90px;padding:6px}.card-game-head strong{font-size:14px}}
+
 </style>
 </head>
 <body class="locked-guest">
@@ -298,7 +302,6 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
       پنل مدیریت
     </button>
-    <button class="btn" id="newsOpen">اخبار روز</button>
     <button class="btn primary" id="accountBtn">خروج</button>
   </div>
 </div>
@@ -312,6 +315,15 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
   <button class="mobile-action use-action" id="useButton">تعامل</button>
 </div>
 
+<div class="drive-controls" id="driveControls">
+  <div class="steering-pad" id="steeringPad" aria-label="فرمان مجازی"><div class="steering-pad-ring"><div class="steering-pad-knob" id="steeringKnob"></div></div></div>
+  <div class="drive-stack"><button class="drive-btn gas" id="gasButton">گاز</button><button class="drive-btn brake" id="brakeButton">ترمز</button><button class="gear-btn" id="gearButton">دنده: جلو</button></div>
+</div>
+<div id="speedometer" class="speedometer" aria-live="polite">
+  <div class="speedometer-face"><div class="speedometer-label">KM/H</div><div class="speedometer-value" data-speed-value>00</div><div class="speedometer-bottom"><span data-speed-gear>D</span><span>سرعت</span></div></div>
+</div>
+<div class="drive-hint" id="driveHint"></div>
+<button class="vehicle-toggle" id="vehicleToggle" type="button">سوار ماشین شو</button>
 <button class="interact-prompt" id="interactPrompt">تعامل</button>
 <div class="toast" id="toast"></div>
 
@@ -323,7 +335,6 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
       <button class="close" id="authCloseBtn" data-close="authModal" style="display:none">×</button>
     </div>
     <div class="panel-body">
-      <p style="margin:0 0 14px;font-size:12px;color:#bae6fd;line-height:1.75">برای ورود به دنیای سه‌بعدی شهر سایبری، چت با هوش مصنوعی و بازدید از مغازه‌ها، ابتدا وارد حساب خود شوید.</p>
       <label class="field"><span>نام کاربری (انگلیسی)</span><input id="authUsername" autocomplete="username" placeholder="مثلاً ali_ai"></label>
       <label class="field"><span>رمز عبور</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="حداقل ۶ کاراکتر"></label>
       <div style="display:flex;gap:8px;margin-top:16px">
@@ -374,21 +385,6 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
   </div>
 </div>
 
-<!-- مودال لباس فروشی: انتخاب جنسیت (پسر / دختر) + ۴ استایل متنوع برای هر کدام -->
-<div class="modal" id="boutiqueModal">
-  <div class="panel boutique-panel">
-    <div class="panel-head">
-      <h2>بوتیک لباس فروشی · تغییر جنسیت و استایل</h2>
-      <button class="close" data-close="boutiqueModal">×</button>
-    </div>
-    <div class="panel-body">
-      <div class="gender-switch">
-        <button class="gender-btn boy active" id="genderBoyBtn" type="button">کاراکتر پسر (۴ استایل)</button>
-        <button class="gender-btn girl" id="genderGirlBtn" type="button">کاراکتر دختر (۴ استایل)</button>
-      </div>
-      <div class="styles-grid" id="stylesGrid"></div>
-    </div>
-  </div>
 </div>
 
 <!-- مودال پنل مدیریت (فقط برای ادمین plato_ad69 و کاربران ادمین) -->
@@ -452,6 +448,39 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
   </div>
 </div>
 
+
+<div class="modal" id="casinoModal">
+  <div class="panel casino-panel">
+    <div class="panel-head"><h2>کازینو سایبری · باشگاه بازی دوستانه</h2><button class="close" data-close="casinoModal">×</button></div>
+    <div class="panel-body">
+      <p class="casino-note">بازی رایگان و دوستانه؛ بدون شرط‌بندی یا پول واقعی.</p>
+      <div class="casino-table-choices">
+        <button class="casino-table-card" data-casino-table="1"><span class="casino-table-icon">♠</span><strong>میز اول</strong><small>پاسور ۱۱ تایی</small></button>
+        <button class="casino-table-card" data-casino-table="2"><span class="casino-table-icon">♥</span><strong>میز دوم</strong><small>پاسور ۱۱ تایی</small></button>
+      </div>
+      <div class="casino-lobby" id="casinoLobby" style="display:none">
+        <div class="casino-lobby-head"><strong id="casinoLobbyTitle">میز اول</strong><span id="casinoPlayerCount">۰ نفر حاضر</span></div>
+        <label class="casino-mode-label">ظرفیت بازی</label>
+        <div class="casino-mode"><button type="button" data-casino-mode="2" class="active">۲ نفره</button><button type="button" data-casino-mode="4">۴ نفره</button></div>
+        <div id="casinoPlayersList" class="casino-players-list"></div>
+        <button class="btn primary" id="casinoJoinBtn">ورود به میز</button>
+        <button class="btn cyber" id="casinoStartBtn" style="display:none">شروع بازی</button>
+        <button class="btn" id="casinoLeaveBtn" style="display:none">خروج از میز</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal card-game-modal" id="cardGameModal">
+  <div class="card-game-shell">
+    <div class="card-game-head"><div><strong>پاسور ۱۱ تایی</strong><small id="cardGameStatus">در انتظار بازیکنان</small></div><button class="close" data-close="cardGameModal">×</button></div>
+    <div class="card-game-players" id="cardGamePlayers"></div>
+    <div class="card-table-surface"><div class="card-table-caption">کارت‌های وسط میز</div><div id="cardTableCards" class="playing-cards table-cards"></div><div id="cardCaptureHint" class="card-capture-hint">کارت‌هایی را انتخاب کن که مجموعشان با کارت دستت ۱۱ شود.</div></div>
+    <div class="card-hand-title">کارت‌های دست تو</div><div id="cardPlayerHand" class="playing-cards player-hand"></div>
+    <div class="card-game-actions"><button class="btn primary" id="cardPlayBtn" disabled>بازی کردن کارت انتخاب‌شده</button><button class="btn" id="cardCloseBtn">بازگشت به لابی</button></div>
+    <div class="card-game-foot">قانون این نسخه: با کارت دستت و یک یا چند کارت روی میز مجموع ۱۱ بساز؛ کارت‌های گرفته‌شده امتیاز دوستانه هستند.</div>
+  </div>
+</div>
+
 <!-- مودال اخبار -->
 <div class="modal" id="newsModal">
   <div class="panel news-panel">
@@ -473,6 +502,9 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,2
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const canvas=document.querySelector('#scene');
@@ -480,35 +512,51 @@ const isTouch='ontouchstart' in window || navigator.maxTouchPoints>0 || matchMed
 
 const renderer=new THREE.WebGLRenderer({
   canvas,
-  antialias:true,
+  antialias:!isTouch,
   alpha:false,
   powerPreference:'high-performance',
   stencil:false
 });
-renderer.setPixelRatio(Math.min(devicePixelRatio,isTouch?2.0:2.25));
+const sunsetDPR=()=>Math.min(window.devicePixelRatio||1,isTouch?1.25:1.85);
+renderer.setPixelRatio(sunsetDPR());
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.22;
+renderer.toneMappingExposure=1.08;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 
 const scene=new THREE.Scene();
+const sunsetSoftTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const k=c.getContext('2d'),g=k.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.2,'rgba(255,255,255,.72)');g.addColorStop(.53,'rgba(255,255,255,.24)');g.addColorStop(1,'rgba(255,255,255,0)');k.fillStyle=g;k.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+function sunsetGlow(parent,x,y,z,w,h,color,opacity,angle=0){const m=new THREE.SpriteMaterial({map:sunsetSoftTex,color,transparent:true,opacity,rotation:angle,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false});const sp=new THREE.Sprite(m);sp.position.set(x,y,z);sp.scale.set(w,h,1);parent.add(sp);return sp;}
+function sunsetAO(parent,x,y,z,w,d,opacity=.72){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:sunsetSoftTex,color:0x100a18,transparent:true,opacity,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);parent.add(m);return m;}
+
 
 /* ================= آسمان روشن روز با عمق لطیف ================= */
 function createDaySkyTexture(){
   const c=document.createElement('canvas');c.width=64;c.height=512;
   const ctx=c.getContext('2d');
   const g=ctx.createLinearGradient(0,0,0,512);
-  g.addColorStop(0,'#155ec2');
-  g.addColorStop(0.32,'#2c88e0');
-  g.addColorStop(0.68,'#78c5f5');
-  g.addColorStop(1,'#e2f4ff');
+  g.addColorStop(0,'#0b3e91');
+  g.addColorStop(0.24,'#2478c8');
+  g.addColorStop(0.55,'#63b5ec');
+  g.addColorStop(0.82,'#b5e1f8');
+  g.addColorStop(1,'#f0f9ff');
   ctx.fillStyle=g;ctx.fillRect(0,0,64,512);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
-scene.background=createDaySkyTexture();
-scene.fog=new THREE.FogExp2(0xa8dcf9,0.0042);
+function sunsetPanorama(){
+  const c=document.createElement('canvas');c.width=1024;c.height=512;const k=c.getContext('2d'),g=k.createLinearGradient(0,0,0,512);
+  [[0,'#152044'],[.25,'#344976'],[.37,'#95678c'],[.435,'#ed8b73'],[.485,'#ffcb8b'],[.5,'#ffbb83'],[.54,'#865960'],[.65,'#343344'],[1,'#191d30']].forEach(([a,b])=>g.addColorStop(a,b));
+  k.fillStyle=g;k.fillRect(0,0,1024,512);
+  const sx=1024*(.5+Math.atan2(-82,-39)/(2*Math.PI)),sy=256-512*Math.atan2(17,Math.hypot(39,82))/Math.PI;
+  const h=k.createRadialGradient(sx,sy,0,sx,sy,115);h.addColorStop(0,'#fffbe6');h.addColorStop(.065,'#ffe3a1');h.addColorStop(.28,'rgba(255,159,68,.62)');h.addColorStop(1,'rgba(255,113,57,0)');k.fillStyle=h;k.fillRect(0,0,1024,512);
+  for(let i=0;i<170;i++){const x=Math.random()*1024,y=157+Math.random()*91;k.fillStyle='rgba(255,206,172,.045)';k.beginPath();k.ellipse(x,y,8+Math.random()*70,.3+Math.random()*1.6,0,0,Math.PI*2);k.fill();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.mapping=THREE.EquirectangularReflectionMapping;return t;
+}
+const sunsetEnv=sunsetPanorama();
+scene.background=sunsetEnv;scene.environment=sunsetEnv;
+scene.fog=new THREE.FogExp2(0xe6a17e,.0092);
 
 const camera=new THREE.PerspectiveCamera(56,innerWidth/innerHeight,0.1,280);
 camera.position.set(0,8.6,23.5);
@@ -522,19 +570,21 @@ controls.maxPolarAngle=Math.PI*0.47;
 controls.minDistance=5.0;
 controls.maxDistance=36;
 
-const hemiLight=new THREE.HemisphereLight(0xf0f9ff,0x3c7d50,2.25);
+const hemiLight=new THREE.HemisphereLight(0xffdfd2,0x515477,1.12);
 scene.add(hemiLight);
 
-const sunLight=new THREE.DirectionalLight(0xfffbeb,3.25);
-sunLight.position.set(-22,36,22);
+const sunLight=new THREE.DirectionalLight(0xffae68,4.6);
+sunLight.position.set(-39,17,-82);
 sunLight.castShadow=true;
-sunLight.shadow.mapSize.set(2048,2048);
+sunLight.shadow.mapSize.set(isTouch?1024:2048,isTouch?1024:2048);
 sunLight.shadow.camera.left=-36;
 sunLight.shadow.camera.right=36;
 sunLight.shadow.camera.top=36;
 sunLight.shadow.camera.bottom=-36;
-sunLight.shadow.bias=-0.00025;
-scene.add(sunLight);
+sunLight.shadow.bias=-.00018;sunLight.shadow.normalBias=.035;
+sunLight.shadow.camera.near=.5;sunLight.shadow.camera.far=175;sunLight.shadow.camera.updateProjectionMatrix();
+sunLight.shadow.radius=3;scene.add(sunLight);
+const sunsetRim=new THREE.DirectionalLight(0x91afff,.62);sunsetRim.position.set(15,13,24);scene.add(sunsetRim);
 
 const skyFill=new THREE.PointLight(0x7dd3fc,1.5,32);
 skyFill.position.set(0,6.5,8);
@@ -590,6 +640,24 @@ function resolveCollisions(pos){
   }
 }
 
+/* Vehicle collision: expanded footprint prevents the Patrol crossing trees, fences and buildings. */
+function resolveVehicleCollisions(pos){
+  const radius=1.48;
+  for(const col of colliders){
+    if(col.type==='cyl'){
+      const dx=pos.x-col.cx,dz=pos.z-col.cz,minDist=radius+col.r,d2=dx*dx+dz*dz;
+      if(d2<minDist*minDist){const d=Math.sqrt(d2)||0.0001,push=minDist-d;pos.x+=dx/d*push;pos.z+=dz/d*push;}
+    }else if(col.type==='box'){
+      const hx=col.hw+1.05,hz=col.hd+1.95;
+      const qx=Math.max(col.cx-hx,Math.min(pos.x,col.cx+hx)),qz=Math.max(col.cz-hz,Math.min(pos.z,col.cz+hz));
+      const dx=pos.x-qx,dz=pos.z-qz,d2=dx*dx+dz*dz;
+      if(d2<0.000001){const px=hx-Math.abs(pos.x-col.cx),pz=hz-Math.abs(pos.z-col.cz);if(px<pz)pos.x=col.cx+(pos.x>=col.cx?hx+.03:-hx-.03);else pos.z=col.cz+(pos.z>=col.cz?hz+.03:-hz-.03);}
+      else if(d2<radius*radius){const d=Math.sqrt(d2),push=radius-d;pos.x+=dx/d*push;pos.z+=dz/d*push;}
+    }
+  }
+  return pos;
+}
+
 /* ================= تکسچرهای باکیفیت و جزئیات‌دار ================= */
 function makeTexture(size,drawFn,repeatX=1,repeatY=1){
   const c=document.createElement('canvas');c.width=size;c.height=size;
@@ -603,14 +671,16 @@ function makeTexture(size,drawFn,repeatX=1,repeatY=1){
   return tex;
 }
 
-const grassTex=makeTexture(512,(ctx,s)=>{
-  ctx.fillStyle='#2c7d4d';ctx.fillRect(0,0,s,s);
-  for(let i=0;i<4200;i++){
-    const x=Math.random()*s, y=Math.random()*s;
-    ctx.fillStyle=i%4===0?'#48b573':(i%3===0?'#37965d':(i%2===0?'#22613b':'#55c481'));
-    ctx.fillRect(x,y,2,6);
-  }
-},28,28);
+const grassTex=makeTexture(1024,(ctx,s)=>{
+  const base=ctx.createLinearGradient(0,0,s,s);base.addColorStop(0,'#347d43');base.addColorStop(.48,'#286d3b');base.addColorStop(1,'#1f6035');ctx.fillStyle=base;ctx.fillRect(0,0,s,s);
+  // mottled soil and soft vegetation patches
+  for(let i=0;i<1800;i++){const x=Math.random()*s,y=Math.random()*s,r=2+Math.random()*13;ctx.fillStyle=i%3?'rgba(117,164,77,.10)':'rgba(17,57,31,.13)';ctx.beginPath();ctx.ellipse(x,y,r,r*.55,Math.random()*3,0,Math.PI*2);ctx.fill();}
+  // fine blades in varied greens, with highlights and occasional tiny flowers
+  for(let i=0;i<11500;i++){const x=Math.random()*s,y=Math.random()*s,h=3+Math.random()*13;ctx.strokeStyle=['#4d9a4e','#72ad58','#2e7d42','#8abf65','#245d34'][i%5];ctx.lineWidth=.7+Math.random()*1.2;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+(Math.random()-.5)*4,y-h*.55,x+(Math.random()-.5)*7,y-h);ctx.stroke();}
+  for(let i=0;i<210;i++){const x=Math.random()*s,y=Math.random()*s;ctx.fillStyle=i%2?'rgba(255,226,164,.7)':'rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(x,y,1+Math.random()*1.1,0,Math.PI*2);ctx.fill();}
+  // subtle seamless pebble/soil flecks
+  for(let i=0;i<700;i++){ctx.fillStyle='rgba(30,45,24,.12)';ctx.fillRect(Math.random()*s,Math.random()*s,1+Math.random()*2,1+Math.random()*2);}
+},24,24);
 
 const paverTex=makeTexture(512,(ctx,s)=>{
   ctx.fillStyle='#3c4f63';ctx.fillRect(0,0,s,s);
@@ -669,29 +739,48 @@ const metalTex=makeTexture(256,(ctx,s)=>{
   for(let i=0;i<180;i++)ctx.fillRect(Math.random()*s,Math.random()*s,12,2);
 },3,3);
 
-const barkTex=makeTexture(256,(ctx,s)=>{
-  ctx.fillStyle='#593720';ctx.fillRect(0,0,s,s);
-  for(let x=0;x<s;x+=8){
-    ctx.fillStyle=x%16===0?'#422715':'#6e462b';
-    ctx.fillRect(x,0,4,s);
-  }
-  for(let i=0;i<300;i++){
-    ctx.fillStyle='rgba(25,14,6,0.25)';
-    ctx.fillRect(Math.random()*s,Math.random()*s,3,18);
-  }
+const barkTex=makeTexture(1024,(ctx,s)=>{
+  const base=ctx.createLinearGradient(0,0,s,0);base.addColorStop(0,'#3d2619');base.addColorStop(.18,'#71482b');base.addColorStop(.38,'#4c2e1c');base.addColorStop(.62,'#805435');base.addColorStop(.82,'#52331f');base.addColorStop(1,'#392317');ctx.fillStyle=base;ctx.fillRect(0,0,s,s);
+  // long raised fibres and dark fissures
+  for(let i=0;i<180;i++){const x=Math.random()*s,w=1+Math.random()*7;ctx.strokeStyle=i%3?'rgba(28,15,8,.36)':'rgba(205,153,96,.22)';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,0);ctx.bezierCurveTo(x+(Math.random()-.5)*16,s*.28,x+(Math.random()-.5)*18,s*.72,x+(Math.random()-.5)*12,s);ctx.stroke();}
+  // bark scales and small knots
+  for(let i=0;i<260;i++){const x=Math.random()*s,y=Math.random()*s,rx=3+Math.random()*12,ry=5+Math.random()*24;ctx.fillStyle=i%2?'rgba(22,12,7,.25)':'rgba(213,164,106,.13)';ctx.beginPath();ctx.ellipse(x,y,rx,ry,(Math.random()-.5)*.4,0,Math.PI*2);ctx.fill();}
+  for(let i=0;i<16;i++){const x=Math.random()*s,y=Math.random()*s;ctx.strokeStyle='rgba(32,17,9,.48)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y,7+Math.random()*9,12+Math.random()*15,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(192,139,83,.25)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y,3,7,0,0,Math.PI*2);ctx.stroke();}
 },1,2);
+const leafTex=makeTexture(512,(ctx,s)=>{
+  ctx.clearRect(0,0,s,s);
+  for(let i=0;i<260;i++){const x=Math.random()*s,y=Math.random()*s,a=Math.random()*Math.PI,w=5+Math.random()*11,h=13+Math.random()*23;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=['#319b4f','#45b85f','#66c96d','#8bd477','#278b45'][i%5];ctx.beginPath();ctx.moveTo(0,-h);ctx.quadraticCurveTo(w,-h*.45,0,h);ctx.quadraticCurveTo(-w,-h*.45,0,-h);ctx.fill();ctx.strokeStyle='rgba(220,255,194,.28)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-h*.82);ctx.lineTo(0,h*.8);ctx.stroke();ctx.restore();}
+},2,2);
 
 const mat=(opts)=>new THREE.MeshStandardMaterial(opts);
-const grassMat=mat({map:grassTex,roughness:0.84});
-const outerGroundMat=mat({color:0x296b42,roughness:0.92});
+function sunsetSurface(base,n,road){
+  const C=base.image,K=C.getContext('2d'),img=K.getImageData(0,0,n,n),p=img.data,H=new Float32Array(n*n),W=new Float32Array(n*n);
+  let seed=road?6751:9137;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const layers=[4,8,16,32,64].map(q=>({q,a:Float32Array.from({length:q*q},rand)}));
+  function noise(l,u,v){const {q,a}=layers[l],x=u*q,y=v*q,i=Math.floor(x),j=Math.floor(y),ix=(i+1)%q,jy=(j+1)%q;let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);return (a[j*q+i]*(1-f)+a[j*q+ix]*f)*(1-g)+(a[jy*q+i]*(1-f)+a[jy*q+ix]*f)*g;}
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,j=i*4,u=x/n,v=y/n,a=noise(0,u,v)*.48+noise(1,u,v)*.27+noise(2,u,v)*.15+noise(3,u,v)*.07+noise(4,u,v)*.03,b=rand()-.5;
+    const wet=road?THREE.MathUtils.smoothstep(a,.505,.625):0;W[i]=wet;H[i]=(b*.78+(a-.5)*.7)*(1-wet*.96);
+    if(road){const stripe=p[j]>170,stone=rand()>.986?16:0,d=(a-.5)*27+b*26+stone;const f=1-.34*wet;
+      if(stripe){p[j]=p[j+1]=p[j+2]=Math.max(130,215+b*60-wet*28);}else{p[j]=(48+d)*f;p[j+1]=(51+d)*f;p[j+2]=(58+d)*f;}
+    }else{const d=(a-.5)*46+b*15;p[j]=p[j]*.93+d+8;p[j+1]=p[j+1]*.89+d;p[j+2]=p[j+2]*.87+d*.65;}
+  }
+  K.putImageData(img,0,0);base.needsUpdate=true;
+  function dataMap(normal){const c=document.createElement('canvas');c.width=c.height=n;const k=c.getContext('2d'),im=k.createImageData(n,n),d=im.data;
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,j=i*4;if(normal){const dx=H[y*n+(x+n-1)%n]-H[y*n+(x+1)%n],dy=H[((y+1)%n)*n+x]-H[((y+n-1)%n)*n+x],z=1/Math.sqrt(1+dx*dx+dy*dy);d[j]=128+127*dx*z;d[j+1]=128+127*dy*z;d[j+2]=255*z;}else{const r=road?Math.min(246,185+H[i]*45-W[i]*162):221+H[i]*32;d[j]=d[j+1]=d[j+2]=r;}d[j+3]=255;}
+    k.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.copy(base.repeat);t.anisotropy=isTouch?2:8;return t;}
+  return {normalMap:dataMap(true),roughnessMap:dataMap(false)};
+}
+const sunsetGrassMaps=sunsetSurface(grassTex,1024,false),sunsetRoadMaps=sunsetSurface(roadTex,512,true);
+const grassMat=mat({map:grassTex,...sunsetGrassMaps,normalScale:new THREE.Vector2(.31,.31),roughness:1,envMapIntensity:.28});
+const outerGroundMat=mat({map:grassTex,...sunsetGrassMaps,color:0xb5b397,normalScale:new THREE.Vector2(.2,.2),roughness:1,envMapIntensity:.22});
 const paverMat=mat({map:paverTex,roughness:0.38,metalness:0.18});
 const curbMat=mat({color:0xdbe4ee,roughness:0.42,metalness:0.12});
-const roadMat=mat({map:roadTex,roughness:0.52,metalness:0.14});
+const roadMat=new THREE.MeshPhysicalMaterial({map:roadTex,...sunsetRoadMaps,normalScale:new THREE.Vector2(.42,.42),roughness:1,metalness:.09,envMap:sunsetEnv,envMapIntensity:1.7,clearcoat:.38,clearcoatRoughness:1,clearcoatRoughnessMap:sunsetRoadMaps.roughnessMap,clearcoatNormalMap:sunsetRoadMaps.normalMap,clearcoatNormalScale:new THREE.Vector2(.12,.12)});
 const buildingFloorMat=mat({map:floorInsideTex,roughness:0.22,metalness:0.42});
 const concreteMat=mat({color:0xe2edf5,roughness:0.48,metalness:0.12});
 
 const silverChassisMat=mat({map:metalTex,color:0x94a3b8,roughness:0.26,metalness:0.78});
-const slateBodyMat=mat({map:metalTex,color:0x334155,roughness:0.32,metalness:0.62});
+const slateBodyMat=mat({map:metalTex,color:0x9bc8df,roughness:0.30,metalness:0.38,emissive:0x102b3b,emissiveIntensity:0.12});
 const accentBlueMat=mat({color:0x0284c7,roughness:0.28,metalness:0.55});
 const chromeMat=mat({color:0xe2e8f0,roughness:0.16,metalness:0.9});
 const glassMat=new THREE.MeshPhysicalMaterial({
@@ -705,12 +794,12 @@ const neonCyan=mat({color:0x00e5ff,emissive:0x00c8ff,emissiveIntensity:1.85});
 const neonPurple=mat({color:0xc084fc,emissive:0x9333ea,emissiveIntensity:1.65});
 const neonPink=mat({color:0xf472b6,emissive:0xdb2777,emissiveIntensity:1.75});
 const neonWarm=mat({color:0xfef08a,emissive:0xfacc15,emissiveIntensity:2.0});
-const screenMat=mat({color:0x0c2d48,emissive:0x0e4d75,emissiveIntensity:0.85,roughness:0.18});
+const screenMat=mat({color:0x04152c,emissive:0x00bde8,emissiveIntensity:1.35,roughness:0.16,metalness:0.22});
 const leafMats=[
-  mat({color:0x15803d,roughness:0.68}),
-  mat({color:0x16a34a,roughness:0.65}),
-  mat({color:0x22c55e,roughness:0.62}),
-  mat({color:0x10b981,roughness:0.66})
+  mat({map:leafTex,color:0x43a85c,roughness:0.82}),
+  mat({map:leafTex,color:0x55bd68,roughness:0.82}),
+  mat({map:leafTex,color:0x72ca70,roughness:0.82}),
+  mat({map:leafTex,color:0x39a968,roughness:0.82})
 ];
 
 const potMat=mat({color:0xd97706,roughness:0.5});
@@ -797,7 +886,7 @@ function textSprite(text,opts={}){
 
 /* ================= خورشید، ابرها و پرنده‌ها ================= */
 const sunGroup=new THREE.Group();
-sunGroup.position.set(-28,36,-42);
+sunGroup.position.set(-39,17,-82);
 scene.add(sunGroup);
 const sunCore=new THREE.Mesh(
   new THREE.SphereGeometry(4.4,24,20),
@@ -828,27 +917,51 @@ function createCloud(x,y,z,scale=1){
 }
 [[-26,22,-30,1.4],[-6,25,-36,1.7],[18,21,-28,1.3],[34,24,-34,1.5],[-36,19,-14,1.15],[28,20,-12,1.2]].forEach(c=>createCloud(...c));
 
+
+/* ================= رشته‌کوه‌های دوردست با قله‌های برفی ================= */
+function createDistantMountain(x,z,radius,height,seed){
+  const geo=new THREE.ConeGeometry(radius,height,18,8,false),pos=geo.attributes.position,colors=[];
+  for(let i=0;i<pos.count;i++){
+    const y=(pos.getY(i)+height/2)/height,facet=Math.sin((i+seed)*1.71)*.045,snowLine=.69+facet;
+    let c=y>snowLine?new THREE.Color(0xf2f8ff):(y>snowLine-.13?new THREE.Color(0x9aafbd):new THREE.Color(0x526f83));
+    c.multiplyScalar(.88+((i*17+seed)%8)*.018);colors.push(c.r,c.g,c.b);
+  }
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  const mountain=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.94,flatShading:false}));
+  mountain.position.set(x,height/2-1.8,z);mountain.rotation.y=seed*.37;mountain.castShadow=true;mountain.receiveShadow=true;scene.add(mountain);
+  const cap=new THREE.Mesh(new THREE.ConeGeometry(radius*.34,height*.27,18,4),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.82,flatShading:false}));
+  cap.position.set(x,height*.79-1.8,z);cap.rotation.y=mountain.rotation.y;cap.castShadow=true;scene.add(cap);
+  // Layered rock buttresses add depth and a less-conical alpine profile.
+  for(let k=0;k<6;k++){const a=k*Math.PI/3+seed*.41;const ridge=new THREE.Mesh(new THREE.ConeGeometry(radius*.31,height*.57,8,3),new THREE.MeshStandardMaterial({color:k%2?0x71899a:0x607d91,roughness:1,flatShading:true}));ridge.position.set(x+Math.cos(a)*radius*.47,height*.29-1.8,z+Math.sin(a)*radius*.47);ridge.rotation.z=Math.cos(a)*.12;ridge.rotation.x=Math.sin(a)*.12;ridge.castShadow=true;scene.add(ridge);}
+  // broken snow tongues on the upper slopes create a crisp alpine silhouette
+  for(let k=0;k<8;k++){const a=k*Math.PI/4+seed*.29;const tongue=new THREE.Mesh(new THREE.ConeGeometry(radius*.075,height*.19,7,2),new THREE.MeshStandardMaterial({color:0xdceaf4,roughness:1,flatShading:true}));tongue.position.set(x+Math.cos(a)*radius*.2,height*.69-1.8,z+Math.sin(a)*radius*.2);tongue.rotation.z=Math.cos(a)*.2;tongue.rotation.x=Math.sin(a)*.2;scene.add(tongue);}
+}
+[[-96,-52,22,31,1],[-55,-105,27,38,2],[0,-112,30,42,3],[58,-96,24,34,4],[103,-42,28,39,5],[108,28,24,32,6],[65,91,27,37,7],[-5,112,25,35,8],[-78,84,29,40,9],[-112,22,23,33,10]].forEach(a=>createDistantMountain(...a));
+// Invisible mountain-base barriers keep the playable area clear of the mountain meshes.
+[[-96,-52,24],[-55,-105,29],[0,-112,32],[58,-96,27],[103,-42,31],[108,28,27],[65,91,30],[-5,112,29],[-78,84,32],[-112,22,26]].forEach(([x,z,r])=>addCylCollider(x,z,r));
+
 const wingGeo=new THREE.BoxGeometry(0.45,0.03,0.14);
 const birdMat=new THREE.MeshBasicMaterial({color:0x1e293b});
 const birds=[];
-for(let i=0;i<7;i++){
+for(let i=0;i<16;i++){
   const b=new THREE.Group();
   const leftW=new THREE.Mesh(wingGeo,birdMat);leftW.position.x=-0.22;
   const rightW=new THREE.Mesh(wingGeo,birdMat);rightW.position.x=0.22;
   b.add(leftW,rightW);
-  const angle=(i/7)*Math.PI*2;
-  const radius=14+i*2.5;
-  const height=13+(i%3)*2.2;
-  b.position.set(Math.cos(angle)*radius,height,Math.sin(angle)*radius-6);
+  const angle=(i/16)*Math.PI*2;
+  const radius=31+(i%6)*5.2;
+  const height=21+(i%5)*2.8;
+  b.scale.setScalar(.85+(i%4)*.12);
+  b.position.set(Math.cos(angle)*radius,height,Math.sin(angle)*radius-4);
   scene.add(b);
-  birds.push({group:b,leftW,rightW,angle,radius,height,speed:0.22+i*0.025,phase:i*1.1});
+  birds.push({group:b,leftW,rightW,angle,radius,height,speed:0.12+(i%5)*0.018,phase:i*1.1});
 }
 
 /* ================= زمین، جاده، پیاده‌رو و گذر عابر پیاده ================= */
 const OUTSIDE_GROUND_Y=0.04;
 const INSIDE_FLOOR_TOP_Y=0.60;
 
-box(scene,240,0.4,240,outerGroundMat,0,-0.32,0,false);
+box(scene,1200,0.4,1200,outerGroundMat,0,-0.32,0,false);
 box(scene,64,0.16,38,grassMat,0,-0.04,2,false);
 
 /* سنگ‌فرش جلوی مرکز هوش مصنوعی تا خیابان */
@@ -856,7 +969,7 @@ box(scene,5.2,0.12,11.6,paverMat,0,0.05,11.2,false);
 box(scene,0.28,0.16,11.6,curbMat,-2.74,0.07,11.2,false);
 box(scene,0.28,0.16,11.6,curbMat,2.74,0.07,11.2,false);
 
-/* سنگ‌فرش روبروی مرکز هوش مصنوعی (سمت لباس فروشی و تلویزیون) */
+/* سنگ‌فرش فضای عمومی روبروی مرکز هوش مصنوعی و تلویزیون */
 box(scene,26,0.12,10.5,paverMat,0,0.05,29.8,false);
 box(scene,26,0.16,0.28,curbMat,0,0.07,24.45,false);
 
@@ -888,9 +1001,9 @@ const B_FRONT_Z=B_HALF_D, B_BACK_Z=-B_HALF_D;
 box(building,B_W,0.45,B_D,concreteMat,0,0.22,0);
 box(building,B_W-0.6,0.16,B_D-0.6,buildingFloorMat,0,0.52,0);
 
-box(building,B_W+0.2,0.4,B_D+0.2,slateBodyMat,0,6.4,0);
-box(building,B_W+0.6,0.16,B_D+0.6,neonCyan,0,6.65,0,false);
-box(building,B_W-0.8,0.12,B_D-0.8,neonPurple,0,6.15,0,false);
+const aiRoofMain=box(building,B_W+0.2,0.4,B_D+0.2,slateBodyMat,0,6.4,0);
+const aiRoofCyan=box(building,B_W+0.6,0.16,B_D+0.6,neonCyan,0,6.65,0,false);
+const aiRoofPurple=box(building,B_W-0.8,0.12,B_D-0.8,neonPurple,0,6.15,0,false);
 
 const insideLight=new THREE.PointLight(0x38bdf8,2.2,18);
 insideLight.position.set(0,4.6,0);
@@ -898,6 +1011,7 @@ building.add(insideLight);
 
 for(const wx of [-4.2,0,4.2]){
   box(building,2.4,2.1,0.08,screenMat,wx,3.55,B_BACK_Z+0.38,false);
+  const wallAI=textSprite('AI',{w:1.55,h:1.05,bg:'rgba(0,12,32,1)',stroke:'#00f0ff',color:'#ffffff'});wallAI.position.set(wx,3.55,B_BACK_Z+0.31);building.add(wallAI);
   box(building,2.48,0.05,0.12,neonCyan,wx,4.62,B_BACK_Z+0.39,false);
   box(building,2.48,0.05,0.12,neonPurple,wx,2.48,B_BACK_Z+0.39,false);
 }
@@ -992,6 +1106,68 @@ const sign=createSignMesh('مرکز هوش مصنوعی',8.6,1.8,'#00e5ff');
 sign.position.set(0,7.55,B_FRONT_Z-0.08);
 building.add(sign);
 
+/* ================= ساختمان کازینو / باشگاه بازی‌های کارتی =================
+   فضای تفریحی رایگان؛ بدون شرط‌بندی، پول یا جایزه مالی. */
+const casinoState={center:new THREE.Vector3(20.5,0,34.2),entrance:new THREE.Vector3(20.5,0,27.8),tables:[],channel:null,tableId:null,maxPlayers:2,players:[],hostId:null,game:null,isHost:false};
+let casinoBuildingGroup=null;
+function buildCasinoBuilding(){
+  const g=new THREE.Group();casinoBuildingGroup=g;g.position.set(casinoState.center.x,0,casinoState.center.z);scene.add(g);
+  const dark=mat({color:0x8fc6df,metalness:.28,roughness:.32,emissive:0x12394b,emissiveIntensity:.10});
+  const pearl=mat({color:0xf1f8ff,metalness:.22,roughness:.3});
+  const blush=mat({color:0xf4b8d0,metalness:.25,roughness:.3,emissive:0x4a1730,emissiveIntensity:.12});
+  const gold=mat({color:0xd6a84f,metalness:.72,roughness:.24,emissive:0x3d2607,emissiveIntensity:.18});
+  const glass=mat({color:0x22d3ee,metalness:.35,roughness:.12,transparent:true,opacity:.42,emissive:0x075985,emissiveIntensity:.45});
+  box(g,14.8,.42,11.2,mat({color:0xe7f3fa,roughness:.5}),0,.22,0);
+  // Rear and side walls; the front is split to leave a wide open entrance.
+  box(g,14.8,5.8,.42,pearl,0,2.9,5.4);
+  box(g,.42,5.8,11.2,dark,-7.2,2.9,0);box(g,.42,5.8,11.2,dark,7.2,2.9,0);
+  box(g,5.0,5.8,.42,pearl,-4.9,2.9,-5.4);box(g,5.0,5.8,.42,pearl,4.9,2.9,-5.4);
+  box(g,14.55,.16,.18,blush,0,5.55,5.12,false);
+  box(g,.16,5.35,.18,neonCyan,-7.0,2.9,0,false);box(g,.16,5.35,.18,neonCyan,7.0,2.9,0,false);
+  g.userData.roofMeshes=[box(g,15.0,.45,11.4,gold,0,5.95,0),box(g,14.5,.12,11.0,neonPurple,0,6.2,0,false)];
+  // Art-deco facade ribs and cyan/purple glass windows.
+  for(const x of [-6.4,-5.5,5.5,6.4]){
+    box(g,.18,5.1,.16,gold,x,2.9,-5.55);
+    box(g,.07,4.9,.08,neonCyan,x+(x<0?.14:-.14),2.9,-5.65,false);
+  }
+  box(g,3.9,3.2,.16,glass,-2.8,3.0,-5.62,false);box(g,3.9,3.2,.16,glass,2.8,3.0,-5.62,false);
+  // Entrance portal.
+  box(g,3.7,.32,.5,gold,0,5.35,-5.72);
+  box(g,.28,4.8,.5,gold,-2.05,2.7,-5.72);box(g,.28,4.8,.5,gold,2.05,2.7,-5.72);
+  const casinoDoorMaterial=new THREE.MeshPhysicalMaterial({color:0x9be7f5,transparent:true,opacity:.32,roughness:.12,metalness:.08,transmission:.25});
+  const casinoLeftDoor=new THREE.Group(),casinoRightDoor=new THREE.Group();
+  casinoLeftDoor.position.set(-1.9,.45,-5.45);casinoRightDoor.position.set(1.9,.45,-5.45);
+  g.add(casinoLeftDoor,casinoRightDoor);
+  box(casinoLeftDoor,1.82,4.65,.10,casinoDoorMaterial,.91,2.33,0,false);
+  box(casinoRightDoor,1.82,4.65,.10,casinoDoorMaterial,-.91,2.33,0,false);
+  g.userData.automaticDoors={left:casinoLeftDoor,right:casinoRightDoor,progress:0};
+
+  const sign=createSignMesh('کازینو سایبری',8.2,1.7,'#f5d27a','rgba(12,18,34,0.98)');sign.position.set(0,7.15,-5.75);g.add(sign);
+  
+  // Interior ceiling lamps.
+  for(const x of [-4,0,4]){const lamp=new THREE.PointLight(0x67e8f9,1.0,9);lamp.position.set(x,4.9,0);g.add(lamp);}
+  // Two felt tables and four chairs around each table.
+  function chair(parent,x,z,rot){const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=rot;parent.add(c);box(c,.9,.18,.9,dark,0,.62,0);box(c,.9,.95,.18,gold,0,1.12,-.38);for(const lx of [-.32,.32])for(const lz of [-.32,.32])box(c,.12,.62,.12,dark,lx,.31,lz);}
+  for(let t=0;t<2;t++){
+    const x=t===0?-3.35:3.35,z=.55;const table=new THREE.Group();table.position.set(x,0,z);g.add(table);
+    cyl(table,1.55,1.72,.24,gold,0,1.12,0,48);
+    cyl(table,1.43,1.43,.12,mat({color:0x075b50,roughness:.9}),0,1.29,0,48);
+    cyl(table,.38,.52,1.0,dark,0,.55,0,24);
+    const label=textSprite(t===0?'میز پاسور ۱':'میز پاسور ۲',{w:3.1,h:.65,bg:'rgba(5,18,38,.96)',stroke:'#facc15',color:'#fff'});label.position.set(0,1.42,0);table.add(label);
+    chair(g,x, z-2.15,0);chair(g,x,z+2.15,Math.PI);chair(g,x-2.05,z,Math.PI/2);chair(g,x+2.05,z,-Math.PI/2);
+    casinoState.tables.push({x:casinoState.center.x+x,z:casinoState.center.z+z});
+  }
+  // A clear, walkable approach and a subtle entrance marker.
+  const entryLight=new THREE.PointLight(0xf0abfc,2.0,10);entryLight.position.set(0,3.2,-7.4);g.add(entryLight);
+  addBoxCollider(casinoState.center.x,casinoState.center.z+5.4,14.8,.42);
+  addBoxCollider(casinoState.center.x-7.2,casinoState.center.z,.42,11.2);
+  addBoxCollider(casinoState.center.x+7.2,casinoState.center.z,.42,11.2);
+  addBoxCollider(casinoState.center.x-4.9,casinoState.center.z-5.4,5.0,.42);
+  addBoxCollider(casinoState.center.x+4.9,casinoState.center.z-5.4,5.0,.42);
+}
+buildCasinoBuilding();
+
+
 /* ================= ربات بالای ساختمان مرکز هوش مصنوعی ================= */
 const roofRobot=new THREE.Group();
 roofRobot.position.set(0,6.65,-1.2);
@@ -1080,8 +1256,8 @@ for(let i=0;i<3;i++){
   box(building,1.76,0.04,0.12,neonCyan,x,INSIDE_FLOOR_TOP_Y+3.04,z-0.3,false);
   box(building,1.76,0.04,0.12,neonCyan,x,INSIDE_FLOOR_TOP_Y+2.0,z-0.3,false);
 
-  const stLabel=textSprite(`AI • 0${i+1}`,{w:1.25,h:0.46,bg:'rgba(8,36,64,.75)',stroke:'#00e5ff',color:'#67e8f9'});
-  stLabel.position.set(x,INSIDE_FLOOR_TOP_Y+2.52,z-0.21);building.add(stLabel);
+  const stLabel=textSprite('AI',{w:1.08,h:0.58,bg:'rgba(0,18,42,1)',stroke:'#00f0ff',color:'#ffffff'});
+  stLabel.position.set(x,INSIDE_FLOOR_TOP_Y+2.52,z-0.205);building.add(stLabel);
 
   screen.userData.station=i+1;
   monitorTargets.push(screen);
@@ -1125,65 +1301,7 @@ for(let i=0;i<3;i++){
   };
 }
 
-/* ================= مغازه «لباس فروشی» روبروی مرکز هوش مصنوعی ================= */
-const boutique=new THREE.Group();
-boutique.position.set(7.6,0,29.0);
-boutique.rotation.y=Math.PI; // رو به مرکز هوش مصنوعی (-Z در دنیای اصلی)
-scene.add(boutique);
-
-const BT_W=8.6, BT_D=6.8;
-const btFloorMat=mat({color:0x241736,roughness:0.28,metalness:0.35});
-const btWallMat=mat({color:0x3b235a,roughness:0.4,metalness:0.25});
-const btTrimMat=mat({color:0xf472b6,roughness:0.25,metalness:0.6});
-
-box(boutique,BT_W,0.24,BT_D,concreteMat,0,0.12,0);
-box(boutique,BT_W-0.4,0.12,BT_D-0.4,btFloorMat,0,0.28,0);
-
-// دیوار پشتی و دیوارهای کناری (جلو باز و دعوت‌کننده است تا راحت وارد شوید)
-box(boutique,BT_W,4.3,0.28,btWallMat,0,2.2,-BT_D/2+0.14);
-box(boutique,0.28,4.3,BT_D,btWallMat,-BT_W/2+0.14,2.2,0);
-box(boutique,0.28,4.3,BT_D,btWallMat,BT_W/2-0.14,2.2,0);
-
-// سقف و نوار نئون صورتی/بنفش
-box(boutique,BT_W+0.3,0.32,BT_D+0.3,slateBodyMat,0,4.5,0);
-box(boutique,BT_W+0.5,0.1,BT_D+0.5,neonPink,0,4.68,0,false);
-
-// تابلوی بزرگ «لباس فروشی» بالای مغازه
-const boutiqueSign=createSignMesh('لباس فروشی',6.6,1.35,'#f472b6','rgba(35,15,58,0.96)');
-boutiqueSign.position.set(0,5.55,BT_D/2-0.12);
-boutiqueSign.userData.isBoutique=true;
-boutique.add(boutiqueSign);
-
-// رگال و مانکن‌های نمایش لباس داخل مغازه
-for(const mx of [-2.4,2.4]){
-  const rack=box(boutique,2.2,0.08,0.12,chromeMat,mx,2.2,-1.9);
-  box(boutique,0.08,2.1,0.08,chromeMat,mx-1.0,1.15,-1.9,false);
-  box(boutique,0.08,2.1,0.08,chromeMat,mx+1.0,1.15,-1.9,false);
-  for(let k=-0.7;k<=0.7;k+=0.35){
-    const coatColor=k<0?0x38bdf8:(k>0?0xf472b6:0xc084fc);
-    box(boutique,0.26,1.05,0.22,mat({color:coatColor,roughness:0.45}),mx+k,1.55,-1.9,false);
-  }
-}
-
-// میز پیشخوان و نقطه تعامل مغازه
-const counterMesh=box(boutique,2.8,1.05,0.85,woodMat,0,0.75,-0.5);
-box(boutique,2.86,0.06,0.9,neonPink,0,1.29,-0.5,false);
-counterMesh.userData.isBoutique=true;
-
-const boutiqueBadge=textSprite('تغییر جنسیت و استایل',{w:3.2,h:0.75,bg:'rgba(59,18,90,.92)',stroke:'#f472b6',color:'#fdf2f8'});
-boutiqueBadge.position.set(0,2.15,-0.5);
-boutiqueBadge.userData.isBoutique=true;
-boutique.add(boutiqueBadge);
-
-addPottedPlant(boutique,-3.5,0.34,2.5,0.95,false);
-addPottedPlant(boutique,3.5,0.34,2.5,0.95,false);
-
-// برخوردهای دیوارهای مغازه (با در نظر گرفتن چرخش Math.PI حول مرکز 7.6, 29.0)
-addBoxCollider(7.6,29.0+BT_D/2-0.14,BT_W,0.35);
-addBoxCollider(7.6-BT_W/2+0.14,29.0,0.35,BT_D);
-addBoxCollider(7.6+BT_W/2-0.14,29.0,0.35,BT_D);
-
-const boutiqueTargets=[boutiqueSign,counterMesh,boutiqueBadge];
+/* ================= فضای آزاد مقابل مرکز هوش مصنوعی ================= */
 
 /* ================= تابلوی اخبار ================= */
 const board=new THREE.Group();
@@ -1521,49 +1639,112 @@ fenceLine(3.2,13,17.5,13,11);
 function tree(x,z,s=1){
   const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);scene.add(g);
   const seed=Math.abs(Math.round(x*17+z*11));
-
-  // ریشه، تنه و شاخه‌های پرجزئیات
-  cyl(g,0.22,0.46,0.55,barkMat,0,0.27,0,14);
-  cyl(g,0.16,0.26,2.2,barkMat,0,1.45,0,14);
-
-  const branchSpecs=[
-    [-0.32,2.35,0.14,0.48,-0.22,1.25],
-    [0.34,2.42,-0.12,-0.46,0.18,1.2],
-    [0.08,2.55,0.32,0.15,0.52,1.05],
-    [-0.14,2.5,-0.3,-0.18,-0.48,1.0]
-  ];
-  branchSpecs.forEach(([bx,by,bz,rz,rx,blen])=>{
-    const br=cyl(g,0.06,0.12,blen,barkMat,bx,by,bz,10);
-    br.rotation.z=rz;br.rotation.x=rx;
-  });
-
-  // تاج چندلایه و متراکم با سایه‌روشن طبیعی
-  const clusters=[
-    [0,3.25,0,1.35,0.98,1.28,0],
-    [-0.82,2.85,0.32,1.02,0.78,0.98,1],
-    [0.86,2.92,-0.25,1.05,0.82,1.0,2],
-    [0.14,3.92,0.22,0.96,0.78,0.92,3],
-    [-0.38,3.42,-0.62,0.92,0.74,0.9,2],
-    [0.48,3.22,0.62,0.88,0.72,0.86,1],
-    [0,3.55,-0.15,0.85,0.75,0.85,3]
-  ];
-  clusters.forEach(([px,py,pz,rx,ry,rz,mIdx],idx)=>{
-    const m=new THREE.Mesh(puffGeo,leafMats[(seed+mIdx)%leafMats.length]);
-    m.position.set(px,py,pz);
-    m.scale.set(rx,ry,rz);
-    m.rotation.set((idx%3)*0.45,(seed+idx)*0.8,0.2*(idx%2?1:-1));
-    m.castShadow=true;
-    m.receiveShadow=true;
-    g.add(m);
-  });
-
-  addCylCollider(x,z,0.46*s);
+  const trunkMat=barkMat;
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.17,.36,2.9,16,7),trunkMat);trunk.position.y=1.43;trunk.castShadow=true;trunk.receiveShadow=true;g.add(trunk);
+  for(let i=0;i<7;i++){const a=i*Math.PI*2/7+seed*.01;const root=new THREE.Mesh(new THREE.CylinderGeometry(.025,.15,.82,9),trunkMat);root.position.set(Math.cos(a)*.26,.30,Math.sin(a)*.26);root.rotation.z=-Math.cos(a)*.72;root.rotation.x=Math.sin(a)*.72;root.castShadow=true;g.add(root);}
+  // Tiered scaffold branches with finer offshoots create a more natural silhouette.
+  const branchMat=trunkMat;
+  for(let i=0;i<12;i++){
+    const a=i*2.399+seed*.013,level=Math.floor(i/4),len=1.0+(i%4)*.16;
+    const br=new THREE.Mesh(new THREE.CylinderGeometry(.018,.085,len,9),branchMat);
+    br.position.set(Math.cos(a)*(.42+level*.12),2.05+level*.48,Math.sin(a)*(.42+level*.12));
+    br.rotation.z=-Math.cos(a)*.88;br.rotation.x=Math.sin(a)*.88;br.castShadow=true;g.add(br);
+    for(let j=0;j<2;j++){
+      const aa=a+(j?-.42:.42),twig=new THREE.Mesh(new THREE.CylinderGeometry(.008,.028,.58,7),branchMat);
+      twig.position.set(Math.cos(aa)*(.85+level*.12),2.75+level*.42+j*.12,Math.sin(aa)*(.85+level*.12));
+      twig.rotation.z=-Math.cos(aa)*1.05;twig.rotation.x=Math.sin(aa)*1.05;twig.castShadow=true;g.add(twig);
+    }
+  }
+  const colors=[0x3c9d52,0x50b65e,0x68c96e,0x85d47a,0x32904b];
+  const crownGeo=new THREE.IcosahedronGeometry(1,2),crownCount=34;
+  const inst=new THREE.InstancedMesh(crownGeo,new THREE.MeshStandardMaterial({map:leafTex,color:0xffffff,roughness:.88}),crownCount),dummy=new THREE.Object3D();
+  for(let i=0;i<crownCount;i++){
+    const a=i*2.399+seed*.017,ring=Math.floor(i/9),r=.42+(i%7)*.13,y=2.75+ring*.30+(i%3)*.12;
+    dummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+    dummy.scale.set(.42+(i%4)*.12,.38+(i%3)*.12,.43+(i%2)*.13);dummy.rotation.set((i%4)*.17,a,(i%3)*.12);dummy.updateMatrix();inst.setMatrixAt(i,dummy.matrix);inst.setColorAt(i,new THREE.Color(colors[(i+seed)%colors.length]));
+  }
+  inst.castShadow=true;inst.receiveShadow=true;g.add(inst);
+  // Fine leaf sprays along the branch tips, instanced to keep the draw-call count low.
+  const sprayGeo=new THREE.SphereGeometry(.085,8,6),sprays=new THREE.InstancedMesh(sprayGeo,new THREE.MeshStandardMaterial({map:leafTex,color:0x70c875,roughness:.9}),72);
+  for(let i=0;i<72;i++){const a=i*2.399+seed,r=.78+(i%6)*.095;dummy.position.set(Math.cos(a)*r,2.85+(i%8)*.16,Math.sin(a)*r);dummy.scale.set(1.25,.55,.8);dummy.rotation.set(a*.1,a,a*.2);dummy.updateMatrix();sprays.setMatrixAt(i,dummy.matrix);sprays.setColorAt(i,new THREE.Color(colors[(i+2)%colors.length]));}
+  sprays.castShadow=true;g.add(sprays);addCylCollider(x,z,.52*s);
 }
-[
-  [-14.5,-8.5,1.12],[14.5,-8.5,1.12],[14,7.5,1.05],
-  [-9.5,-9.8,0.95],[9.5,-9.8,0.95],[10.5,11,0.95],
-  [-14.5,29.5,1.1],[14.5,29.5,1.1],[-1.5,33.5,1.05]
-].forEach(a=>tree(...a));
+// Keep trees in landscaped margins, away from road lanes and building footprints.
+[[-27,-7,1.15],[-25,5,1.0],[-27,12,.95],[27,-7,1.12],[25,5,1.0],[27,12,.95],[-19,-8,.82],[19,-8,.82]].forEach(a=>tree(...a));
+
+/* ================= جنگل گل‌دار و درخت‌های GLB ================= */
+const environmentLoader=new GLTFLoader();
+const environmentModels={baobab:null,christmas:null,car:null,pizzeria:null};
+const environmentUrls={
+  baobab:'https://raw.githubusercontent.com/persia12/plato.city/main/baobab-tree.glb',
+  christmas:'https://raw.githubusercontent.com/persia12/plato.city/main/workshop-christmas-tree.glb',
+  car:'https://raw.githubusercontent.com/persia12/plato.city/main/1990s-off-roader.glb'
+};
+function prepareEnvironmentModel(root){
+  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{m.needsUpdate=true;if('envMapIntensity' in m)m.envMapIntensity=1.15;});}}});
+}
+function addLoadedTree(kind,x,z,scale=1){
+  const source=environmentModels[kind];if(!source)return;
+  const clone=cloneSkeleton(source.scene);prepareEnvironmentModel(clone);
+  const bounds=new THREE.Box3().setFromObject(clone),size=bounds.getSize(new THREE.Vector3());
+  const maxDim=Math.max(size.x,size.y,size.z)||1;
+  clone.scale.setScalar((kind==='baobab'?5.2:4.7)*scale/maxDim);
+  const fitted=new THREE.Box3().setFromObject(clone);clone.position.y-=fitted.min.y;
+  const holder=new THREE.Group();holder.position.set(x,0,z);holder.add(clone);scene.add(holder);
+  addCylCollider(x,z,kind==='baobab'?0.75*scale:0.48*scale);
+}
+function addBlossomTree(x,z,scale=1,seed=1){
+  const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);scene.add(g);
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.29,2.65,14,6),barkMat);trunk.position.y=1.32;trunk.castShadow=true;trunk.receiveShadow=true;g.add(trunk);
+  // branching limbs and fine twigs
+  for(let i=0;i<8;i++){const a=i*2.399+seed, len=1.05+(i%3)*.22;const br=new THREE.Mesh(new THREE.CylinderGeometry(.025,.085,len,8),barkMat);br.position.set(Math.cos(a)*.42,2.25+(i%3)*.22,Math.sin(a)*.42);br.rotation.z=-Math.cos(a)*.76;br.rotation.x=Math.sin(a)*.76;br.castShadow=true;g.add(br);}
+  for(let i=0;i<12;i++){const a=i*2.399+seed*.4;const twig=new THREE.Mesh(new THREE.CylinderGeometry(.012,.028,.62,6),barkMat);twig.position.set(Math.cos(a)*.9,2.8+(i%4)*.12,Math.sin(a)*.9);twig.rotation.z=-Math.cos(a)*.9;twig.rotation.x=Math.sin(a)*.9;g.add(twig);}
+  const crownGeo=new THREE.IcosahedronGeometry(1,2),crownMat=new THREE.MeshStandardMaterial({color:0xffb7d8,roughness:.9}),crowns=new THREE.InstancedMesh(crownGeo,crownMat,30),d=new THREE.Object3D();
+  const crownColors=[0xff8fc4,0xffaad0,0xffc2df,0xf9a8d4,0xffd4e8];
+  for(let i=0;i<30;i++){const a=i*2.399+seed,r=.45+(i%7)*.135,y=2.75+(i%5)*.3;d.position.set(Math.cos(a)*r,y,Math.sin(a)*r);d.scale.set(.42+(i%3)*.11,.34+(i%4)*.09,.43+(i%2)*.12);d.rotation.set((i%4)*.18,a,(i%3)*.13);d.updateMatrix();crowns.setMatrixAt(i,d.matrix);crowns.setColorAt(i,new THREE.Color(crownColors[(i+seed)%crownColors.length]));}
+  crowns.castShadow=true;crowns.receiveShadow=true;g.add(crowns);
+  const petalGeo=new THREE.SphereGeometry(1,6,4);petalGeo.scale(.085,.027,.047);const petalMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.72,side:THREE.DoubleSide}),flowerDetails=new THREE.InstancedMesh(petalGeo,petalMat,210);
+  for(let i=0;i<210;i++){const a=i*2.399+seed*.7,r=.5+(i%13)*.095,y=2.65+(i%11)*.105;d.position.set(Math.cos(a)*r,y,Math.sin(a)*r);d.scale.setScalar(.72+(i%4)*.12);d.rotation.set((i%5)*.3,a,(i%7)*.18);d.updateMatrix();flowerDetails.setMatrixAt(i,d.matrix);flowerDetails.setColorAt(i,new THREE.Color(crownColors[(i+seed*2)%crownColors.length]));}
+  flowerDetails.castShadow=true;g.add(flowerDetails);addCylCollider(x,z,.48*scale);
+}
+const blossomLocations=[[-22,-2,1.0],[-23,8,.92],[-21,29,1.04],[22,-2,.96],[23,8,1.0],[28,31,1.05],[-30,20,.92],[30,8,.95],[-30,35,.9],[31,-8,.92],[-31,-25,.95],[30,-27,.98],[-36,3,.9],[36,3,.92],[-37,31,.9],[37,31,.95],[-38,-18,.9],[38,-18,.92]];
+blossomLocations.forEach((a,i)=>addBlossomTree(a[0],a[1],a[2],i+1));
+const fallingPetalGeo=new THREE.SphereGeometry(1,7,5);fallingPetalGeo.scale(.11,.035,.055);
+const fallingPetalMat=new THREE.MeshBasicMaterial({color:0xffa6d2,transparent:true,opacity:.9,depthWrite:false});
+const petalCount=isTouch?48:100,petalField=new THREE.InstancedMesh(fallingPetalGeo,fallingPetalMat,petalCount),petals=[],petalDummy=new THREE.Object3D();
+for(let i=0;i<petalCount;i++){
+  const home=blossomLocations[i%blossomLocations.length];const p={x:home[0]+(Math.random()-.5)*4,y:1+Math.random()*5,z:home[1]+(Math.random()-.5)*4,phase:Math.random()*Math.PI*2,speed:.45+Math.random()*.65,drift:(Math.random()-.5)*.5,rotation:Math.random()*Math.PI};
+  petals.push(p);petalDummy.position.set(p.x,p.y,p.z);petalDummy.rotation.z=p.rotation;petalDummy.updateMatrix();petalField.setMatrixAt(i,petalDummy.matrix);
+}
+scene.add(petalField);
+function updatePetals(dt){for(let i=0;i<petals.length;i++){const p=petals[i];p.y-=p.speed*dt;p.x+=Math.sin(gameClock*1.4+p.phase)*p.drift*dt;p.rotation+=dt*1.2;if(p.y<.08){p.y=2.25+Math.random()*.45;const home=blossomLocations[i%blossomLocations.length];p.x=home[0]+(Math.random()-.5)*4;p.z=home[1]+(Math.random()-.5)*4;}petalDummy.position.set(p.x,p.y,p.z);petalDummy.rotation.z=p.rotation;petalDummy.updateMatrix();petalField.setMatrixAt(i,petalDummy.matrix);}petalField.instanceMatrix.needsUpdate=true;}
+for(const kind of ['baobab','christmas'])environmentLoader.load(environmentUrls[kind],gltf=>{
+  environmentModels[kind]=gltf;
+  const spots=kind==='baobab'?[[-29,0,.92],[-28,24,.82],[29,24,.88]]:[[-21,-5,.82],[21,-5,.88],[0,39,.92],[-31,17,.84],[31,17,.86],[-34,-28,.82],[34,-28,.86],[-13,39,.82],[14,41,.86]];
+  spots.forEach(a=>addLoadedTree(kind,a[0],a[1],a[2]));
+},undefined,e=>console.warn('Tree model load failed',kind,e));
+
+const pizzeriaUrl='https://raw.githubusercontent.com/persia12/plato.city/main/pizzeria-light.glb';
+let pizzeriaBuilding=null;
+environmentLoader.load(pizzeriaUrl,gltf=>{
+  const model=cloneSkeleton(gltf.scene);
+  prepareEnvironmentModel(model);
+  const bounds=new THREE.Box3().setFromObject(model);
+  const size=bounds.getSize(new THREE.Vector3());
+  const targetWidth=13.5;
+  const scale=targetWidth/(Math.max(size.x,size.z)||1);
+  model.scale.setScalar(scale);
+  const fitted=new THREE.Box3().setFromObject(model);
+  model.position.y-=fitted.min.y;
+  const holder=new THREE.Group();
+  holder.position.set(38.5,0,34.2);
+  holder.add(model);
+  scene.add(holder);
+  pizzeriaBuilding=holder;
+  // Keep the decorative pizzeria solid from outside; no entry interaction is registered.
+  addBoxCollider(38.5,34.2,14.2,13.0);
+},undefined,error=>console.warn('Pizzeria GLB load failed',error));
+
 
 for(const [lx,lz] of [[-8.5,-6.5],[8.5,-6.5],[8.5,8.5],[-15,0],[15,0]]){
   cyl(scene,0.08,0.13,3.4,silverChassisMat,lx,1.7,lz,10);
@@ -1571,133 +1752,139 @@ for(const [lx,lz] of [[-8.5,-6.5],[8.5,-6.5],[8.5,8.5],[-15,0],[15,0]]){
   addCylCollider(lx,lz,0.22);
 }
 
-/* ================= کاراکتر زیبا با پشتیبانی از پسر/دختر و ۴ استایل برای هر کدام ================= */
-const OUTFIT_CONFIG={
-  boy:[
-    {id:1,name:'سایبر نئون آبی',desc:'کاپشن سایبری فیروزه‌ای با شلوار تیره و کفش سفید',top:0x0284c7,trim:0x00e5ff,pants:0x1e293b,shoe:0xf8fafc,hair:0x18181b,swatches:['#0284c7','#00e5ff','#1e293b']},
-    {id:2,name:'اربان بنفش خیابانی',desc:'هودی بنفش مدرن با جزئیات نئون و شلوار ذغالی',top:0x6d28d9,trim:0xc084fc,pants:0x27272a,shoe:0xe2e8f0,hair:0x291d18,swatches:['#6d28d9','#c084fc','#27272a']},
-    {id:3,name:'اسپرت طلایی و سرمه‌ای',desc:'ژاکت سرمه‌ای با نوار طلایی گرم و شلوار جین تیره',top:0x0f172a,trim:0xfacc15,pants:0x1e3a5f,shoe:0xfef08a,hair:0x1c1917,swatches:['#0f172a','#facc15','#1e3a5f']},
-    {id:4,name:'کلاسیک زمردی شهری',desc:'پالتوی کوتاه زمردی با حاشیه فیروزه‌ای و شلوار مشکی',top:0x047857,trim:0x34d399,pants:0x111827,shoe:0xf1f5f9,hair:0x1f2937,swatches:['#047857','#34d399','#111827']}
-  ],
-  girl:[
-    {id:1,name:'سایبر صورتی و بنفش',desc:'بلوز و دامن مدرن صورتی نئونی با موی بلند براق',top:0xdb2777,trim:0xf9a8d4,pants:0x581c87,shoe:0xfdf2f8,hair:0x3b1838,swatches:['#db2777','#f9a8d4','#581c87']},
-    {id:2,name:'اقیانوسی فیروزه‌ای',desc:'لباس شیک فیروزه‌ای و سفید با استایل جوانانه',top:0x0891b2,trim:0x67e8f9,pants:0x0f172a,shoe:0xffffff,hair:0x271712,swatches:['#0891b2','#67e8f9','#0f172a']},
-    {id:3,name:'یاسی رویایی',desc:'استایل یاسی ملایم با جزئیات نقره‌ای و کفش روشن',top:0x9333ea,trim:0xe9d5ff,pants:0x3b0764,shoe:0xf3e8ff,hair:0x4a1d33,swatches:['#9333ea','#e9d5ff','#3b0764']},
-    {id:4,name:'مرجانی تابستانی',desc:'لباس مرجانی گرم با نوار طلایی و کفش کرم',top:0xe11d48,trim:0xfdba74,pants:0x312e81,shoe:0xfff7ed,hair:0x2b1610,swatches:['#e11d48','#fdba74','#312e81']}
-  ]
+/* ================= کاراکترهای سه‌بعدی GLB دختر و پسر =================
+   فایل‌های character-boy.glb و character-girl.glb باید کنار index.html باشند.
+   هر دو مدل از ریگ و کلیپ‌های انیمیشن اصلی خودشان استفاده می‌کنند.
+*/
+let currentAvatar={gender:'boy'};
+const avatarModelUrls={
+  boy:'https://raw.githubusercontent.com/persia12/plato.city/main/grab3d-cozy-character.glb',
+  girl:'https://raw.githubusercontent.com/persia12/plato.city/main/grab3d-cozy-character%20(1).glb'
 };
+const avatarGltfCache={boy:null,girl:null};
+const avatarLoadErrors={boy:null,girl:null};
+const avatarLoader=new GLTFLoader();
 
-let currentAvatar={gender:'boy',styleId:1};
-
-function getStyleSpec(gender,styleId){
-  const g=gender==='girl'?'girl':'boy';
-  const list=OUTFIT_CONFIG[g];
-  return list.find(s=>s.id===Number(styleId))||list[0];
-}
-
-function sphere(parent,r,material,x,y,z,scale=[1,1,1]){
-  const g=sphere.g||(sphere.g=new THREE.SphereGeometry(1,20,16));
-  const m=new THREE.Mesh(g,material);
-  m.position.set(x,y,z);
-  m.scale.set(r*scale[0],r*scale[1],r*scale[2]);
-  m.castShadow=true;parent.add(m);return m;
+function makeFallbackCharacter(){
+  const fallback=new THREE.Group();
+  const bodyMat=mat({color:0x0284c7,roughness:0.42});
+  const skinMat=mat({color:0xf4c7a3,roughness:0.5});
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.32,24,20),skinMat);
+  head.position.y=2.18;head.castShadow=true;fallback.add(head);
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(0.34,0.72,8,16),bodyMat);
+  body.position.y=1.35;body.castShadow=true;fallback.add(body);
+  for(const x of [-0.18,0.18]){
+    const leg=new THREE.Mesh(new THREE.CapsuleGeometry(0.12,0.58,6,12),bodyMat);
+    leg.position.set(x,0.48,0);leg.castShadow=true;fallback.add(leg);
+  }
+  return fallback;
 }
 
 function buildDetailedCharacter(opts={}){
   const isRemote=!!opts.isRemote;
-  const labelText=opts.labelText||'';
   const gender=opts.gender==='girl'?'girl':'boy';
-  const spec=getStyleSpec(gender,opts.styleId||1);
-
-  const skinM=mat({color:0xf4c7a3,roughness:0.48});
-  const topM=mat({color:spec.top,roughness:0.38,metalness:0.15});
-  const trimM=mat({color:spec.trim,emissive:spec.trim,emissiveIntensity:0.45,roughness:0.25});
-  const pantsM=mat({color:spec.pants,roughness:0.55});
-  const shoeM=mat({color:spec.shoe,roughness:0.32});
-  const hairM=mat({color:spec.hair,roughness:0.58});
-  const eyeMat=new THREE.MeshBasicMaterial({color:0x0f172a});
-
+  const labelText=opts.labelText||'';
   const grp=new THREE.Group();
-
-  // تنه خوش‌فرم و یقه
-  if(gender==='girl'){
-    box(grp,0.62,0.64,0.36,topM,0,1.62,0);
-    // دامن شیک
-    const skirt=cyl(grp,0.34,0.48,0.42,pantsM,0,1.14,0,16);
-    skirt.scale.set(1.15,1,0.85);
-    box(grp,0.66,0.06,0.38,trimM,0,1.32,0,false);
-  }else{
-    box(grp,0.76,0.96,0.42,topM,0,1.46,0);
-    box(grp,0.08,0.92,0.44,trimM,-0.22,1.46,0,false);
-    box(grp,0.08,0.92,0.44,trimM,0.22,1.46,0,false);
-  }
-  cyl(grp,0.2,0.24,0.16,skinM,0,1.98,0,14);
-  box(grp,0.52,0.06,0.36,trimM,0,1.92,0,false);
-
-  // سر با چشم، ابرو و مدل موی متناسب با پسر و دختر
-  const hGrp=new THREE.Group();
-  hGrp.position.set(0,2.25,0);
-  grp.add(hGrp);
-
-  sphere(hGrp,0.29,skinM,0,0,0,[0.92,1.03,0.95]);
-  // چشم‌ها در جهت نگاه (-Z)
-  sphere(hGrp,0.042,eyeMat,-0.1,0.02,-0.25,[1,1.2,0.6]);
-  sphere(hGrp,0.042,eyeMat,0.1,0.02,-0.25,[1,1.2,0.6]);
-
-  if(gender==='girl'){
-    sphere(hGrp,0.31,hairM,0,0.12,-0.02,[1.05,0.75,1.08]);
-    // موهای بلند کناری و پشت سر
-    box(hGrp,0.14,0.68,0.26,hairM,-0.28,-0.16,0.02);
-    box(hGrp,0.14,0.68,0.26,hairM,0.28,-0.16,0.02);
-    box(hGrp,0.48,0.62,0.16,hairM,0,-0.18,0.18);
-    // گیره / پاپیون ظریف
-    box(hGrp,0.16,0.08,0.08,trimM,0.18,0.28,-0.14,false);
-  }else{
-    sphere(hGrp,0.31,hairM,0,0.15,-0.02,[1.03,0.68,1.06]);
-    box(hGrp,0.44,0.16,0.22,hairM,0,0.24,-0.16,false);
-    // هدفون سایبری ظریف
-    for(const side of [-1,1]){
-      cyl(hGrp,0.1,0.1,0.08,silverChassisMat,side*0.28,0.02,0,12,false).rotation.z=Math.PI/2;
-      cyl(hGrp,0.065,0.065,0.09,trimM,side*0.29,0.02,0,12,false).rotation.z=Math.PI/2;
+  const gltf=avatarGltfCache[gender];
+  let mixer=null,actions={},activeAction=null;
+  if(gltf){
+    const model=cloneSkeleton(gltf.scene);
+    const rawBounds=new THREE.Box3().setFromObject(model);
+    const rawSize=rawBounds.getSize(new THREE.Vector3());
+    const avatarScale=1.55/(rawSize.y||1);
+    model.scale.setScalar(avatarScale);
+    const normalizedBounds=new THREE.Box3().setFromObject(model);
+    const normalizedCenter=normalizedBounds.getCenter(new THREE.Vector3());
+    model.position.set(-normalizedCenter.x,-normalizedBounds.min.y,-normalizedCenter.z);
+    // مدل GLB رو به محور +Z است؛ با نیم‌دور، صورت مدل با جهت حرکت محور -Z هماهنگ می‌شود.
+    model.rotation.y=Math.PI;
+    model.traverse(node=>{
+      if(node.isMesh){
+        node.castShadow=true;
+        node.receiveShadow=true;
+        if(node.material){
+          const materials=Array.isArray(node.material)?node.material:[node.material];
+          materials.forEach(material=>{
+            material.needsUpdate=true;
+            if('envMapIntensity' in material)material.envMapIntensity=1.0;
+          });
+        }
+      }
+    });
+    grp.add(model);
+    mixer=new THREE.AnimationMixer(model);
+    for(const clip of gltf.animations||[]){
+      const key=String(clip.name||'').toLowerCase();
+      actions[key]=mixer.clipAction(clip);
     }
-    box(hGrp,0.58,0.045,0.06,silverChassisMat,0,0.31,0,false);
+    activeAction=actions.idle||Object.values(actions)[0]||null;
+    if(activeAction)activeAction.play();
+  }else{
+    grp.add(makeFallbackCharacter());
   }
 
-  const arms=[],legs=[];
-  for(const side of [-1,1]){
-    const arm=new THREE.Group();
-    arm.position.set(side*(gender==='girl'?0.42:0.48),1.84,0);
-    grp.add(arm);
-    cyl(arm,0.095,0.115,0.58,topM,0,-0.28,0,12);
-    cyl(arm,0.1,0.1,0.05,trimM,0,-0.54,0,12,false);
-    sphere(arm,0.095,skinM,0,-0.64,0);
-    arms.push(arm);
-
-    const leg=new THREE.Group();
-    leg.position.set(side*0.18,0.96,0);
-    grp.add(leg);
-    cyl(leg,0.125,0.14,0.72,pantsM,0,-0.35,0,12);
-    box(leg,0.22,0.13,0.42,shoeM,0,-0.76,-0.07);
-    box(leg,0.23,0.04,0.43,trimM,0,-0.82,-0.07,false);
-    legs.push(leg);
-  }
-
-  const sh=new THREE.Mesh(
-    new THREE.CircleGeometry(0.55,20),
-    new THREE.MeshBasicMaterial({color:isRemote?0xa855f7:0x0284c7,transparent:true,opacity:0.22,depthWrite:false})
+  const shadow=new THREE.Mesh(
+    new THREE.CircleGeometry(0.58,32),
+    new THREE.MeshBasicMaterial({color:isRemote?0xa855f7:0x0284c7,transparent:true,opacity:0.2,depthWrite:false})
   );
-  sh.rotation.x=-Math.PI/2;sh.position.y=0.02;grp.add(sh);
+  shadow.rotation.x=-Math.PI/2;shadow.position.y=0.018;grp.add(shadow);
 
   if(labelText){
     const tag=textSprite(labelText,{w:2.4,h:0.62,bg:'rgba(8,24,48,.88)',stroke:'#f472b6',color:'#f0f9ff'});
-    tag.position.set(0,3.1,0);
+    tag.position.set(0,3.15,0);
     grp.add(tag);
   }
-
-  return {group:grp,armPivots:arms,legPivots:legs};
+  return {group:grp,armPivots:[new THREE.Group(),new THREE.Group()],legPivots:[new THREE.Group(),new THREE.Group()],mixer,actions,activeAction,gender};
 }
 
-let player=null, armPivots=[], legPivots=[];
+function setCharacterAnimation(character,animationName,fade=0.18){
+  if(!character?.mixer)return;
+  const wanted=character.actions?.[animationName]||character.actions?.idle||Object.values(character.actions||{})[0];
+  if(!wanted||wanted===character.activeAction)return;
+  wanted.reset();
+  if(animationName==='jump'){
+    wanted.setLoop(THREE.LoopOnce,1);
+    wanted.clampWhenFinished=true;
+  }else{
+    wanted.setLoop(THREE.LoopRepeat,Infinity);
+    wanted.clampWhenFinished=false;
+  }
+  wanted.fadeIn(fade).play();
+  if(character.activeAction)character.activeAction.fadeOut(fade);
+  character.activeAction=wanted;
+}
+
+function loadAvatarModels(){
+  const jobs=Object.entries(avatarModelUrls).map(([gender,url])=>new Promise(resolve=>{
+    avatarLoader.load(url,gltf=>{
+      avatarGltfCache[gender]=gltf;
+      resolve({gender,ok:true});
+    },undefined,error=>{
+      avatarLoadErrors[gender]=error;
+      console.error('Avatar GLB load failed:',gender,error);
+      resolve({gender,ok:false});
+    });
+  }));
+  return Promise.all(jobs).then(results=>{
+    if(player){
+      rebuildLocalCharacter(true);
+      broadcastPlayerState(true);
+    }
+    for(const rp of remotePlayers.values()){
+      const oldPosition=rp.group.position.clone();
+      const oldRotation=rp.group.rotation.y;
+      const built=buildDetailedCharacter({isRemote:true,labelText:rp.username,gender:rp.gender,styleId:rp.styleId});
+      scene.remove(rp.group);
+      Object.assign(rp,built);
+      rp.group.position.copy(oldPosition);
+      rp.group.rotation.y=oldRotation;
+      scene.add(rp.group);
+    }
+    const failed=results.filter(r=>!r.ok);
+    if(failed.length)toast('بارگذاری بعضی مدل‌های کاراکتر انجام نشد؛ فایل‌های GLB را کنار صفحه بازی قرار دهید.');
+  });
+}
+let player=null, armPivots=[], legPivots=[], localCharacter=null;
 
 function rebuildLocalCharacter(keepPos=true){
   const prevPos=keepPos && player ? player.position.clone() : new THREE.Vector3(0,OUTSIDE_GROUND_Y,11.2);
@@ -1705,17 +1892,30 @@ function rebuildLocalCharacter(keepPos=true){
   if(player)scene.remove(player);
   const built=buildDetailedCharacter({
     isRemote:false,
-    gender:currentAvatar.gender,
-    styleId:currentAvatar.styleId
+    gender:currentAvatar.gender
   });
   player=built.group;
   armPivots=built.armPivots;
   legPivots=built.legPivots;
+  localCharacter=built;
   player.position.copy(prevPos);
   player.rotation.y=prevRot;
   scene.add(player);
 }
 rebuildLocalCharacter(false);
+loadAvatarModels();
+
+function chooseAvatarGender(gender){
+  if(gender!=='boy'&&gender!=='girl')return;
+  if(currentAvatar.gender===gender)return;
+  currentAvatar={gender};
+  if(currentUser)localStorage.setItem('cyber_avatar_'+currentUser.id,JSON.stringify(currentAvatar));
+  rebuildLocalCharacter(true);
+  broadcastPlayerState(true);
+  toast(gender==='girl'?'کاراکتر دختر انتخاب شد':'کاراکتر پسر انتخاب شد');
+}
+
+
 
 /* ================= وضعیت نشستن روی صندلی هنگام چت با هوش مصنوعی ================= */
 let isSeatedAtAI=false;
@@ -1767,7 +1967,8 @@ const remotePlayers=new Map();
 function upsertRemotePlayer(uid,state){
   if(!uid || (currentUser && uid===currentUser.id))return;
   const g=state.gender==='girl'?'girl':'boy';
-  const s=Number(state.styleId||1);
+  if(state.vehicleX!==undefined){carState.position.set(state.vehicleX,0,state.vehicleZ??carState.position.z);carState.yaw=state.vehicleYaw??carState.yaw;carState.speed=state.vehicleSpeed??carState.speed;carState.driver=state.vehicleDriver||null;carState.passenger=state.vehiclePassenger||null;if(carState.group){carState.group.position.copy(carState.position);carState.group.rotation.y=carState.yaw;}}
+  const s=1;
   let rp=remotePlayers.get(uid);
 
   if(rp && (rp.gender!==g || rp.styleId!==s)){
@@ -1805,6 +2006,10 @@ function upsertRemotePlayer(uid,state){
     rp.seated=!!state.seated;
     rp.lastSeen=performance.now();
   }
+  if(state.vehicleSeat){
+    if(!rp.vehicleSeat){const seatBounds=new THREE.Box3().setFromObject(rp.group);const h=Math.max(.1,seatBounds.max.y-seatBounds.min.y);rp.group.scale.setScalar(Math.min(.68,.82/h));}
+    rp.vehicleSeat=state.vehicleSeat;
+  }else if(rp.vehicleSeat){rp.group.scale.setScalar(1);rp.vehicleSeat=null;}
 }
 
 function removeRemotePlayer(uid){
@@ -1828,6 +2033,10 @@ function updateRemotePlayers(dt){
     while(diff<-Math.PI)diff+=Math.PI*2;
     rp.group.rotation.y+=diff*Math.min(1,dt*12);
 
+    if(rp.mixer){
+      setCharacterAnimation(rp,rp.seated?'idle':(rp.moving?'walk':'idle'));
+      rp.mixer.update(dt);
+    }
     if(rp.seated){
       rp.legPivots[0].rotation.x=-Math.PI/2.15;
       rp.legPivots[1].rotation.x=-Math.PI/2.15;
@@ -1843,9 +2052,168 @@ function updateRemotePlayers(dt){
   }
 }
 
+/* ================= خودرو، دو صندلی و کنترل رانندگی ================= */
+const carState={group:null,ready:false,position:new THREE.Vector3(7,0,31),yaw:Math.PI,speed:0,gear:1,steer:0,driver:null,passenger:null,localSeat:null,body:null,wheels:[],steeringWheel:null,lastSync:0};
+const driveControls=document.querySelector('#driveControls'),driveHint=document.querySelector('#driveHint');
+const vehicleToggle=document.querySelector('#vehicleToggle');
+const avatarStation={position:new THREE.Vector3(14.2,0,31.2),group:null};
+let gasHeld=false,brakeHeld=false,steerLeftHeld=false,steerRightHeld=false;
+function buildFallbackCar(){
+ carState.wheels=[];const g=new THREE.Group(),P=Math.PI,M=(color,metalness=.2,roughness=.4,emissive=0)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive}),paint=new THREE.MeshPhysicalMaterial({color:0x1059ad,metalness:.48,roughness:.24,clearcoat:1,clearcoatRoughness:.1}),glass=new THREE.MeshPhysicalMaterial({color:0x24465e,metalness:.32,roughness:.09,clearcoat:1,transparent:true,opacity:.88}),chrome=M(0xdce5ed,.78,.18),black=M(0x10151c,.08,.86),lamp=M(0xfff3d1,.15,.18,0xffce87),red=M(0xe21a18,.2,.23,0xa00803),amber=M(0xff9325,.2,.25,0x993600);
+ const mesh=(geo,m,x,y,z,p=g)=>{const a=new THREE.Mesh(geo,m);a.position.set(x,y,z);a.castShadow=true;p.add(a);return a},B=(x,y,z,w,h,d,m,r=.025)=>mesh(new RoundedBoxGeometry(w,h,d,2,r),m,x,y,z),C=(x,y,z,r,d,m,p=g)=>mesh(new THREE.CylinderGeometry(r,r,d,24),m,x,y,z,p);
+ const body=B(0,.91,0,2.12,.76,4.18,paint,.14);B(0,.6,0,2,.26,3.94,paint,.07);B(0,1.26,1.45,1.93,.12,1.18,paint,.05);B(0,1.25,-1.63,1.96,.12,.8,paint,.05);B(0,1.62,-.17,1.78,.8,2.16,paint,.15);B(0,2.01,-.17,1.8,.13,2.12,paint,.065);
+ for(const s of [-1,1]){B(0,1.64,-.17+s*1.075,1.58,.61,.045,glass,.02);B(0,.65,s*2.1,2.19,.16,.16,chrome,.055);B(0,.65,s*2.188,1.96,.045,.014,black,.005);B(s*1.067,1.04,0,.025,.038,3.91,chrome,.01);B(s*.899,1.63,-.17,.035,.63,1.97,glass,.015);B(s*.925,1.63,-.18,.04,.68,.085,paint);B(s*.925,1.3,-.17,.04,.035,2.05,chrome,.01);B(s*1.063,.91,-.18,.012,.62,.018,black,.005);for(const z of [-.95,.02])B(s*1.09,1.16,z,.045,.045,.2,chrome,.015);B(s*1.01,1.41,.69,.25,.04,.045,chrome);B(s*1.15,1.49,.69,.22,.15,.1,chrome,.04);B(s*1.15,1.49,.633,.18,.11,.015,glass,.006);
+ for(const [r,z,m] of [[.193,2.09,chrome],[.155,2.126,lamp]])C(s*.79,1.01,z,r,.06,m).rotation.x=P/2;sunsetGlow(g,s*.79,1.01,2.17,.62,.62,0xffdb91,.25,0);B(s*.79,.796,2.104,.26,.07,.04,amber);B(s*.81,.99,-2.093,.36,.31,.06,chrome);B(s*.81,1.03,-2.132,.31,.17,.04,red);B(s*.81,.897,-2.132,.31,.07,.04,amber);
+ for(const z of [-1.36,1.36]){const w=C(s*1.035,.435,z,.435,.29,black);w.rotation.z=P/2;carState.wheels.push(w);C(0,-s*.15,0,.294,.025,chrome,w);C(0,-s*.17,0,.233,.024,black,w);C(0,-s*.19,0,.19,.046,chrome,w);C(0,-s*.22,0,.073,.018,paint,w)}}
+ B(0,1,2.097,1.14,.39,.055,chrome);B(0,1,2.13,1.08,.33,.03,black);for(let i=-3;i<=3;i++)B(0,1+i*.044,2.151,1.05,.015,.018,chrome,.005);B(0,1,2.17,.11,.14,.035,paint);B(0,.95,-2.105,.58,.18,.03,chrome);B(0,.95,-2.127,.52,.14,.02,black);carState.body=body;return g;
+}
+function fitCarModel(root){
+  prepareEnvironmentModel(root);const b=new THREE.Box3().setFromObject(root),size=b.getSize(new THREE.Vector3());
+  const targetLength=4.9,scale=targetLength/(Math.max(size.x,size.z)||1);root.scale.setScalar(scale);
+  const fitted=new THREE.Box3().setFromObject(root),center=fitted.getCenter(new THREE.Vector3());root.position.set(-center.x,-fitted.min.y,-center.z);
+}
+function buildAvatarChangeStation(){
+  const g=new THREE.Group();g.position.copy(avatarStation.position);scene.add(g);avatarStation.group=g;
+  const baseMat=new THREE.MeshStandardMaterial({color:0x1e293b,metalness:.65,roughness:.28});
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.22,.24,32),baseMat);base.position.y=.12;base.castShadow=true;g.add(base);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.9,.075,12,48),new THREE.MeshStandardMaterial({color:0xf0abfc,emissive:0xc026d3,emissiveIntensity:1.4,metalness:.35,roughness:.22}));ring.rotation.x=Math.PI/2;ring.position.y=.28;g.add(ring);
+  const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.12,.22,1.35,16),new THREE.MeshStandardMaterial({color:0x64748b,metalness:.72,roughness:.25,emissive:0x6d28d9,emissiveIntensity:.28}));pillar.position.y=.92;g.add(pillar);
+  const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,2),new THREE.MeshPhysicalMaterial({color:0xe879f9,emissive:0xc026d3,emissiveIntensity:1.8,metalness:.25,roughness:.18,transparent:true,opacity:.9}));orb.position.y=1.72;g.add(orb);
+  const halo=new THREE.PointLight(0xd946ef,2.5,9);halo.position.y=1.8;g.add(halo);
+  const label=textSprite('جایگاه تغییر کاراکتر',{w:5.2,h:1.05,bg:'rgba(46,16,72,.94)',stroke:'#f0abfc',color:'#fff'});label.position.set(0,3.35,0);g.add(label);
+  // Soft multicolour smoke plume, a modest particle count for phones.
+  const smokeCount=isTouch?34:58,smokeGeo=new THREE.SphereGeometry(.13,7,6),smokeMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.48,depthWrite:false}),smoke=new THREE.InstancedMesh(smokeGeo,smokeMat,smokeCount),parts=[],d=new THREE.Object3D();
+  const colors=[0xff65d4,0x9b5cff,0x48d8ff,0xffc1f0];
+  for(let i=0;i<smokeCount;i++){const q={phase:Math.random()*Math.PI*2,y:Math.random()*2.4,r:.2+Math.random()*.6,c:colors[i%colors.length]};parts.push(q);d.position.set(Math.cos(q.phase)*q.r,.5+q.y,Math.sin(q.phase)*q.r);d.scale.setScalar(.45+Math.random()*.65);d.updateMatrix();smoke.setMatrixAt(i,d.matrix);smoke.setColorAt(i,new THREE.Color(q.c));}
+  g.add(smoke);avatarStation.smoke={mesh:smoke,parts,dummy:d};
+  addCylCollider(avatarStation.position.x,avatarStation.position.z,1.0);
+}
+buildAvatarChangeStation();
+function updateAvatarStation(dt){const fx=avatarStation.smoke;if(!fx)return;for(let i=0;i<fx.parts.length;i++){const q=fx.parts[i];q.y+=dt*(.28+(i%4)*.045);if(q.y>3.1)q.y=.45;const a=q.phase+gameClock*.42;fx.dummy.position.set(Math.cos(a)*q.r,q.y,Math.sin(a)*q.r);const sc=.42+q.y*.16;fx.dummy.scale.setScalar(sc);fx.dummy.updateMatrix();fx.mesh.setMatrixAt(i,fx.dummy.matrix);}fx.mesh.instanceMatrix.needsUpdate=true;avatarStation.group.children[3].rotation.y+=dt*.45;}
+function useAvatarStation(){if(!currentUser)return;const d=Math.hypot(player.position.x-avatarStation.position.x,player.position.z-avatarStation.position.z);if(d>4.2){toast('برای تغییر کاراکتر به جایگاه نزدیک شوید');return;}chooseAvatarGender(currentAvatar.gender==='boy'?'girl':'boy');}
+
+function setupCar(){
+  if(carState.group)return;
+  carState.wheels=[];const g=environmentModels.car?cloneSkeleton(environmentModels.car.scene):buildFallbackCar();
+  if(environmentModels.car){
+    fitCarModel(g);g.updateMatrixWorld(true);
+    const candidates=[];const carBox=new THREE.Box3().setFromObject(g),carSize=carBox.getSize(new THREE.Vector3()),minWheelY=carBox.min.y+carSize.y*.43;
+    g.traverse(o=>{if(!o.isMesh||/(spare|backup|rear.?door)/i.test(o.name||''))return;const bb=new THREE.Box3().setFromObject(o),c=bb.getCenter(new THREE.Vector3()),d=bb.getSize(new THREE.Vector3());const named=/(wheel|tire|tyre|rim|چرخ|لاستیک)/i.test(o.name||'');const dims=[d.x,d.y,d.z].sort((a,b)=>a-b),wheelShape=dims[0]<.62&&dims[1]>.38&&dims[2]>.38&&dims[2]/Math.max(.001,dims[1])<1.7;const corner=Math.abs(c.x)>carSize.x*.27&&Math.abs(c.z)<carSize.z*.39;if(c.y<=minWheelY&&corner&&(named||wheelShape))candidates.push({mesh:o,c});});
+    // Cluster named wheel pieces by their position: exactly the four low corner assemblies,
+    // never the vertically mounted spare at the rear door.
+    const clusters=[];for(const item of candidates){let cl=clusters.find(q=>Math.hypot(q.x-item.c.x,q.z-item.c.z)<.48);if(!cl){cl={x:item.c.x,y:item.c.y,z:item.c.z,meshes:[]};clusters.push(cl);}cl.meshes.push(item.mesh);}
+    clusters.sort((a,b)=>a.y-b.y);const chosen=clusters.slice(0,4);carState.wheels=chosen.flatMap(q=>q.meshes);
+    // If the asset exposes wheel pivots by name rather than meshes, retain the four lowest pivots.
+    if(carState.wheels.length<4){const low=[];g.traverse(o=>{if(o.isObject3D&&/(wheel|tire|tyre|چرخ)/i.test(o.name||'')){const v=new THREE.Vector3();o.getWorldPosition(v);if(v.y<=minWheelY)low.push({o,y:v.y});}});low.sort((a,b)=>a.y-b.y);for(const q of low.slice(0,4))if(!carState.wheels.includes(q.o))carState.wheels.push(q.o);}
+  }
+  carState.steeringWheel=null;
+  carState.group=new THREE.Group();carState.group.add(g);carState.group.position.copy(carState.position);carState.group.rotation.y=carState.yaw;scene.add(carState.group);carState.ready=true;
+  sunsetAO(carState.group,0,.035,0,3.15,5.65,.7);carState.jets=[];const rear=environmentModels.car?-2.46:-2.19;
+  for(const x of [-.7,.7]){const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.3,16),new THREE.MeshStandardMaterial({color:0x657180,metalness:.8,roughness:.25}));pipe.rotation.x=Math.PI/2;pipe.position.set(x,.43,rear+.13);carState.group.add(pipe);const jet=new THREE.Group();jet.position.set(x,.43,rear-.025);carState.group.add(jet);jet.visible=false;carState.jets.push(jet);for(const [r,h,c] of [[.095,.87,0x168aff],[.062,.56,0x9cffff]]){const f=new THREE.Mesh(new THREE.ConeGeometry(r,h,12),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:2,transparent:true,opacity:.78,depthWrite:false,blending:THREE.AdditiveBlending}));f.rotation.x=-Math.PI/2;f.position.z=-h/2;jet.add(f)}sunsetGlow(jet,0,0,-.27,.66,.66,0x36baff,.65,0)}
+  if(!carState.wet){carState.wet=true;const wet=new THREE.MeshPhysicalMaterial({color:0x7893ae,transparent:true,opacity:.17,roughness:.12,metalness:.28,clearcoat:1,clearcoatRoughness:.08,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});for(const [x,z,w,d] of [[6.2,28,1.2,3.6],[8.4,34,.8,2.7],[7.6,23,.55,1.9],[5.8,37,.9,2.4]]){const p=new THREE.Mesh(new THREE.CircleGeometry(1,28),wet);p.rotation.x=-Math.PI/2;p.scale.set(w,d,1);p.position.set(x,.018,z);scene.add(p)}}
+}
+environmentLoader.load(environmentUrls.car,gltf=>{environmentModels.car=gltf;if(!carState.group)setupCar();else{scene.remove(carState.group);carState.group=null;setupCar();}},undefined,e=>{console.warn('Car GLB load failed',e);if(!carState.group)setupCar();});
+
+/* ================= کنترل خودرو ================= */
+function updateDriveUI(){
+  const driving=!!carState.localSeat;
+  driveControls.classList.toggle('show',carState.localSeat==='driver');
+  gearButton.textContent=carState.gear===1?'دنده: جلو':'دنده: عقب';
+  document.querySelector('#joystickZone').style.display=driving?'none':'';
+  document.querySelector('#jumpButton').style.display=driving?'none':'';
+  document.querySelector('#useButton').style.display=driving?'none':'';
+  const nearCar=!!currentUser&&Math.hypot(player.position.x-carState.position.x,player.position.z-carState.position.z)<5.2;
+  driveHint.textContent='';driveHint.classList.toggle('show',false);
+  vehicleToggle.classList.toggle('show',nearCar||driving);
+  vehicleToggle.textContent=driving?'پیاده شدن از ماشین':'سوار ماشین شو';
+  vehicleToggle.disabled=!driving&&!nearCar;
+  const speedometer=document.querySelector('#speedometer');
+  if(speedometer)speedometer.classList.toggle('show',driving);
+}
+vehicleToggle.addEventListener('click',()=>{if(carState.localSeat)leaveCar();else boardCar();});
+function boardCar(){
+  if(!currentUser||!carState.ready)return;
+  if(carState.localSeat){leaveCar();return;}
+  const dist=Math.hypot(player.position.x-carState.position.x,player.position.z-carState.position.z);if(dist>5.2){toast('برای سوار شدن به خودرو نزدیک شوید');return;}
+  if(!carState.driver){carState.driver=currentUser.id;carState.localSeat='driver';toast('شما راننده شدید؛ نفر اول پشت فرمان نشست');}
+  else if(!carState.passenger&&carState.driver!==currentUser.id){carState.passenger=currentUser.id;carState.localSeat='passenger';toast('روی صندلی سرنشین نشستید');}
+  else{toast('هر دو صندلی خودرو پر هستند');return;}
+  isSeatedAtAI=false;activeSeatSpot=null;playerVy=0;isGrounded=true;player.scale.setScalar(1);setCarSeatPose();broadcastPlayerState(true);updateDriveUI();
+}
+function setCarSeatPose(){if(!carState.localSeat||!carState.group)return;player.scale.setScalar(.76);const seat=carState.localSeat==='driver'?[.43,.86,.12]:[-.43,.86,.12];const v=new THREE.Vector3(seat[0],0,seat[2]).applyAxisAngle(new THREE.Vector3(0,1,0),carState.yaw).add(carState.position);player.position.set(v.x,seat[1],v.z);player.rotation.y=carState.yaw+Math.PI;}
+function leaveCar(){if(!carState.localSeat)return;const side=carState.localSeat==='driver'?-1:1;const exit=new THREE.Vector3(side*1.9,0,0).applyAxisAngle(new THREE.Vector3(0,1,0),carState.yaw).add(carState.position);player.scale.setScalar(1);player.position.set(exit.x,0,exit.z);resolveCollisions(player.position);player.rotation.y=carState.yaw; if(carState.localSeat==='driver')carState.driver=null;else carState.passenger=null;carState.localSeat=null;carState.speed=0;carState.gear=1;gearButton.textContent='دنده: جلو';carState.steer=0;carCameraOffset=0;steerLeftHeld=steerRightHeld=false;steeringWheelAngle=0;steeringRing.style.transform='rotate(0deg)';broadcastPlayerState(true);updateDriveUI();}
+function updateCar(dt){
+  if(!carState.ready)return;
+  if(carState.localSeat==='driver'){
+    const steerInput=Math.abs(carState.steer)>.035?carState.steer:((steerRightHeld?1:0)-(steerLeftHeld?1:0));
+    const direction=carState.gear===1?1:-1;
+    const forwardLimit=30.5,reverseLimit=8.5;
+    if(brakeHeld){
+      const brakeDecel=20.0*dt;
+      if(carState.speed>0)carState.speed=Math.max(0,carState.speed-brakeDecel);
+      else if(carState.speed<0)carState.speed=Math.min(0,carState.speed+brakeDecel);
+    }else if(gasHeld){
+      const target=direction*(direction>0?forwardLimit:reverseLimit);
+      const accel=direction===1?3.0:2.4; // gradual acceleration, reaches 110 km/h over time
+      // Gear changes pass through zero; acceleration remains progressive.
+      if(Math.sign(carState.speed)!==0 && Math.sign(carState.speed)!==direction){
+        const step=7.0*dt;
+        carState.speed=Math.abs(carState.speed)<=step?0:carState.speed-Math.sign(carState.speed)*step;
+      }else{
+        carState.speed+=Math.sign(target-carState.speed)*Math.min(Math.abs(target-carState.speed),accel*dt);
+      }
+    }else{
+      // Natural rolling resistance: speed fades gradually when the throttle is released.
+      carState.speed=THREE.MathUtils.damp(carState.speed,0,0.72,dt);
+      if(Math.abs(carState.speed)<.012)carState.speed=0;
+    }
+    carState.steer=THREE.MathUtils.damp(carState.steer,steerInput,9.5,dt);
+    const speedRatio=Math.min(Math.abs(carState.speed)/forwardLimit,1);
+    // Positive steering now turns the vehicle to the driver's right; negative to the left.
+    if(Math.abs(carState.speed)>.08){
+      const turnRate=(.32+speedRatio*.82)*carState.steer*Math.sign(carState.speed);
+      carState.yaw+=turnRate*dt;
+    }
+    const dx=Math.sin(carState.yaw)*carState.speed*dt;
+    const dz=Math.cos(carState.yaw)*carState.speed*dt;
+    const candidate=carState.position.clone();candidate.x+=dx;candidate.z+=dz;
+    resolveVehicleCollisions(candidate);
+    const moved=Math.hypot(candidate.x-carState.position.x,candidate.z-carState.position.z);
+    if(moved<Math.max(0.0005,Math.hypot(dx,dz)*0.18))carState.speed*=0.12;
+    else carState.position.copy(candidate);
+    carState.group.position.copy(carState.position);carState.group.rotation.y=carState.yaw;
+    setCarSeatPose();
+    for(const wheel of carState.wheels){
+      if(wheel&&wheel.rotation)wheel.rotation.x-=carState.speed*dt/.43;
+    }
+    const now=performance.now();if(now-carState.lastSync>80){carState.lastSync=now;broadcastPlayerState(false);}
+  }
+  if(carState.group){carState.group.position.lerp(carState.position,1-Math.exp(-dt*14));carState.group.rotation.y=carState.yaw;}
+  if(carState.localSeat==='passenger')setCarSeatPose();
+  const speedometer=document.querySelector('#speedometer');
+  if(speedometer){
+    const kmh=Math.round(Math.abs(carState.speed)*3.6);
+    const value=speedometer.querySelector('[data-speed-value]');
+    if(value)value.textContent=String(kmh).padStart(2,'0');
+    speedometer.style.setProperty('--speed-angle',`${Math.min(kmh,180)/180*270}deg`);
+    const gear=speedometer.querySelector('[data-speed-gear]');if(gear)gear.textContent=carState.gear===1?'D':'R';
+  }
+  updateDriveUI();
+}
+
+function bindHold(id,fn){const el=document.getElementById(id);if(!el)return;el.addEventListener('pointerdown',e=>{e.preventDefault();fn(true);el.setPointerCapture(e.pointerId);});['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>fn(false)));}
+bindHold('gasButton',v=>gasHeld=v);bindHold('brakeButton',v=>brakeHeld=v);
+const gearButton=document.querySelector('#gearButton');
+gearButton.addEventListener('click',()=>{if(carState.localSeat!=='driver')return;if(Math.abs(carState.speed)>.25){toast('برای تعویض دنده ابتدا خودرو را متوقف کنید');return;}carState.gear=carState.gear===1?-1:1;gearButton.textContent=carState.gear===1?'دنده: جلو':'دنده: عقب';toast(carState.gear===1?'دنده جلو فعال شد':'دنده عقب فعال شد');});
+
+const steeringPad=document.querySelector('#steeringPad'),steeringRing=document.querySelector('.steering-pad-ring');let steeringPointer=null,steeringLastAngle=0,steeringWheelAngle=0;
+function pointerWheelAngle(e){const r=steeringPad.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2));}
+function moveSteering(e){const a=pointerWheelAngle(e);let delta=a-steeringLastAngle;while(delta>Math.PI)delta-=Math.PI*2;while(delta< -Math.PI)delta+=Math.PI*2;steeringLastAngle=a;steeringWheelAngle=THREE.MathUtils.clamp(steeringWheelAngle+delta,-Math.PI*1.35,Math.PI*1.35);carState.steer=THREE.MathUtils.clamp(steeringWheelAngle/(Math.PI*1.35),-1,1);steeringRing.style.transform=`rotate(${steeringWheelAngle*180/Math.PI}deg)`;steerLeftHeld=carState.steer<-.08;steerRightHeld=carState.steer>.08;}
+steeringPad.addEventListener('pointerdown',e=>{e.preventDefault();steeringPointer=e.pointerId;steeringLastAngle=pointerWheelAngle(e);steeringPad.setPointerCapture(e.pointerId);});steeringPad.addEventListener('pointermove',e=>{if(e.pointerId===steeringPointer)moveSteering(e)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>steeringPad.addEventListener(t,e=>{if(e.pointerId===steeringPointer){steeringPointer=null;steerLeftHeld=steerRightHeld=false;carState.steer=0;steeringWheelAngle=0;steeringRing.style.transform='rotate(0deg)';}}));
+
 /* ================= کنترل حرکت و جوی‌استیک ================= */
 const keys={};
-let moving=false,nearestStation=0,nearTV=false,nearBoard=false,nearBoutique=false,gameClock=0,lastFrame=0;
+let moving=false,nearestStation=0,nearTV=false,nearBoard=false,gameClock=0,lastFrame=0;
 const keyMap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
 
 let playerVy=0,isGrounded=true;
@@ -1853,8 +2221,8 @@ let playerVy=0,isGrounded=true;
 function getCurrentGroundY(x,z){
   const insideAICenter=Math.abs(x)<7.15 && Math.abs(z)<5.05;
   if(insideAICenter)return INSIDE_FLOOR_TOP_Y;
-  const insideBoutique=Math.abs(x-7.6)<3.9 && Math.abs(z-29.0)<3.0;
-  if(insideBoutique)return 0.34;
+  const casinoLocalX=x-casinoState.center.x,casinoLocalZ=z-casinoState.center.z;
+  if(Math.abs(casinoLocalX)<6.95 && Math.abs(casinoLocalZ)<5.15)return 0.43;
   return OUTSIDE_GROUND_Y;
 }
 
@@ -1863,6 +2231,9 @@ function triggerJump(){
   if(isGrounded){
     playerVy=5.4;
     isGrounded=false;
+    if(localCharacter?.actions?.jump){
+      setCharacterAnimation(localCharacter,'jump',0.08);
+    }
     broadcastPlayerState(true);
   }
 }
@@ -1870,15 +2241,17 @@ function triggerJump(){
 addEventListener('keydown',e=>{
   if(!currentUser)return;
   if(document.activeElement?.tagName==='INPUT'||document.activeElement?.tagName==='TEXTAREA')return;
-  if(keyMap[e.code]){keys[keyMap[e.code]]=true;e.preventDefault()}
-  if(e.code==='Space'){e.preventDefault();triggerJump()}
+  if(carState.localSeat==='driver'){if(e.code==='KeyW'||e.code==='ArrowUp')gasHeld=true;if(e.code==='KeyS'||e.code==='ArrowDown')brakeHeld=true;if(e.code==='KeyA'||e.code==='ArrowLeft')steerLeftHeld=true;if(e.code==='KeyD'||e.code==='ArrowRight')steerRightHeld=true;}
+  if(keyMap[e.code]&&!carState.localSeat){keys[keyMap[e.code]]=true;e.preventDefault()}
+  if(e.code==='Space'&&!carState.localSeat){e.preventDefault();triggerJump()}
   if(e.code==='KeyE')triggerContextualAction();
 });
 addEventListener('keyup',e=>{
   if(keyMap[e.code])keys[keyMap[e.code]]=false;
+  if(e.code==='KeyW'||e.code==='ArrowUp')gasHeld=false;if(e.code==='KeyS'||e.code==='ArrowDown')brakeHeld=false;if(e.code==='KeyA'||e.code==='ArrowLeft')steerLeftHeld=false;if(e.code==='KeyD'||e.code==='ArrowRight')steerRightHeld=false;
 });
 
-let cameraYaw=0,cameraPitch=0.16,cameraDistance=9.6;
+let cameraYaw=0,cameraPitch=0.16,cameraDistance=9.6,carCameraOffset=0,wasIndoorCamera=false;
 const joystickZone=document.querySelector('#joystickZone');
 const joystickKnob=document.querySelector('#joystickKnob');
 const cameraZone=document.querySelector('#cameraZone');
@@ -1924,7 +2297,7 @@ cameraZone.addEventListener('pointermove',e=>{
   e.preventDefault();
   const dx=e.clientX-cameraLastX,dy=e.clientY-cameraLastY;
   cameraLastX=e.clientX;cameraLastY=e.clientY;
-  cameraYaw-=dx*0.0085;
+  if(carState.localSeat==='driver')carCameraOffset-=dx*0.0085;else cameraYaw-=dx*0.0085;
   cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*0.0055,-0.22,0.62);
 });
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>{
@@ -1946,11 +2319,14 @@ const interactPrompt=document.querySelector('#interactPrompt');
 
 function triggerContextualAction(){
   if(!currentUser){modal('authModal');return;}
+  if(carState.localSeat){leaveCar();return;}
+  if(Math.min(Math.hypot(player.position.x-casinoState.entrance.x,player.position.z-casinoState.entrance.z),Math.hypot(player.position.x-casinoState.center.x,player.position.z-casinoState.center.z))<7.2){openCasino();return;}
+  if(Math.hypot(player.position.x-avatarStation.position.x,player.position.z-avatarStation.position.z)<4.2){useAvatarStation();return;}
+  if(carState.ready && Math.hypot(player.position.x-carState.position.x,player.position.z-carState.position.z)<5.6){boardCar();return;}
   if(nearestStation)openChat(nearestStation);
-  else if(nearBoutique)openBoutique();
   else if(nearTV)toggleTvSoundOrPlay();
   else if(nearBoard)modal('newsModal');
-  else toast('به میزهای هوش مصنوعی، لباس فروشی، بیلبورد یا تلویزیون نزدیک شوید');
+  else toast('به ورودی کازینو یا یکی از ایستگاه‌ها نزدیک شوید');
 }
 useButton.addEventListener('pointerdown',e=>{e.preventDefault();triggerContextualAction()});
 interactPrompt.addEventListener('click',triggerContextualAction);
@@ -1964,11 +2340,10 @@ renderer.domElement.addEventListener('pointerup',e=>{
   pointer.x=e.clientX/innerWidth*2-1;
   pointer.y=-(e.clientY/innerHeight)*2+1;
   raycaster.setFromCamera(pointer,camera);
-  const hits=raycaster.intersectObjects([...monitorTargets,boardScreenMesh,tvScreenMesh,...boutiqueTargets],false);
+  const hits=raycaster.intersectObjects([...monitorTargets,boardScreenMesh,tvScreenMesh],false);
   if(hits.length){
     const obj=hits[0].object;
     if(obj.userData.station)openChat(obj.userData.station);
-    else if(obj.userData.isBoutique)openBoutique();
     else if(obj.userData.isTV)toggleTvSoundOrPlay();
     else if(obj.userData.isBillboard)modal('newsModal');
   }
@@ -1978,6 +2353,8 @@ const fwdVec=new THREE.Vector3(),rightVec=new THREE.Vector3(),moveVec=new THREE.
 
 function updateWorld(dt){
   gameClock+=dt;
+  updatePetals(dt);
+  updateAvatarStation(dt);
 
   for(const c of clouds){
     c.group.position.x+=c.speed*dt;
@@ -2008,6 +2385,16 @@ function updateWorld(dt){
   leftDoorGroup.rotation.y=-doorOpenProgress*(Math.PI*0.48);
   rightDoorGroup.rotation.y=doorOpenProgress*(Math.PI*0.48);
   doorCollider.hw=doorOpenProgress>0.65?0.12:2.0;
+  const casinoDoorDist=Math.hypot(player.position.x-casinoState.entrance.x,player.position.z-casinoState.entrance.z);
+  const casinoDoorTarget=casinoDoorDist<4.1?1:0;
+  const casinoDoors=casinoBuildingGroup?.userData?.automaticDoors;
+  if(casinoDoors){
+    casinoDoors.progress+=(casinoDoorTarget-casinoDoors.progress)*Math.min(1,dt*7);
+    const slide=casinoDoors.progress*1.75;
+    casinoDoors.left.position.x=-1.9-slide;
+    casinoDoors.right.position.x=1.9+slide;
+  }
+
 
   robotHead.rotation.y=Math.sin(gameClock*1.1)*0.32;
   robotHead.rotation.x=Math.sin(gameClock*1.8)*0.05;
@@ -2019,11 +2406,45 @@ function updateWorld(dt){
 
   renderTvFrame(gameClock);
   updateRemotePlayers(dt);
+  updateCar(dt);
 
   if(!currentUser){
     moving=false;
     interactPrompt.style.display='none';
     return;
+  }
+
+  const inAIBuilding=Math.abs(player.position.x)<7.0 && Math.abs(player.position.z)<5.0;
+  const casinoLX=player.position.x-casinoState.center.x,casinoLZ=player.position.z-casinoState.center.z;
+  const inCasino=Math.abs(casinoLX)<6.85 && Math.abs(casinoLZ)<5.0;
+  const indoor=inAIBuilding||inCasino;
+  aiRoofMain.visible=!inAIBuilding;aiRoofCyan.visible=!inAIBuilding;aiRoofPurple.visible=!inAIBuilding;
+  if(casinoBuildingGroup?.userData?.roofMeshes)casinoBuildingGroup.userData.roofMeshes.forEach(m=>m.visible=!inCasino);
+  if(indoor){
+    cameraDistance=THREE.MathUtils.damp(cameraDistance,7.4,5,dt);
+    cameraPitch=THREE.MathUtils.clamp(cameraPitch,-0.10,0.28);
+    if(!wasIndoorCamera&&!isTouch){
+      const indoorTarget=new THREE.Vector3(player.position.x,player.position.y+1.55,player.position.z);
+      const indoorOffset=new THREE.Vector3(0,4.0,7.0);
+      camera.position.copy(indoorTarget).add(indoorOffset);
+      controls.target.copy(indoorTarget);
+      controls.minDistance=4.0;controls.maxDistance=14;controls.maxPolarAngle=Math.PI*.48;
+      controls.update();
+    }
+  }else{
+    cameraDistance=THREE.MathUtils.damp(cameraDistance,9.6,3,dt);
+    if(wasIndoorCamera&&!isTouch){
+      controls.minDistance=5.0;controls.maxDistance=36;controls.maxPolarAngle=Math.PI*.47;
+    }
+  }
+  wasIndoorCamera=indoor;
+
+  if(carState.localSeat){
+    moving=false;setCarSeatPose();
+    const desiredYaw=carState.yaw+Math.PI+carCameraOffset;
+    if(isTouch){cameraYaw=desiredYaw;camTarget.set(carState.position.x,carState.position.y+1.65,carState.position.z);const cp=Math.cos(cameraPitch),sp=Math.sin(cameraPitch);camDesired.set(camTarget.x+Math.sin(cameraYaw)*cp*cameraDistance,camTarget.y+sp*cameraDistance+1.0,camTarget.z+Math.cos(cameraYaw)*cp*cameraDistance);camera.position.lerp(camDesired,1-Math.exp(-dt*7));camera.lookAt(camTarget);}
+    else{const target=new THREE.Vector3(carState.position.x,carState.position.y+1.55,carState.position.z);controls.target.lerp(target,1-Math.exp(-dt*8));}
+    interactPrompt.style.display='none';return;
   }
 
   if(isSeatedAtAI && activeSeatSpot){
@@ -2071,8 +2492,8 @@ function updateWorld(dt){
     moveVec.multiplyScalar(speed*dt);
 
     const prevX=player.position.x,prevZ=player.position.z;
-    player.position.x=THREE.MathUtils.clamp(player.position.x+moveVec.x,-24,24);
-    player.position.z=THREE.MathUtils.clamp(player.position.z+moveVec.z,-11.0,36.5);
+    player.position.x+=moveVec.x;
+    player.position.z+=moveVec.z;
     resolveCollisions(player.position);
 
     const actualDx=player.position.x-prevX;
@@ -2114,23 +2535,26 @@ function updateWorld(dt){
     broadcastPlayerState(false);
   }
 
-  let best=999;nearestStation=0;nearTV=false;nearBoard=false;nearBoutique=false;
+  let best=999;nearestStation=0;nearTV=false;nearBoard=false;
+  const distCar=Math.hypot(player.position.x-carState.position.x,player.position.z-carState.position.z);
+  const distCasino=Math.min(Math.hypot(player.position.x-casinoState.entrance.x,player.position.z-casinoState.entrance.z),Math.hypot(player.position.x-casinoState.center.x,player.position.z-casinoState.center.z));
+  const distAvatarStation=Math.hypot(player.position.x-avatarStation.position.x,player.position.z-avatarStation.position.z);
   for(let i=0;i<3;i++){
     const sx=(i-1)*4.4;
     const dist=Math.hypot(player.position.x-sx,player.position.z-(CHAIR_Z+0.55));
     if(dist<best){best=dist;nearestStation=i+1}
   }
-  const distBoutique=Math.hypot(player.position.x-7.6,player.position.z-28.5);
   const distTV=Math.hypot(player.position.x-(-5.8),player.position.z-28.8);
   const distBoard=Math.hypot(player.position.x-(-9.5),player.position.z-10.0);
 
-  if(best<3.4){
+  if(distCasino<7.2){interactPrompt.style.display='block';interactPrompt.textContent='ورود به کازینو و بازی پاسور';}
+  else if(distAvatarStation<4.2){
+    interactPrompt.style.display='block';interactPrompt.textContent='تغییر کاراکتر (پسر ↔ دختر)';
+  }else if(distCar<5.2){
+    interactPrompt.style.display='block';interactPrompt.textContent='سوار ماشین شو';
+  }else if(best<3.4){
     interactPrompt.style.display='block';
     interactPrompt.textContent=`نشستن و گفت‌وگو با هوش مصنوعی (ایستگاه ${nearestStation})`;
-  }else if(distBoutique<4.4){
-    nearestStation=0;nearBoutique=true;
-    interactPrompt.style.display='block';
-    interactPrompt.textContent='ورود به لباس فروشی · تغییر جنسیت و استایل';
   }else if(distTV<4.6){
     nearestStation=0;nearTV=true;
     interactPrompt.style.display='block';
@@ -2144,6 +2568,12 @@ function updateWorld(dt){
     nearestStation=0;
   }
 
+  if(localCharacter?.mixer){
+    const vehicleSit=carState.localSeat?(Object.keys(localCharacter.actions||{}).find(k=>k.includes('sit'))||'idle'):null;
+    setCharacterAnimation(localCharacter,carState.localSeat?vehicleSit:(isSeatedAtAI?'idle':(!isGrounded?'jump':(moving?'walk':'idle'))));
+    localCharacter.mixer.update(dt);
+  }
+
   const freq=9.5;
   const amp=0.52;
   const swing=moving?Math.sin(gameClock*freq)*amp:0;
@@ -2155,11 +2585,11 @@ function updateWorld(dt){
   }
 
   if(isTouch){
-    camTarget.set(player.position.x,groundY+1.55,player.position.z);
+    camTarget.set(player.position.x,groundY+(indoor?1.75:1.55),player.position.z);
     const cp=Math.cos(cameraPitch),sp=Math.sin(cameraPitch);
     camDesired.set(
       camTarget.x+Math.sin(cameraYaw)*cp*cameraDistance,
-      camTarget.y+2.1+sp*cameraDistance,
+      camTarget.y+(indoor?0.65:2.1)+sp*cameraDistance,
       camTarget.z+Math.cos(cameraYaw)*cp*cameraDistance
     );
     camera.position.lerp(camDesired,1-Math.exp(-dt*12));
@@ -2170,9 +2600,18 @@ function updateWorld(dt){
 addEventListener('resize',()=>{
   camera.aspect=innerWidth/innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio,isTouch?2.0:2.25));
+  renderer.setPixelRatio(sunsetDPR());
   renderer.setSize(innerWidth,innerHeight);
 });
+
+// Auth state must exist before the first synchronous animate() call.
+let currentUser=null,profile=null,isAdmin=false,sharedApiKey='',activeStation=1,authMode='login';
+let activeConversationId=null;
+let userConversations=[];
+let currentChatMessages=[];
+let realtimeChannel=null;
+let lastBroadcastTime=0;
+let lastSeenTimer=null;
 
 let renderErrShown=false;
 function animate(now=0){
@@ -2182,6 +2621,9 @@ function animate(now=0){
     lastFrame=now;
     updateWorld(dt);
     if(!isTouch)controls.update();
+    const v=Math.abs(carState.speed),boost=Math.min(1,Math.max(0,(v-9)/17));
+    for(const j of carState.jets||[]){j.visible=boost>.025;if(j.visible)j.scale.setScalar(Math.sqrt(boost)*(.94+.06*Math.sin(now*.045)))}
+    if(camera.isPerspectiveCamera){if(carState.baseFov==null)carState.baseFov=camera.fov;const target=carState.baseFov+(carState.localSeat?Math.min(5,v*.19):0);if(Math.abs(target-camera.fov)>.001){camera.fov+=(target-camera.fov)*(1-Math.exp(-6*Math.max(0,dt)));camera.updateProjectionMatrix()}}
     renderer.render(scene,camera);
   }catch(err){
     if(!renderErrShown){
@@ -2197,7 +2639,7 @@ function animate(now=0){
 }
 animate();
 
-/* ================= Supabase, Auth Gate, Boutique, Realtime & Admin ================= */
+/* ================= Supabase, Auth Gate, Realtime & Admin ================= */
 const SUPABASE_URL='https://avmjagvshhoxldosscnm.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_aZ5re_rjAfeY0Dk0qZtTag_K1Ny8L_h';
 const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
@@ -2236,14 +2678,6 @@ document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{
   }
 }));
 
-let currentUser=null,profile=null,isAdmin=false,sharedApiKey='',activeStation=1,authMode='login';
-let activeConversationId=null;
-let userConversations=[];
-let currentChatMessages=[];
-let realtimeChannel=null;
-let lastBroadcastTime=0;
-let lastSeenTimer=null;
-
 function applyAuthLockState(){
   if(currentUser){
     document.body.classList.remove('locked-guest');
@@ -2267,7 +2701,9 @@ function buildPlayerPayload(){
     moving:!!moving,
     seated:!!isSeatedAtAI,
     gender:currentAvatar.gender,
-    styleId:currentAvatar.styleId
+    vehicleSeat:carState.localSeat||null,
+    vehicleX:+carState.position.x.toFixed(3),vehicleZ:+carState.position.z.toFixed(3),vehicleYaw:+carState.yaw.toFixed(3),
+    vehicleSpeed:+carState.speed.toFixed(3),vehicleDriver:carState.driver||null,vehiclePassenger:carState.passenger||null
   };
 }
 
@@ -2340,50 +2776,48 @@ async function setupRealtimeRoom(){
     });
 }
 
-/* ================= بوتیک لباس فروشی (۴ استایل پسر + ۴ استایل دختر) ================= */
-let boutiqueSelectedGender='boy';
-
-function renderBoutiqueUI(){
-  const g=boutiqueSelectedGender==='girl'?'girl':'boy';
-  $('#genderBoyBtn').classList.toggle('active',g==='boy');
-  $('#genderGirlBtn').classList.toggle('active',g==='girl');
-
-  const grid=$('#stylesGrid');
-  grid.innerHTML='';
-  const list=OUTFIT_CONFIG[g];
-  for(const st of list){
-    const active=(currentAvatar.gender===g && Number(currentAvatar.styleId)===st.id);
-    const card=document.createElement('div');
-    card.className='style-card'+(active?' active':'');
-    card.innerHTML=`
-      <div class="style-swatch-row">
-        ${st.swatches.map(col=>`<span class="swatch" style="background:${col}"></span>`).join('')}
-      </div>
-      <div class="style-title">${escapeHTML(st.name)}</div>
-      <div class="style-desc">${escapeHTML(st.desc)}</div>
-    `;
-    card.onclick=async()=>{
-      currentAvatar={gender:g,styleId:st.id};
-      localStorage.setItem('cyber_avatar_'+currentUser.id,JSON.stringify(currentAvatar));
-      rebuildLocalCharacter(true);
-      renderBoutiqueUI();
-      broadcastPlayerState(true);
-      toast(`استایل «${st.name}» روی کاراکتر اعمال شد`);
-    };
-    grid.appendChild(card);
-  }
+/* ================= بازی کارتی ۱۱ تایی آنلاین (بدون شرط‌بندی) ================= */
+let casinoSelectedTable=null,casinoSelectedMode=2,casinoRoomChannel=null,casinoSelectedHandIndex=null,casinoSelectedTableCards=new Set();
+function cardValue(rank){if(rank==='A')return 1;if(['J','Q','K'].includes(rank))return 10;return Number(rank);}
+function makeDeck(){const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],deck=[];for(const suit of suits)for(const rank of ranks)deck.push({id:`${suit}-${rank}`,suit,rank,value:cardValue(rank)});for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}return deck;}
+function openCasino(){if(!currentUser){modal('authModal');return;}$('#casinoModal').classList.add('show');$('#casinoLobby').style.display='none';}
+function casinoPresencePlayers(){if(!casinoRoomChannel)return[];const state=casinoRoomChannel.presenceState();const out=[];for(const [uid,entries] of Object.entries(state)){const item=entries?.[entries.length-1];if(item)out.push({id:uid,username:item.username||'بازیکن'});}return out.slice(0,casinoState.maxPlayers);}
+function renderCasinoLobby(){casinoState.players=casinoPresencePlayers();$('#casinoPlayerCount').textContent=`${casinoState.players.length} از ${casinoState.maxPlayers} نفر`;$('#casinoPlayersList').innerHTML=casinoState.players.map(p=>`<span class="casino-player-pill">${escapeHtml(p.username)}${p.id===casinoState.hostId?' · میزبان':''}</span>`).join('')||'<span class="casino-player-pill">هنوز بازیکنی وارد نشده</span>';$('#casinoStartBtn').style.display=casinoState.isHost&&casinoState.players.length>=casinoState.maxPlayers?'inline-flex':'none';$('#casinoJoinBtn').style.display=casinoState.players.some(p=>p.id===currentUser?.id)?'none':'inline-flex';$('#casinoLeaveBtn').style.display=casinoState.players.some(p=>p.id===currentUser?.id)?'inline-flex':'none';}
+async function joinCasinoTable(tableId){
+  if(!currentUser)return;casinoSelectedTable=tableId;casinoState.tableId=tableId;casinoState.maxPlayers=casinoSelectedMode;casinoState.game=null;casinoState.hostId=null;casinoState.isHost=false;
+  if(casinoRoomChannel){await db.removeChannel(casinoRoomChannel);casinoRoomChannel=null;}
+  $('#casinoLobby').style.display='block';$('#casinoLobbyTitle').textContent=tableId===1?'میز اول · پاسور ۱۱ تایی':'میز دوم · پاسور ۱۱ تایی';
+  casinoRoomChannel=db.channel(`cyber-card-table-${tableId}`,{config:{presence:{key:currentUser.id}}});
+  casinoRoomChannel.on('presence',{event:'sync'},()=>{const ids=Object.keys(casinoRoomChannel.presenceState()).sort();casinoState.hostId=ids[0]||currentUser.id;casinoState.isHost=casinoState.hostId===currentUser.id;renderCasinoLobby();if(casinoState.game===null&&!casinoState.isHost)casinoRoomChannel.send({type:'broadcast',event:'request_game_state',payload:{uid:currentUser.id}});})
+    .on('broadcast',{event:'game_state'},({payload})=>{if(payload?.game){casinoState.game=payload.game;renderCardGame();if(payload.game.status==='playing'){$('#casinoModal').classList.remove('show');$('#cardGameModal').classList.add('show');}}})
+    .on('broadcast',{event:'request_game_state'},()=>{if(casinoState.isHost&&casinoState.game)casinoRoomChannel.send({type:'broadcast',event:'game_state',payload:{game:casinoState.game}});})
+    .on('broadcast',{event:'game_action'},({payload})=>{if(casinoState.isHost&&payload)processCasinoAction(payload);})
+    .subscribe(async status=>{if(status==='SUBSCRIBED'){await casinoRoomChannel.track({username:profile?.username||'بازیکن',uid:currentUser.id});renderCasinoLobby();}});
 }
-
-function openBoutique(){
-  if(!currentUser){modal('authModal');return;}
-  boutiqueSelectedGender=currentAvatar.gender||'boy';
-  renderBoutiqueUI();
-  modal('boutiqueModal');
+function startCasinoGame(){if(!casinoState.isHost||casinoState.players.length<casinoState.maxPlayers)return;const deck=makeDeck(),players=casinoState.players.slice(0,casinoState.maxPlayers).map(p=>({id:p.id,username:p.username,hand:[],captured:[]}));for(let round=0;round<3;round++)for(const player of players)player.hand.push(deck.pop());const table=deck.splice(0,4);casinoState.game={players,deck,table,turn:0,status:'playing',lastMove:'بازی شروع شد',winner:null};casinoRoomChannel.send({type:'broadcast',event:'game_state',payload:{game:casinoState.game}});renderCardGame();}
+function findCapturable(table,played,selected){if(!selected.length)return false;let sum=played.value;for(const idx of selected){if(!table[idx])return false;sum+=table[idx].value;}return sum===11;}
+function processCasinoAction(action){const game=casinoState.game;if(!game||game.status!=='playing')return;const player=game.players[game.turn];if(!player||player.id!==action.uid)return;const card=player.hand[action.handIndex];if(!card)return;const selected=[...new Set(action.tableIndices||[])].sort((a,b)=>b-a);if(selected.length&&findCapturable(game.table,card,selected)){player.hand.splice(action.handIndex,1);const taken=selected.map(i=>game.table[i]);selected.forEach(i=>game.table.splice(i,1));player.captured.push(card,...taken);game.lastMove=`${player.username} یک ترکیب ۱۱ ساخت`;}else{player.hand.splice(action.handIndex,1);game.table.push(card);game.lastMove=`${player.username} یک کارت روی میز گذاشت`;}game.turn=(game.turn+1)%game.players.length;
+  if(game.players.every(p=>p.hand.length===0)&&game.deck.length){for(let round=0;round<3&&game.deck.length;round++)for(const p of game.players)if(game.deck.length)p.hand.push(game.deck.pop());}
+  if(game.players.every(p=>p.hand.length===0)&&!game.deck.length){game.status='finished';const sorted=[...game.players].sort((a,b)=>b.captured.length-a.captured.length);game.winner=sorted[0]?.id||null;game.lastMove=`پایان بازی؛ برنده: ${sorted[0]?.username||'—'}`;}
+  casinoRoomChannel.send({type:'broadcast',event:'game_state',payload:{game}});renderCardGame();
 }
-
-if($('#boutiqueOpen'))$('#boutiqueOpen').onclick=openBoutique;
-$('#genderBoyBtn').onclick=()=>{boutiqueSelectedGender='boy';renderBoutiqueUI();};
-$('#genderGirlBtn').onclick=()=>{boutiqueSelectedGender='girl';renderBoutiqueUI();};
+function renderCardGame(){const game=casinoState.game;if(!game)return;const mine=game.players.find(p=>p.id===currentUser?.id);$('#cardGameStatus').textContent=game.status==='finished'?game.lastMove:`نوبت: ${game.players[game.turn]?.username||'—'} · ${game.lastMove}`;$('#cardGamePlayers').innerHTML=game.players.map((p,i)=>`<div class="card-seat ${i===game.turn&&game.status==='playing'?'active':''}"><strong>${escapeHtml(p.username)}</strong><small>${p.hand.length} کارت در دست · ${p.captured.length} کارت گرفته</small></div>`).join('');
+  $('#cardTableCards').innerHTML=game.table.map((c,i)=>`<button class="playing-card ${['♥','♦'].includes(c.suit)?'red':''} ${casinoSelectedTableCards.has(i)?'selected':''}" data-table-card="${i}"><span>${c.rank}</span><small>${c.suit}</small></button>`).join('')||'<span style="color:#bbf7d0;font-size:12px">میز خالی است</span>';
+  $('#cardPlayerHand').innerHTML=(mine?.hand||[]).map((c,i)=>`<button class="playing-card ${['♥','♦'].includes(c.suit)?'red':''} ${casinoSelectedHandIndex===i?'selected':''}" data-hand-card="${i}"><span>${c.rank}</span><small>${c.suit}</small></button>`).join('');
+  const myTurn=game.status==='playing'&&game.players[game.turn]?.id===currentUser?.id;$('#cardPlayBtn').disabled=!myTurn||casinoSelectedHandIndex===null;$('#cardPlayBtn').textContent=game.status==='finished'?'بازی تمام شد':'بازی کردن کارت انتخاب‌شده';$('#cardCaptureHint').textContent=myTurn?'یک کارت از دستت انتخاب کن؛ سپس کارت‌های میز را برای ساخت مجموع ۱۱ انتخاب کن. اگر ترکیب نداشتی، بدون انتخاب کارت میز بازی کن.':'منتظر نوبت بازیکن دیگر بمان.';
+}
+function submitCasinoMove(){const game=casinoState.game;if(!game||casinoSelectedHandIndex===null)return;const action={uid:currentUser.id,handIndex:casinoSelectedHandIndex,tableIndices:[...casinoSelectedTableCards]};if(casinoState.isHost)processCasinoAction(action);else casinoRoomChannel.send({type:'broadcast',event:'game_action',payload:action});casinoSelectedHandIndex=null;casinoSelectedTableCards.clear();}
+document.querySelectorAll('[data-casino-table]').forEach(btn=>btn.addEventListener('click',()=>{casinoSelectedTable=Number(btn.dataset.casinoTable);casinoState.tableId=casinoSelectedTable;casinoState.maxPlayers=casinoSelectedMode;$('#casinoLobby').style.display='block';$('#casinoLobbyTitle').textContent=casinoSelectedTable===1?'میز اول · پاسور ۱۱ تایی':'میز دوم · پاسور ۱۱ تایی';$('#casinoPlayersList').innerHTML='<span class="casino-player-pill">برای ورود به میز دکمه ورود به میز را بزنید</span>';$('#casinoPlayerCount').textContent=`۰ از ${casinoSelectedMode} نفر`;$('#casinoJoinBtn').style.display='inline-flex';$('#casinoStartBtn').style.display='none';$('#casinoLeaveBtn').style.display='none';}));
+document.querySelectorAll('[data-casino-mode]').forEach(btn=>btn.addEventListener('click',()=>{if(casinoRoomChannel)return;casinoSelectedMode=Number(btn.dataset.casinoMode);casinoState.maxPlayers=casinoSelectedMode;$('#casinoPlayerCount').textContent=`۰ از ${casinoSelectedMode} نفر`;document.querySelectorAll('[data-casino-mode]').forEach(b=>b.classList.toggle('active',b===btn));}));
+$('#casinoJoinBtn').addEventListener('click',()=>{if(!casinoSelectedTable){toast('ابتدا یکی از میزها را انتخاب کن');return;}if(!casinoRoomChannel)joinCasinoTable(casinoSelectedTable);});
+$('#casinoStartBtn').addEventListener('click',()=>{startCasinoGame();$('#casinoModal').classList.remove('show');$('#cardGameModal').classList.add('show');});
+$('#casinoLeaveBtn').addEventListener('click',async()=>{if(casinoRoomChannel){await db.removeChannel(casinoRoomChannel);casinoRoomChannel=null;}casinoState.game=null;casinoState.players=[];casinoState.hostId=null;casinoState.isHost=false;$('#casinoLobby').style.display='none';$('#cardGameModal').classList.remove('show');});
+$('#cardPlayBtn').addEventListener('click',submitCasinoMove);
+$('#cardTableCards').addEventListener('click',e=>{const b=e.target.closest('[data-table-card]');if(!b)return;const i=Number(b.dataset.tableCard);if(casinoSelectedTableCards.has(i))casinoSelectedTableCards.delete(i);else casinoSelectedTableCards.add(i);renderCardGame();});
+$('#cardPlayerHand').addEventListener('click',e=>{const b=e.target.closest('[data-hand-card]');if(!b)return;casinoSelectedHandIndex=Number(b.dataset.handCard);renderCardGame();});
+$('#cardCloseBtn').addEventListener('click',()=>{$('#cardGameModal').classList.remove('show');$('#casinoModal').classList.add('show');});
+$('#cardGameModal').querySelector('[data-close="cardGameModal"]').addEventListener('click',()=>{$('#cardGameModal').classList.remove('show');$('#casinoModal').classList.add('show');});
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 
 /* ================= کلید API مشترک مدیریت ================= */
 async function fetchSharedApiKey(){
@@ -2512,7 +2946,7 @@ async function loadProfile(){
     try{
       const parsed=JSON.parse(savedAv);
       if(parsed && (parsed.gender==='boy'||parsed.gender==='girl')){
-        currentAvatar={gender:parsed.gender,styleId:Number(parsed.styleId||1)};
+        currentAvatar={gender:parsed.gender};
         rebuildLocalCharacter(true);
       }
     }catch(_){}
@@ -2681,22 +3115,21 @@ async function selectConversation(convId){
 async function deleteConversationCompletely(convId){
   if(!currentUser || !convId)return;
   try{
-    const delMsgs=await db.from('messages').delete().eq('conversation_id',convId);
-    if(delMsgs.error)throw delMsgs.error;
-
-    const delConv=await db.from('conversations').delete().eq('id',convId).eq('user_id',currentUser.id);
-    if(delConv.error)throw delConv.error;
-
+    // Atomic owner-checked deletion avoids client-side RLS failure on messages.
+    const rpc=await db.rpc('delete_my_conversation',{p_conversation_id:convId});
+    if(rpc.error)throw rpc.error;
     userConversations=userConversations.filter(c=>c.id!==convId);
-    if(activeConversationId===convId){
-      activeConversationId=null;
-      currentChatMessages=[];
-      renderHistory();
-    }
+    if(activeConversationId===convId){activeConversationId=null;currentChatMessages=[];renderHistory();}
     await loadUserLast4Conversations();
-    toast('گفت‌وگو و تمام پیام‌های آن از دیتابیس حذف شد');
+    toast('گفت‌وگو و پیام‌های آن حذف شد');
   }catch(err){
-    toast('خطا در حذف گفت‌وگو: '+(err.message||'دسترسی غیرمجاز'));
+    console.error('Conversation deletion failed:',err);
+    const msg=String(err?.message||'');
+    if(/delete_my_conversation|function.*not.*exist|schema cache/i.test(msg)){
+      toast('برای فعال‌شدن حذف گفتگو، فایل supabase_fix.sql را در SQL Editor دیتابیس اجرا کنید');
+    }else if(/permission|policy|row-level|rls/i.test(msg)){
+      toast('دسترسی حذف پیام‌ها در دیتابیس مجاز نیست؛ فایل supabase_fix.sql را اجرا کنید');
+    }else toast('خطا در حذف گفت‌وگو: '+(msg||'خطای نامشخص'));
   }
 }
 
@@ -2769,7 +3202,7 @@ async function sendMessage(){
     const contents=currentChatMessages.filter(m=>m.role==='user'||m.role==='ai').map(m=>({
       role:m.role==='ai'?'model':'user',parts:[{text:m.text}]
     }));
-    const url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(sharedApiKey);
+    const url='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key='+encodeURIComponent(sharedApiKey);
     const res=await fetch(url,{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({contents,generationConfig:{temperature:0.7,maxOutputTokens:2048}})
@@ -3041,7 +3474,6 @@ try{
 }
 
 /* ================= اخبار روز به زبان فارسی ================= */
-$('#newsOpen').onclick=()=>modal('newsModal');
 
 function escapeHTML(s){
   return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
