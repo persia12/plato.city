@@ -808,7 +808,7 @@ const soilMat=mat({color:0x3b2314,roughness:0.95});
 const barkMat=mat({map:barkTex,color:0x6e472b,roughness:0.86});
 const puffGeo=new THREE.DodecahedronGeometry(1,2);
 
-const geoCache=new Map();
+const geoCache=new Map(),luxEnv={envMap:sunsetEnv,envMapIntensity:1.28};for(const m of [glassMat,doorGlassMat,woodMat,silverChassisMat])Object.assign(m,luxEnv);const luxPanel=[0,1,2,3].map(k=>{const t=makeTexture(512,(c,n)=>{function rect(col,x,y,w,h){c.fillStyle=col;c.fillRect(x,y,w,h)}rect(['#263344','#000','#8080ff','#aaa'][k],0,0,n,n);for(let j=0;j<4;j++)for(let i=0;i<4;i++){let x=i*128,y=j*128,l=(i*7+j*13)%5<2;rect(['#95a6b5','#000','#8080ff','#aaa'][k],x+2,y+2,124,124);rect(['#162338','#000','#6080ef','#777'][k],x+9,y+16,110,88);rect([l?'#e1b082':'#34516a',l?'#ffb66b':'#071622','#8080ff','#343434'][k],x+12,y+19,104,81);for(let b=0;b<3;b++)rect(['#29394a','#000','#aa80ee','#999'][k],x+12+b*35,y+19,3,81);rect(['#bcc8ce','#000','#80b0ef','#ccc'][k],x+3,y+105,122,3)}},1,1);if(k>1)t.colorSpace=THREE.NoColorSpace;return t});const luxWall=new THREE.MeshPhysicalMaterial({...luxEnv,map:luxPanel[0],emissiveMap:luxPanel[1],emissive:0xffffff,emissiveIntensity:.68,normalMap:luxPanel[2],roughnessMap:luxPanel[3],metalness:.42,clearcoat:.22});const luxFade=makeTexture(128,(c,n)=>{let g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(1,'#ffffff00');c.fillStyle=g;c.fillRect(0,0,n,n)},1,1);function luxShade(p,w,d,y){let m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:luxFade,color:0x120b18,transparent:true,opacity:.68,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=y;p.add(m)}function luxRoof(p,y,z){luxShade(p,24,19,.049);for(let s of [-1,1]){box(p,2.2,.58,1.45,slateBodyMat,s*5,y+.29,0);for(let j=0;j<4;j++)box(p,1.96,.045,.06,chromeMat,s*5,y+.12+j*.11,Math.sign(z)*.74,false);let m=new THREE.Mesh(new THREE.PlaneGeometry(9,.95),new THREE.MeshBasicMaterial({map:luxFade,color:0x32dcff,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.set(s*4,y-.09,z);p.add(m)}}
 function getBoxGeo(w,h,d){
   const k=`b_${w}_${h}_${d}`;
   if(!geoCache.has(k))geoCache.set(k,new THREE.BoxGeometry(w,h,d));
@@ -820,7 +820,7 @@ function getCylGeo(r1,r2,h,s=16){
   return geoCache.get(k);
 }
 function box(parent,w,h,d,material,x,y,z,cast=true){
-  const m=new THREE.Mesh(getBoxGeo(w,h,d),material);
+  const wall=h>=5.4&&Math.max(w,d)>=5&&!material.transparent&&Math.min(w,d)<.5,round=wall||material===woodMat||material===silverChassisMat||material===slateBodyMat||material.userData.padded;let geo=getBoxGeo(w,h,d);if(round){const k='lux'+[w,h,d,!!material.userData.padded];if(!geoCache.has(k))geoCache.set(k,new RoundedBoxGeometry(w,h,d,material.userData.padded?3:1,Math.min(w,h,d)*(material.userData.padded?.46:.22)));geo=geoCache.get(k)}const m=new THREE.Mesh(geo,wall?luxWall:material);
   m.position.set(x,y,z);
   m.castShadow=cast;
   m.receiveShadow=cast;
@@ -920,7 +920,7 @@ function createCloud(x,y,z,scale=1){
 
 /* ================= رشته‌کوه‌های دوردست با قله‌های برفی ================= */
 function createDistantMountain(x,z,radius,height,seed){
-  const geo=new THREE.ConeGeometry(radius,height,18,8,false),pos=geo.attributes.position,colors=[];
+  {const N=isTouch?48:84,M=isTouch?24:44,G=new THREE.ConeGeometry(radius,height,N,M,true),P=G.attributes.position,C=[],S=Math.sin,A=Math.abs,T=THREE.MathUtils.smoothstep;for(let i=0;i<P.count;i++){let u=i%(N+1)/N*6.2831853,v=P.getY(i)/height+.5,a=u+seed+v*.38,r=0;for(let j=1;j<=8;j*=2)r+=(.62-A(S(a*5*j+S(a*3+v*6)*j+v*j*3)))/j;let f=1+.36*r+.15*S(a*3)+.09*S(a*7+v*5);P.setXYZ(i,P.getX(i)*f+radius*v*.16*S(seed),P.getY(i)+height*v*(1-v)*(.24*r+.12*S(a*4)),P.getZ(i)*f+radius*v*.13*S(seed*3));}G.computeVertexNormals();for(let i=0;i<P.count;i++){let y=P.getY(i)/height+.5,a=i%(N+1)/N*6.2831853+seed,s=G.attributes.normal.getY(i),b=S(y*95+S(a*4)*3)+.5*S(y*187+a*7),c=new THREE.Color(0x475266).lerp(new THREE.Color(0x998277),.45+.2*b).multiplyScalar(.74+.42*s);c.lerp(new THREE.Color(0xfff4ed),T(y+.29*s+.047*S(a*11)+.021*b,.81,.92)).lerp(new THREE.Color(0xb39cb0),.1+.32*(1-y)**2+.0015*Math.hypot(x,z));C.push(c.r,c.g,c.b)}G.setAttribute('color',new THREE.Float32BufferAttribute(C,3));const m=new THREE.Mesh(G,mat({vertexColors:true,roughness:.96,normalMap:sunsetGrassMaps.normalMap,normalScale:new THREE.Vector2(.38,.38),envMapIntensity:.38}));m.position.set(x,height/2-1.8,z);m.rotation.y=seed*.37;m.receiveShadow=true;scene.add(m);return;}const geo=new THREE.ConeGeometry(radius,height,18,8,false),pos=geo.attributes.position,colors=[];
   for(let i=0;i<pos.count;i++){
     const y=(pos.getY(i)+height/2)/height,facet=Math.sin((i+seed)*1.71)*.045,snowLine=.69+facet;
     let c=y>snowLine?new THREE.Color(0xf2f8ff):(y>snowLine-.13?new THREE.Color(0x9aafbd):new THREE.Color(0x526f83));
@@ -1104,7 +1104,7 @@ function createSignMesh(text,w=8.6,h=1.75,strokeColor='#00e5ff',bgColor='rgba(8,
 
 const sign=createSignMesh('مرکز هوش مصنوعی',8.6,1.8,'#00e5ff');
 sign.position.set(0,7.55,B_FRONT_Z-0.08);
-building.add(sign);
+building.add(sign);luxRoof(building,6.73,6.03);
 
 /* ================= ساختمان کازینو / باشگاه بازی‌های کارتی =================
    فضای تفریحی رایگان؛ بدون شرط‌بندی، پول یا جایزه مالی. */
@@ -1144,14 +1144,14 @@ function buildCasinoBuilding(){
 
   const sign=createSignMesh('کازینو سایبری',8.2,1.7,'#f5d27a','rgba(12,18,34,0.98)');sign.position.set(0,7.15,-5.75);g.add(sign);
   
-  // Interior ceiling lamps.
+  Object.assign(gold,luxEnv);Object.assign(glass,luxEnv);Object.assign(casinoDoorMaterial,luxEnv);luxRoof(g,6.26,-5.78);const velvet=new THREE.MeshPhysicalMaterial({...luxEnv,color:0x702139,roughness:.52,sheen:.65,sheenColor:new THREE.Color(0xe49386),normalMap:sunsetGrassMaps.normalMap,normalScale:new THREE.Vector2(.12,.12)});velvet.userData.padded=true;const cloth=makeTexture(256,(c,n)=>{c.fillStyle='#075444';c.fillRect(0,0,n,n);for(let i=0;i<26000;i++){c.fillStyle=i%2?'#baffda22':'#00181133';c.fillRect(Math.random()*n,Math.random()*n,1,2)}},4,4);const felt=mat({map:cloth,roughness:.97,bumpMap:cloth,bumpScale:.012});
   for(const x of [-4,0,4]){const lamp=new THREE.PointLight(0x67e8f9,1.0,9);lamp.position.set(x,4.9,0);g.add(lamp);}
   // Two felt tables and four chairs around each table.
-  function chair(parent,x,z,rot){const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=rot;parent.add(c);box(c,.9,.18,.9,dark,0,.62,0);box(c,.9,.95,.18,gold,0,1.12,-.38);for(const lx of [-.32,.32])for(const lz of [-.32,.32])box(c,.12,.62,.12,dark,lx,.31,lz);}
+  function chair(parent,x,z,rot){const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=rot;parent.add(c);box(c,.9,.22,.9,velvet,0,.64,0);box(c,.86,.055,.86,gold,0,.54,0);box(c,.9,.95,.18,velvet,0,1.12,-.38).rotation.x=-.11;for(const lx of [-.32,.32]){box(c,.045,.79,.055,gold,lx,1.08,-.46).rotation.x=-.11;for(const lz of [-.32,.32])cyl(c,.066,.039,.54,gold,lx,.27,lz,12)}}
   for(let t=0;t<2;t++){
     const x=t===0?-3.35:3.35,z=.55;const table=new THREE.Group();table.position.set(x,0,z);g.add(table);
     cyl(table,1.55,1.72,.24,gold,0,1.12,0,48);
-    cyl(table,1.43,1.43,.12,mat({color:0x075b50,roughness:.9}),0,1.29,0,48);
+    cyl(table,1.43,1.43,.12,felt,0,1.29,0,64);cyl(table,1.61,1.7,.16,woodMat,0,1.12,0,64);for(const [r,b,m,y] of [[1.49,.095,velvet,1.29],[1.39,.014,gold,1.352],[1.16,.008,gold,1.352]]){let rim=new THREE.Mesh(new THREE.TorusGeometry(r,b,8,64),m);rim.rotation.x=Math.PI/2;rim.position.y=y;table.add(rim)}cyl(table,.55,.68,.09,gold,0,.48,0,32);
     cyl(table,.38,.52,1.0,dark,0,.55,0,24);
     const label=textSprite(t===0?'میز پاسور ۱':'میز پاسور ۲',{w:3.1,h:.65,bg:'rgba(5,18,38,.96)',stroke:'#facc15',color:'#fff'});label.position.set(0,1.42,0);table.add(label);
     chair(g,x, z-2.15,0);chair(g,x,z+2.15,Math.PI);chair(g,x-2.05,z,Math.PI/2);chair(g,x+2.05,z,-Math.PI/2);
